@@ -1,5 +1,10 @@
 var enableChart = true;
 
+function chartMoneyValue(){
+	var clamped = D(player.money).toNumber();
+	return Math.min(clamped, 1e308);
+}
+
 var chartTimeout;
 var chartTimeoutRunner;
 
@@ -30,7 +35,7 @@ $(function() {
 	                    return function() {
 	                    	if(enableChart){
 		                        var x = (new Date()).getTime(), //current time
-		                            y = player.money;
+		                            y = chartMoneyValue();
 		                        //shifts if series length is longer than player set length
 		                        var shift = series.data.length >= player.chartLength;
 		                        series.addPoint([x, y], true, shift, false)  
@@ -84,7 +89,7 @@ $(function() {
         series: [{
             name: 'Money',
             data: (function() {
-                var data = [[(new Date()).getTime(), player.money]];
+                var data = [[(new Date()).getTime(), chartMoneyValue()]];
                 return data;
             })(),
             marker: {

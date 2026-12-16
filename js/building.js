@@ -7,7 +7,7 @@ function Building(factor, moneyCost, proofCost){
 }
 
 Building.prototype.add = function(num){
-	this.owned += num;
+	this.owned = new Decimal(this.owned).plus(num);
 }
 
 function CurrBuyable(cost, text){

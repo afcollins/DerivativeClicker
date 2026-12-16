@@ -43,33 +43,55 @@ function addProofs(proofs){
 
 //function to display values
 function displayNum(num, ifMoney){
-	num = (num instanceof Decimal) ? num : D(num);
-	displayNum.suffixes = ["K", "M", "B", "T", "Qa", "Qt", "Sx", "Sp", "Oc", "Nn", "Dc", "UDc", "DDc", "TDc", "QaDc", "QtDc", "SxDc", "SpDc", "ODc", "NDc", "Vi", 
+	displayNum.suffixes = ["K", "M", "B", "T", "Qa", "Qt", "Sx", "Sp", "Oc", "Nn", "Dc", "UDc", "DDc", "TDc", "QaDc", "QtDc", "SxDc", "SpDc", "ODc", "NDc", "Vi",
 						   "UVi", "DVi", "TVi", "QaVi", "QtVi", "SxVi", "SpVi", "OcVi", "NnVi", "Tg", "UTg", "DTg", "TTg", "QaTg", "QtTg", "SxTg", "SpTg", "OcTg", "NnTg", "Qd",
-						   "UQd", "DQd", "TQd", "QaQd", "QtQd", "SxQd", "SpQd", "OcQd", "NnQd", "Qq", "UQq", "DQq", "TQq", "QaQq", "QtQq", "SxQq", "SpQq", "OcQq", "NnQq", "Sg"]
-	
-	if(player.sciNotation) return Math.abs(num) < 100000 ? (ifMoney ? parseFloat(num).toFixed(2) : num) : parseFloat(num).toPrecision(5);
-	
-	for(var i = displayNum.suffixes.length - 1; i >= 0; i--){
-		if(Math.abs(num) >= Math.pow(10, 3*i + 3) * 0.99999){
-			return i < 4 ? parseFloat(num/Math.pow(10, 3*i + 3)).toFixed(2) + displayNum.suffixes[i] : parseFloat(num/Math.pow(10, 3*i + 3)).toFixed(2) + " " + displayNum.suffixes[i]; //spaces out first four suffixes
+						   "UQd", "DQd", "TQd", "QaQd", "QtQd", "SxQd", "SpQd", "OcQd", "NnQd", "Qq", "UQq", "DQq", "TQq", "QaQq", "QtQq", "SxQq", "SpQq", "OcQq", "NnQq", "Sg"];
+
+	var value = (num === null || typeof num === 'undefined') ? D(0) : D(num);
+	var sign = value.lt(0) ? "-" : "";
+	var abs = value.abs();
+
+	function sciString(sigFigs){
+		if(abs.eq(0)) return "0";
+		var exponent = Math.floor(abs.log10());
+		var mantissa = abs.div(D(10).pow(exponent)).toNumber();
+		return sign + mantissa.toPrecision(sigFigs) + "e" + exponent;
+	}
+
+	if(player.sciNotation){
+		if(abs.lt(100000)) return sign + (ifMoney ? abs.toFixed(2) : abs.toString());
+		return sciString(5);
+	}
+
+	if(!abs.eq(0)){
+		var suffixIndex = Math.floor((Math.floor(abs.log10()) - 3) / 3);
+		if(suffixIndex >= displayNum.suffixes.length) return sciString(3);
+		if(suffixIndex >= -1){
+			while(suffixIndex < displayNum.suffixes.length - 1 && abs.gte(D(10).pow(3 * (suffixIndex + 1) + 3).times("0.99999"))) suffixIndex++;
+			while(suffixIndex >= 0 && abs.lt(D(10).pow(3 * suffixIndex + 3).times("0.99999"))) suffixIndex--;
+			if(suffixIndex >= displayNum.suffixes.length) return sciString(3);
+			if(suffixIndex >= 0){
+				var scaled = abs.div(D(10).pow(3 * suffixIndex + 3)).toNumber().toFixed(2);
+				return sign + scaled + (suffixIndex < 4 ? displayNum.suffixes[suffixIndex] : " " + displayNum.suffixes[suffixIndex]);
+			}
 		}
 	}
-	
-	return ifMoney ? parseFloat(num).toFixed(2) : num;
+
+	return sign + (ifMoney ? abs.toFixed(2) : abs.toString());
 }
+
 
 //function that recalculates the multipliers associated with upgrades
 function calcMult(mult){
 	var index = mult - 1;
 	calcMult.factors = [0.0005, 0.002, 0.005, 0.01, 0.02, 0.04, 0.06];
-	var totalBuildings = 0;
-	
+	var totalBuildings = D(0);
+
 	for(var i = mult*5 - 5; i < mult*5; i++){
-		totalBuildings += player.buildings[i].manual;
+		totalBuildings = totalBuildings.plus(player.buildings[i].manual);
 	}
-	
-	player.mult[index] = D(10000).plus(D(player.tierUpgrades[index]).times(calcMult.factors[index]).times(totalBuildings).times(10000)).div(10000).toNumber();
+
+	player.mult[index] = D(10000).plus(D(player.tierUpgrades[index]).times(calcMult.factors[index]).times(totalBuildings).times(10000)).round().div(10000).toNumber();
 }
 
 function calcGlobalMult(){
@@ -81,6 +103,27 @@ function calcGlobalMult(){
 //function that calculates price of buying multiple buildings at once
 function calcTotalPrice(price, factor, number){
 	return D(price).times(D(factor).pow(number).minus(1).div(D(factor).minus(1)));
+}
+
+//largest n >= 0 whose total price does not exceed budget; costFn defaults to the geometric series
+function maxAffordable(price, factor, budget, costFn){
+	var basePrice = D(price);
+	var budgetValue = D(budget);
+	var growth = D(factor);
+	var totalCost = costFn || function(n){ return calcTotalPrice(basePrice, growth, n); };
+	if(basePrice.lte(0)) return Infinity;
+	if(budgetValue.lt(basePrice)) return 0;
+	if(growth.lte(1)){
+		var flat = Math.floor(budgetValue.div(basePrice).toNumber());
+		return isFinite(flat) && flat > 0 ? flat : 0;
+	}
+	var n = Math.floor(budgetValue.times(growth.minus(1)).div(basePrice).plus(1).log10() / growth.log10());
+	if(!isFinite(n) || n < 0) n = 0;
+	var guard = 0;
+	while(n > 0 && totalCost(n).gt(budgetValue) && guard++ < 10000) n--;
+	guard = 0;
+	while(totalCost(n + 1).lte(budgetValue) && guard++ < 10000) n++;
+	return n;
 }
 
 function checkAchievement(index){
@@ -128,6 +171,8 @@ function cloneFunc(someFunc) {
 
 function deepObjCopy (dupeObj) {
     if (dupeObj instanceof Decimal) return new Decimal(dupeObj);
+    if (dupeObj === null) return null;
+    if (dupeObj instanceof Date) return new Date(dupeObj.getTime());
     var retObj = new Object();
     if (typeof(dupeObj) == 'object') {
         if (typeof(dupeObj.length) != 'undefined')
@@ -154,16 +199,62 @@ function init(){
 	player = deepObjCopy(startPlayer);
 };
 
+function forEachDecimalField(obj, callback){
+	if(!obj || typeof obj != 'object' || typeof DECIMAL_FIELDS == 'undefined') return;
+	for(var f = 0; f < DECIMAL_FIELDS.length; f++){
+		applyDecimalPath(obj, DECIMAL_FIELDS[f].split('.'), callback);
+	}
+}
+
+function applyDecimalPath(obj, parts, callback){
+	if(!obj || typeof obj != 'object' || parts.length === 0) return;
+	var part = parts[0];
+	var isArray = part.slice(-2) === '[]';
+	var key = isArray ? part.slice(0, -2) : part;
+	if(parts.length === 1){
+		if(isArray){
+			var arr = obj[key];
+			if(Array.isArray(arr)){
+				for(var i = 0; i < arr.length; i++) arr[i] = callback(arr[i]);
+			}
+		}
+		else if(key in obj){
+			obj[key] = callback(obj[key]);
+		}
+		return;
+	}
+	var next = obj[key];
+	if(isArray){
+		if(Array.isArray(next)){
+			for(var i = 0; i < next.length; i++) applyDecimalPath(next[i], parts.slice(1), callback);
+		}
+	}
+	else{
+		applyDecimalPath(next, parts.slice(1), callback);
+	}
+}
+
+function wrapDecimalFields(obj){
+	forEachDecimalField(obj, function(value){
+		return (value === null || typeof value === 'undefined') ? D(0) : D(value);
+	});
+	return obj;
+}
+
 function serializePlayer() {
-	return deepObjCopy(player);
+	var clone = deepObjCopy(player);
+	forEachDecimalField(clone, function(value){
+		return (value instanceof Decimal) ? value.toString() : value;
+	});
+	return clone;
 }
 
 function deserializePlayer(data) {
-	return deepObjCopy(data);
+	return wrapDecimalFields(deepObjCopy(data));
 }
 
 function save() {
-	localStorage.setItem("playerStored", JSON.stringify(player));
+	localStorage.setItem("playerStored", JSON.stringify(serializePlayer()));
 	localStorage.setItem("enableChart", JSON.stringify(enableChart));
 	
 	var d = new Date();
@@ -174,6 +265,7 @@ function save() {
 
 function load() {
 	$.extend(true, player, JSON.parse(localStorage.getItem("playerStored")));
+	wrapDecimalFields(player);
 	enableChart = JSON.parse(localStorage.getItem("enableChart"));
 }
 
@@ -181,7 +273,7 @@ function wipe() {
 	var confirmation = confirm("Are you sure you want to permanently erase your savefile?");
 	if(confirmation === true){
 		init();
-		localStorage.setItem("playerStored", JSON.stringify(player));
+		localStorage.setItem("playerStored", JSON.stringify(serializePlayer()));
 		calcGlobalMult();
 		$("#achievementContainer").html("");
 		
@@ -191,7 +283,7 @@ function wipe() {
 }
 
 function exportSave() {
-	var exportText = btoa(JSON.stringify(player));
+	var exportText = btoa(JSON.stringify(serializePlayer()));
 	
 	$("#exportSaveContents").toggle();
 	$("#exportSaveText").val(exportText);
@@ -204,6 +296,7 @@ function importSave(){
 	if(importText){
 		init();
 		$.extend(true, player, JSON.parse(atob(importText)));
+		wrapDecimalFields(player);
 		versionControl(true);
 		fixJSON();
 		save();
@@ -250,7 +343,7 @@ function ifMoreDerivs(tier){
 function reset(tier) {
 	var index = tier - 1;
 	
-	if(player.buildings[4 + 5 * index].owned < 7000000000){
+	if(D(player.buildings[4 + 5 * index].owned).lt("7000000000")){
 		alert("You must have" + displayNum(7e9, false) + "mathematicians of tier " + tier + " to do this!")
 	}
 	else{
@@ -259,8 +352,8 @@ function reset(tier) {
 		confirmationText += (displayNum(player.resetCurrTracker, false) + " tier 1 reset currency.\n");
 		if(tier > 1){
 			for(var i = 1; i < tier; i++){
-				confirmationText += (displayNum(Math.floor(player.resetCurr[i- 1] / player.resetCurrFactor, false)) + " tier " + (i + 1) + " reset currency.\n");
-				confirmationText += ("At the cost of " + displayNum(Math.floor(player.resetCurr[i - 1] / player.resetCurrFactor) * player.resetCurrFactor, false) + " tier " + i + " reset currency.\n");
+				confirmationText += (displayNum(D(player.resetCurr[i- 1]).div(player.resetCurrFactor).floor(), false) + " tier " + (i + 1) + " reset currency.\n");
+				confirmationText += ("At the cost of " + displayNum(D(player.resetCurr[i - 1]).div(player.resetCurrFactor).floor().times(player.resetCurrFactor), false) + " tier " + i + " reset currency.\n");
 			}
 		}
 				
@@ -272,11 +365,12 @@ function reset(tier) {
 			player.numResets[index]++;
 			if(tier > 1){
 				for(var i = index; i > 0; i--){
-					player.resetCurr[i] += Math.floor(player.resetCurr[i - 1] / player.resetCurrFactor);
-					player.resetCurr[i - 1] %= player.resetCurrFactor;
+					var conversionGain = D(player.resetCurr[i - 1]).div(player.resetCurrFactor).floor();
+					player.resetCurr[i] = D(player.resetCurr[i]).plus(conversionGain);
+					player.resetCurr[i - 1] = D(player.resetCurr[i - 1]).minus(conversionGain.times(player.resetCurrFactor));
 				}
 			}
-			player.resetCurr[0] += player.resetCurrTracker;
+			player.resetCurr[0] = D(player.resetCurr[0]).plus(player.resetCurrTracker);
 			calcGlobalMult();
 			
 			//resets variables that are erased by reset
@@ -336,7 +430,7 @@ var infiniTemplate = _.template($("#infiniTemplate").html());
 //functions that update stuff onscreen
 function updateMoney() {
 	var newMoneyTable = moneyTableTemplate({money: displayNum(player.money, true), moneyPerSecond: displayNum(player.moneyPerSecond, true), netMoneyPerSecond: displayNum(player.netMoneyPerSecond, true), 
-											proofs: displayNum(player.proofs, false), proofsPerSecond: displayNum(player.proofsPerSecond, false), moneyPerClick: displayNum(player.moneyPerClick * player.clickPower, true), 
+											proofs: displayNum(player.proofs, false), proofsPerSecond: displayNum(player.proofsPerSecond, false), moneyPerClick: displayNum(D(player.moneyPerClick).times(player.clickPower), true),
 											tickLength: parseFloat(player.updateInterval * player.timeMult).toFixed(0), timeMult: displayNum(player.timeMult, true), moneyPerAutoclick: displayNum(player.moneyPerAutoclick, true)});
 
 	$("#info").html(newMoneyTable);
@@ -399,7 +493,7 @@ function updateInventory() {
 	
 	if(player.numToBuy == "Max"){
 		for(var i = 0; i < buttonList.length; i++){
-			if(player.money < player.buildings[i].moneyCost || player.proofs < player.buildings[i].proofCost){
+			if(D(player.money).lt(player.buildings[i].moneyCost) || D(player.proofs).lt(player.buildings[i].proofCost)){
 				buttonList[i].className = "button";
 			}
 			else{
@@ -411,7 +505,7 @@ function updateInventory() {
 		for(var i = 0; i < buttonList.length; i++){
 			var moneyCost = calcTotalPrice(player.buildings[i].moneyCost, player.buildings[i].factor, player.numToBuy);
 			var proofCost = calcTotalPrice(player.buildings[i].proofCost, player.buildings[i].factor, player.numToBuy);
-			if(player.money < moneyCost || player.proofs < proofCost){
+			if(D(player.money).lt(moneyCost) || D(player.proofs).lt(proofCost)){
 				buttonList[i].className = "button";
 			}
 			else{
@@ -465,16 +559,16 @@ function updateAchievements(){
 
 function updatePrestige(){
 	var newPrestige = prestigeTemplate({tier1Resets: player.numResets[0], tier1ResetCurr: displayNum(player.resetCurr[0], false), tier1GlobalMult: displayNum(globalMult[0], false), tier1CurrTracker: displayNum(player.resetCurrTracker, false),
-										tier2Resets: player.numResets[1], tier2ResetCurr: displayNum(player.resetCurr[1], false), tier2GlobalMult: displayNum(globalMult[1], false), tier2CurrTracker: displayNum(Math.floor(player.resetCurr[0] / player.resetCurrFactor), false),
-										tier3Resets: player.numResets[2], tier3ResetCurr: displayNum(player.resetCurr[2], false), tier3GlobalMult: displayNum(globalMult[2], false), tier3CurrTracker: displayNum(Math.floor(player.resetCurr[1] / player.resetCurrFactor), false),
-										tier4Resets: player.numResets[3], tier4ResetCurr: displayNum(player.resetCurr[3], false), tier4GlobalMult: displayNum(globalMult[3], false), tier4CurrTracker: displayNum(Math.floor(player.resetCurr[2] / player.resetCurrFactor), false),
-										tier5Resets: player.numResets[4], tier5ResetCurr: displayNum(player.resetCurr[4], false), tier5GlobalMult: displayNum(globalMult[4], false), tier5CurrTracker: displayNum(Math.floor(player.resetCurr[3] / player.resetCurrFactor), false),
-										tier6Resets: player.numResets[5], tier6ResetCurr: displayNum(player.resetCurr[5], false), tier6GlobalMult: displayNum(globalMult[5], false), tier6CurrTracker: displayNum(Math.floor(player.resetCurr[4] / player.resetCurrFactor), false),
+										tier2Resets: player.numResets[1], tier2ResetCurr: displayNum(player.resetCurr[1], false), tier2GlobalMult: displayNum(globalMult[1], false), tier2CurrTracker: displayNum(D(player.resetCurr[0]).div(player.resetCurrFactor).floor(), false),
+										tier3Resets: player.numResets[2], tier3ResetCurr: displayNum(player.resetCurr[2], false), tier3GlobalMult: displayNum(globalMult[2], false), tier3CurrTracker: displayNum(D(player.resetCurr[1]).div(player.resetCurrFactor).floor(), false),
+										tier4Resets: player.numResets[3], tier4ResetCurr: displayNum(player.resetCurr[3], false), tier4GlobalMult: displayNum(globalMult[3], false), tier4CurrTracker: displayNum(D(player.resetCurr[2]).div(player.resetCurrFactor).floor(), false),
+										tier5Resets: player.numResets[4], tier5ResetCurr: displayNum(player.resetCurr[4], false), tier5GlobalMult: displayNum(globalMult[4], false), tier5CurrTracker: displayNum(D(player.resetCurr[3]).div(player.resetCurrFactor).floor(), false),
+										tier6Resets: player.numResets[5], tier6ResetCurr: displayNum(player.resetCurr[5], false), tier6GlobalMult: displayNum(globalMult[5], false), tier6CurrTracker: displayNum(D(player.resetCurr[4]).div(player.resetCurrFactor).floor(), false),
 										proofsToNextCurr: displayNum(player.proofsToNextCurr, false), mathematiciansToNextCurr: displayNum(player.mathematiciansToNextCurr, false),
-										proofsToNextCurrMax: displayNum(10 * Math.pow(10 * (10 + player.proofsToCurrTracker), 6), false), mathematiciansToNextCurrMax: displayNum(7000 * Math.pow(10 + player.mathematiciansToNextCurrTracker, 6), false),
-										proofsPerTick: displayNum(player.proofsPerSecond, false), proofCurrPerTick: displayNum(Math.round(player.proofCurrPerTick), false), 
-										mathematiciansPerPeriod: displayNum(Math.round(player.mult[1] * globalMult[1] * player.buildings[9].owned), false),
-										mathematicianCurrPerTick: displayNum(Math.round(player.mathematicianCurrPerTick), false),
+										proofsToNextCurrMax: displayNum(D(10).times(D(10).times(D(10).plus(player.proofsToCurrTracker)).pow(6)), false), mathematiciansToNextCurrMax: displayNum(D(7000).times(D(10).plus(player.mathematiciansToNextCurrTracker).pow(6)), false),
+										proofsPerTick: displayNum(player.proofsPerSecond, false), proofCurrPerTick: displayNum(D(player.proofCurrPerTick).round(), false),
+										mathematiciansPerPeriod: displayNum(D(player.buildings[9].owned).times(player.mult[1]).times(globalMult[1]).round(), false),
+										mathematicianCurrPerTick: displayNum(D(player.mathematicianCurrPerTick).round(), false),
 										buildingPeriod: player.buildingInterval});
 	$("#prestige").html(newPrestige);
 	
@@ -485,7 +579,7 @@ function updatePrestige(){
 		updatePrestige.proofThreshold = 2;
 	}
 	
-	if(player.proofCurrPerTick >= updatePrestige.mathThreshold){
+	if(D(player.proofCurrPerTick).gte(updatePrestige.mathThreshold)){
 		$("#proofsToCurr").hide();
 		$("#proofCurrPerTick").show();
 		updatePrestige.mathThreshold = 1;
@@ -495,7 +589,7 @@ function updatePrestige(){
 		updatePrestige.mathThreshold = 2;
 	}
 	
-	if(player.mathematicianCurrPerTick >= updatePrestige.proofThreshold){
+	if(D(player.mathematicianCurrPerTick).gte(updatePrestige.proofThreshold)){
 		$("#mathematiciansToCurr").hide();
 		$("#mathematicianCurrPerTick").show();
 		updatePrestige.proofThreshold = 1;
@@ -535,7 +629,7 @@ function updateResetCurrBuyables(){
         }
         var afford = true;
         for (var j = 0; j < numTiers - 1; j++){
-            if (player.resetCurr[j] < player.currBuyables[i].cost[j]){
+            if (D(player.resetCurr[j]).lt(player.currBuyables[i].cost[j])){
                 afford = false;
                 buttonList[i].className = "button";
                 break;
@@ -602,7 +696,7 @@ function updateUpgrades(){
 	
 	if(player.numToBuy == "Max"){
     	for(var i = 0; i < numTiers; i++){
-    		if(player.money < player.tierUpgradeCosts[i]){
+    		if(D(player.money).lt(player.tierUpgradeCosts[i])){
     			buttonList[i].className = "button";
     		}
     		else{
@@ -610,7 +704,7 @@ function updateUpgrades(){
     		}
     	}
     	for(var i = 0; i < 2; i++){
-    		if(player.money < player.upgradeCosts[i]){
+    		if(D(player.money).lt(player.upgradeCosts[i])){
     			buttonList[i + numTiers].className = "button";
     		}
     		else{
@@ -621,7 +715,7 @@ function updateUpgrades(){
     else{
         for(var i = 0; i < numTiers; i++){
             var cost = calcTotalPrice(player.tierUpgradeCosts[i], 1000, player.numToBuy);
-            if(player.money < cost){
+            if(D(player.money).lt(cost)){
                 buttonList[i].className = "button";
             }
             else{
@@ -630,7 +724,7 @@ function updateUpgrades(){
         }
         for(var i = 0; i < 2; i++){
             var cost = calcTotalPrice(player.upgradeCosts[i], upgradeCostFactor[i], player.numToBuy);
-            if(player.money < cost){
+            if(D(player.money).lt(cost)){
                 buttonList[i + numTiers].className = "button";
             }
             else{
@@ -692,12 +786,12 @@ function moneyButtonClick(amount) {
         player.clickTracker = amount % player.clicksToGain;
         addMoneyPerClick(D(0.1).times(player.mult[0]).times(toAdd).times(globalMult[0]));
         for(var i = 0; i < numTiers - 1; i++){
-            player.buildings[5*i + 3].owned += Math.round(player.buildings[5*(i+1) + 3].owned*player.mult[i+1]*globalMult[i+1] * Math.floor(amount / player.clicksToGain));
+            player.buildings[5*i + 3].owned = D(player.buildings[5*i + 3].owned).plus(D(player.buildings[5*(i+1) + 3].owned).times(player.mult[i+1]).times(globalMult[i+1]).times(Math.floor(amount / player.clicksToGain)).floor());
         }
         ifUpdate = true;
     }
         
-	player.moneyPerAutoclick = player.upgrades[0] * player.moneyPerClick;
+	player.moneyPerAutoclick = D(player.upgrades[0]).times(player.moneyPerClick);
 	updateMoney();
 	if(ifUpdate) updateInventory();
 }
@@ -711,7 +805,7 @@ function versionControl(ifImport){
 		}
 		alert("Your save has been wiped as part of an update. Sorry for the inconvenience.\nWipe goes with: version " + 0.22);
 		init();
-		localStorage.setItem("playerStored", JSON.stringify(player));
+		localStorage.setItem("playerStored", JSON.stringify(serializePlayer()));
 		return;
 	}
 	if(player.versionNum < 0.3){
@@ -750,18 +844,21 @@ function versionControl(ifImport){
 		}
 	}
 	if(player.versionNum < 0.33){
-		if(isNaN(player.upgradeCosts[1])) player.upgradeCosts[1] = 10000000 * Math.pow(100, 24);
+		if(player.upgradeCosts[1] === null || typeof player.upgradeCosts[1] === 'undefined' || isNaN(player.upgradeCosts[1])) player.upgradeCosts[1] = D("1e55");
 	}
 	if(player.versionNum == 0.34){
-		player.proofsToNextCurr = 10000000000000;
+		player.proofsToNextCurr = D("10000000000000");
 		player.proofsToCurrTracker = 0;
-		player.mathematiciansToNextCurr = 7000000000;
+		player.mathematiciansToNextCurr = D(7000000000);
 		player.mathematiciansToNextCurrTracker = 0;
-		player.totalMoneyEarned = 0;
-		player.totalProofs = 0;
+		player.totalMoneyEarned = D(0);
+		player.totalProofs = D(0);
 		player.totalClicks = 0;
 		player.totalManualClicks = 0;
 		player.totalTicks = 0;
+	}
+	if(player.versionNum < 0.35){
+		wrapDecimalFields(player);
 	}
 	if(player.versionNum < versionNum || typeof player.versionNum == 'undefined'){
 		player.versionNum = versionNum;
@@ -816,18 +913,17 @@ $(document).ready(function(){
 function buyBuilding(index){
 	var numToBuy, moneyCost, proofCost;
 	if(player.numToBuy == "Max"){
-		var numToBuy = 0;
-		while(D(calcTotalPrice(player.buildings[index].moneyCost, player.buildings[index].factor, numToBuy)).lte(D(player.money)) && D(calcTotalPrice(player.buildings[index].proofCost, player.buildings[index].factor, numToBuy)).lte(D(player.proofs))){
-			numToBuy++;
-		}
-		numToBuy--;
+		var building = player.buildings[index];
+		var byMoney = maxAffordable(building.moneyCost, building.factor, player.money);
+		var byProofs = maxAffordable(building.proofCost, building.factor, player.proofs, function(n){ return calcTotalPrice(building.proofCost, building.factor, n).round(); });
+		var numToBuy = Math.min(byMoney, byProofs);
 	}
 	else numToBuy = player.numToBuy;
-	
-	if(numToBuy <= 0) return;
-	
+
+	if(!(numToBuy > 0)) return;
+
 	moneyCost = calcTotalPrice(player.buildings[index].moneyCost, player.buildings[index].factor, numToBuy);
-	proofCost = calcTotalPrice(player.buildings[index].proofCost, player.buildings[index].factor, numToBuy);
+	proofCost = calcTotalPrice(player.buildings[index].proofCost, player.buildings[index].factor, numToBuy).round();
 	
 	if(D(player.money).gte(D(moneyCost)) && D(player.proofs).gte(D(proofCost))){
 		
@@ -838,27 +934,27 @@ function buyBuilding(index){
 		player.proofs = D(player.proofs).minus(D(proofCost));
 			
 		player.buildings[index].moneyCost = D(player.buildings[index].moneyCost).times(D(player.buildings[index].factor).pow(numToBuy));
-		player.buildings[index].proofCost = D(player.buildings[index].proofCost).times(D(player.buildings[index].factor).pow(numToBuy));
+		player.buildings[index].proofCost = D(player.buildings[index].proofCost).times(D(player.buildings[index].factor).pow(numToBuy)).round();
 		
 		calcMult(Math.ceil(index/5.0 + 0.1)); //picks the right multiplier based on the index
 		switch(index){
 			case 0: //deriv1
-				addMoneyPerSecond(player.deriv1Money * player.mult[0] * numToBuy * globalMult[0]);
-				addNetMoneyPerSecond(player.deriv1Money * player.mult[0] * numToBuy * globalMult[0]);
+				addMoneyPerSecond(D(player.deriv1Money).times(player.mult[0]).times(numToBuy).times(globalMult[0]));
+				addNetMoneyPerSecond(D(player.deriv1Money).times(player.mult[0]).times(numToBuy).times(globalMult[0]));
 				break;
 			case 1: //combinatorics
 				player.proofsPerSecond = D(player.proofsPerSecond).plus(D(1).times(player.mult[0]).times(numToBuy).times(globalMult[0])).floor();
-				addNetMoneyPerSecond(-player.costPerProof * player.mult[0] * numToBuy * globalMult[0]);
+				addNetMoneyPerSecond(D(player.costPerProof).times(player.mult[0]).times(numToBuy).times(globalMult[0]).neg());
 				break;
 			case 2: //computer
-				addMoneyPerSecond(2 * player.mult[0] * numToBuy * globalMult[0]);
-				addNetMoneyPerSecond(2 * player.mult[0] * numToBuy * globalMult[0]);
+				addMoneyPerSecond(D(2).times(player.mult[0]).times(numToBuy).times(globalMult[0]));
+				addNetMoneyPerSecond(D(2).times(player.mult[0]).times(numToBuy).times(globalMult[0]));
 				break;
 			case 3: //high schooler
-				addMoneyPerClick(0.1 * player.mult[0] * numToBuy * globalMult[0]);
+				addMoneyPerClick(D("0.1").times(player.mult[0]).times(numToBuy).times(globalMult[0]));
 				break;
 			case 4: //mathematician
-				player.mathematiciansToNextCurr -= numToBuy;
+				player.mathematiciansToNextCurr = D(player.mathematiciansToNextCurr).minus(numToBuy);
 			default:
 				break;
 		}
@@ -872,22 +968,18 @@ function buyBuilding(index){
 function buyTierUpgrade(index){
     var numToBuy, cost;
     if(player.numToBuy == "Max"){
-        var numToBuy = 0;
-        while(calcTotalPrice(player.tierUpgradeCosts[index], 1000, numToBuy) <= player.money){
-            numToBuy++;
-        }
-        numToBuy--;
+        var numToBuy = maxAffordable(player.tierUpgradeCosts[index], 1000, player.money);
     }
     else numToBuy = player.numToBuy;
-    
-    if(numToBuy <= 0) return;
+
+    if(!(numToBuy > 0)) return;
     
     cost = calcTotalPrice(player.tierUpgradeCosts[index], 1000, numToBuy);
     
 	if(D(player.money).gte(D(cost))){
 		player.tierUpgrades[index]+= numToBuy;
 
-		addMoney(-cost);
+		addMoney(D(cost).neg());
 		player.tierUpgradeCosts[index] = D(player.tierUpgradeCosts[index]).times(D(1000).pow(numToBuy));
 		calcMult(index + 1);
 		
@@ -899,21 +991,17 @@ function buyTierUpgrade(index){
 function buyUpgrade(index) {
 	var numToBuy, cost;
 	if (player.numToBuy == "Max") {
-		var numToBuy = 0;
-		while (calcTotalPrice(player.upgradeCosts[index], upgradeCostFactor[index], numToBuy) <= player.money) {
-			numToBuy++;
-		}
-		numToBuy--;
+		var numToBuy = maxAffordable(player.upgradeCosts[index], upgradeCostFactor[index], player.money);
 	} else numToBuy = player.numToBuy;
 
-	if (numToBuy <= 0) return;
+	if (!(numToBuy > 0)) return;
 
 	cost = calcTotalPrice(player.upgradeCosts[index], upgradeCostFactor[index], numToBuy);
 
 	if (D(player.money).gte(D(cost))) {
 		player.upgrades[index] += numToBuy;
 
-		addMoney(-cost);
+		addMoney(D(cost).neg());
 		player.upgradeCosts[index] = D(player.upgradeCosts[index]).times(D(upgradeCostFactor[index]).pow(numToBuy));
 
 		if (index == 1)	player.clickPower += numToBuy;
@@ -929,10 +1017,10 @@ function buyCurrBuyable(index) {
 	if (index % 6 != 0){
 		if(!player.currBuyables[index - 1].owned) return; //lower tier one not owned
 	}
-	for (var i = 0; i < numTiers - 1; i++) if (player.resetCurr[i] < player.currBuyables[index].cost[i]) return; //not enough curr
+	for (var i = 0; i < numTiers - 1; i++) if (D(player.resetCurr[i]).lt(player.currBuyables[index].cost[i])) return; //not enough curr
 
 	player.currBuyables[index].owned = true;
-	for (var i = 0; i < numTiers - 1; i++) player.resetCurr[i] -= player.currBuyables[index].cost[i];
+	for (var i = 0; i < numTiers - 1; i++) player.resetCurr[i] = D(player.resetCurr[i]).minus(player.currBuyables[index].cost[i]);
 	calcGlobalMult();
 
 	switch(index) {
@@ -1011,19 +1099,19 @@ var update = function(){
 	
 	do{
 		//adds money
-		addMoney(player.buildings[0].owned * player.deriv1Money * player.mult[0] * globalMult[0] * player.timeMult);
-		addMoney(player.buildings[2].owned * 2 * player.mult[0] * globalMult[0] * player.timeMult);
-		
+		addMoney(D(player.buildings[0].owned).times(player.deriv1Money).times(player.mult[0]).times(globalMult[0]).times(player.timeMult));
+		addMoney(D(player.buildings[2].owned).times(2).times(player.mult[0]).times(globalMult[0]).times(player.timeMult));
+
 		//checks if enough money to add full amount of proofs: if so, adds proofs, otherwise, adds as many proofs as possible
 		if(D(player.money).gte(D(player.buildings[1].owned).times(player.costPerProof).times(player.mult[0]).times(globalMult[0]).times(player.timeMult))){
-			addProofs(player.buildings[1].owned * player.mult[0] * globalMult[0] * player.timeMult);
+			addProofs(D(player.buildings[1].owned).times(player.mult[0]).times(globalMult[0]).times(player.timeMult));
 		}
-		else addProofs(Math.floor(player.money / player.costPerProof));
-		
+		else addProofs(D(player.money).div(player.costPerProof).floor());
+
 		if(update.count >= player.buildingInterval){
-			player.mathematicianCurrPerTick = 0;
+			player.mathematicianCurrPerTick = D(0);
 		}
-		player.proofCurrPerTick = 0;
+		player.proofCurrPerTick = D(0);
 		//does stuff every buildingInterval ticks
 		if(update.count >= player.buildingInterval){
 			inventoryAdder(Math.floor(update.count / player.buildingInterval));
@@ -1037,51 +1125,56 @@ var update = function(){
 		}
 		
 		//checks if enough proofs/mathematicians for reset currency: if so, adds reset currency
-		if(player.proofsToNextCurr > -10000 * Math.pow(10 * (10 + player.proofsToCurrTracker), 6)){
-			while(player.proofsToNextCurr < 0){
-				player.resetCurrTracker++;
-				player.proofCurrPerTick += 1 / player.timeMult;
+		if(D(player.proofsToNextCurr).gt(D(-10000).times(D(10).times(D(10).plus(player.proofsToCurrTracker)).pow(6)))){
+			while(D(player.proofsToNextCurr).lt(0)){
+				player.resetCurrTracker = D(player.resetCurrTracker).plus(1);
+				player.proofCurrPerTick = D(player.proofCurrPerTick).plus(D(1).div(player.timeMult));
 				player.proofsToCurrTracker++;
-				player.proofsToNextCurr += 10 * Math.pow(10 * (10 + player.proofsToCurrTracker), 6);
+				player.proofsToNextCurr = D(player.proofsToNextCurr).plus(D(10).times(D(10).times(D(10).plus(player.proofsToCurrTracker)).pow(6)));
 			}
 		}
 		else{
-			var currToGain = Math.ceil(Math.pow(-player.proofsToNextCurr/(10000000/7) + Math.pow(10+player.proofsToCurrTracker, 7), 1/7)) - 10 - player.proofsToCurrTracker; //approximate reset curr gained without while loop
-			if(-player.proofsToNextCurr > 1e106) currToGain += currToGain / 1e6; //deals with inaccuracy in numbering
-			player.proofsToNextCurr += 10000000/7 * (Math.pow(10 + currToGain + player.proofsToCurrTracker, 7) - Math.pow(10 + player.proofsToCurrTracker - 1, 7));
-			player.resetCurrTracker += currToGain;
-			player.proofCurrPerTick += currToGain / player.timeMult;
-			player.proofsToCurrTracker += currToGain;
+			var proofTracker = player.proofsToCurrTracker;
+			var proofInside = D(player.proofsToNextCurr).neg().div(D(10000000).div(7)).plus(D(10).plus(proofTracker).pow(7));
+			var proofCurrToGain = proofInside.pow(D(1).div(7)).ceil().minus(10).minus(proofTracker);
+			var proofGainNumber = proofCurrToGain.toNumber();
+			player.proofsToNextCurr = D(player.proofsToNextCurr).plus(D(10000000).div(7).times(D(10).plus(proofGainNumber).plus(proofTracker).pow(7).minus(D(9).plus(proofTracker).pow(7))));
+			player.resetCurrTracker = D(player.resetCurrTracker).plus(proofCurrToGain);
+			player.proofCurrPerTick = D(player.proofCurrPerTick).plus(proofCurrToGain.div(player.timeMult));
+			player.proofsToCurrTracker += proofGainNumber;
 		}
-		
-		if(player.mathematiciansToNextCurr > -7000000 * Math.pow(10 + player.mathematiciansToNextCurrTracker, 6)){
-			while(player.mathematiciansToNextCurr < 0){
-				player.resetCurrTracker++;
-				player.mathematicianCurrPerTick += 1 / player.timeMult;
+
+		if(D(player.mathematiciansToNextCurr).gt(D(-7000000).times(D(10).plus(player.mathematiciansToNextCurrTracker).pow(6)))){
+			while(D(player.mathematiciansToNextCurr).lt(0)){
+				player.resetCurrTracker = D(player.resetCurrTracker).plus(1);
+				player.mathematicianCurrPerTick = D(player.mathematicianCurrPerTick).plus(D(1).div(player.timeMult));
 				player.mathematiciansToNextCurrTracker++;
-				player.mathematiciansToNextCurr += 7000 * Math.pow(10 + player.mathematiciansToNextCurrTracker, 6)
+				player.mathematiciansToNextCurr = D(player.mathematiciansToNextCurr).plus(D(7000).times(D(10).plus(player.mathematiciansToNextCurrTracker).pow(6)));
 			}
 		}
 		else{
-			var currToGain = Math.ceil(Math.pow(-player.mathematiciansToNextCurr/1000 + Math.pow(10+player.mathematiciansToNextCurrTracker, 7), 1/7)) - 10 - player.mathematiciansToNextCurrTracker; //approximate reset curr gained without while loop
-			player.mathematiciansToNextCurr += 1000 * (Math.pow(10 + currToGain + player.mathematiciansToNextCurrTracker, 7) - Math.pow(10 + player.mathematiciansToNextCurrTracker - 1, 7));
-			player.resetCurrTracker += currToGain;
-			player.mathematiciansToNextCurrTracker += currToGain;
-			player.mathematicianCurrPerTick += currToGain / player.timeMult;
+			var mathTracker = player.mathematiciansToNextCurrTracker;
+			var mathInside = D(player.mathematiciansToNextCurr).neg().div(1000).plus(D(10).plus(mathTracker).pow(7));
+			var mathCurrToGain = mathInside.pow(D(1).div(7)).ceil().minus(10).minus(mathTracker);
+			var mathGainNumber = mathCurrToGain.toNumber();
+			player.mathematiciansToNextCurr = D(player.mathematiciansToNextCurr).plus(D(1000).times(D(10).plus(mathGainNumber).plus(mathTracker).pow(7).minus(D(9).plus(mathTracker).pow(7))));
+			player.resetCurrTracker = D(player.resetCurrTracker).plus(mathCurrToGain);
+			player.mathematiciansToNextCurrTracker += mathGainNumber;
+			player.mathematicianCurrPerTick = D(player.mathematicianCurrPerTick).plus(mathCurrToGain.div(player.timeMult));
 		}
 		
 		//recalculates money/proofs per tick
-		player.moneyPerClick = ((player.buildings[3].owned * player.mult[0] * 0.1) + 1) * globalMult[0];
-		player.moneyPerSecond = (((player.buildings[0].owned * player.deriv1Money * player.mult[0]) + (player.buildings[2].owned * 2 * player.mult[0])) * globalMult[0]);
-		player.proofsPerSecond = Math.round(player.buildings[1].owned * player.mult[0] * globalMult[0]);
-		player.netMoneyPerSecond = player.moneyPerSecond - (player.proofsPerSecond * player.costPerProof);
-		player.moneyPerAutoclick = player.upgrades[0] * player.moneyPerClick;
+		player.moneyPerClick = D(player.buildings[3].owned).times(player.mult[0]).times(0.1).plus(1).times(globalMult[0]);
+		player.moneyPerSecond = D(player.buildings[0].owned).times(player.deriv1Money).times(player.mult[0]).plus(D(player.buildings[2].owned).times(2).times(player.mult[0])).times(globalMult[0]);
+		player.proofsPerSecond = D(player.buildings[1].owned).times(player.mult[0]).times(globalMult[0]).floor();
+		player.netMoneyPerSecond = D(player.moneyPerSecond).minus(D(player.proofsPerSecond).times(player.costPerProof));
+		player.moneyPerAutoclick = D(player.upgrades[0]).times(player.moneyPerClick);
 		
 		update.count += player.timeMult;
 		update.count2 += player.timeMult;
 		player.totalTicks += player.timeMult;
 		
-		player.updateInterval = 1000 * Math.pow(0.98, Math.log(player.buildings[4].owned * player.mult[0] * globalMult[0] + 1));
+		player.updateInterval = 1000 * Math.pow(0.98, D(player.buildings[4].owned).times(player.mult[0]).times(globalMult[0]).plus(1).log10() * Math.LN10);
 		
 		//updateResetCurrBuyables fixes minimization by running until the interval tracker is less than 0 if the thing isn't active
 		if(!isActive) update.intervalTracker -= player.updateInterval * player.timeMult;

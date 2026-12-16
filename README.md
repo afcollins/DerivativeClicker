@@ -7,6 +7,9 @@ Github Pages hosted version of Derivative Clicker
 Changelog
 =========
 
+###Version 0.35 (12/16/2026)
+Migrated money-economy numbers to break_infinity Decimals (values past 1e308 now work; infini-reset still triggers at ~1.8e308). Saves from older versions migrate automatically. No balance changes.
+
 ###Version 0.341 (01/06/2015)
 Fix some variables not resetting
 
