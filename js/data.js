@@ -190,7 +190,7 @@ var infiniResetPlayer = {
 	resetCurr: [0, 0, 0, 0, 0, 0, 0]
 }
 
-var versionNum = 0.341;
+var versionNum = 0.35;
 
 //these variables hold constants between plays
 var upgradeCostFactor = [1.5, 100];
@@ -198,4 +198,4 @@ var upgradeCostFactor = [1.5, 100];
 var globalMult = [1, 1, 1, 1, 1, 1, 1];
 
 var numTiers = 7;
-var DECIMAL_FIELDS = [];
+var DECIMAL_FIELDS = ["money","moneyPerSecond","netMoneyPerSecond","moneyPerClick","moneyPerAutoclick","proofs","proofsPerSecond","totalMoneyEarned","totalProofs","tierUpgradeCosts[]","upgradeCosts[]","proofsToNextCurr","mathematiciansToNextCurr","resetCurrTracker","proofCurrPerTick","mathematicianCurrPerTick","resetCurr[]","buildings[].owned","buildings[].manual","buildings[].moneyCost","buildings[].proofCost"];

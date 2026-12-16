@@ -14,34 +14,36 @@ window.onblur = function(){isActive=false;};
 
 //functions that add to variables
 function addMoney(money) {
-	player.money = Math.round((player.money + money)*100)/100;
-	if(money > 0){
-		player.totalMoneyEarned = Math.round((player.totalMoneyEarned + money)*100)/100;
+	player.money = D(player.money).plus(D(money));
+	if(D(money).gt(0)){
+		player.totalMoneyEarned = D(player.totalMoneyEarned).plus(D(money));
 	}
-	if(player.money < 0) player.money = 0;
+	if(D(player.money).lt(0)) player.money = D(0);
 }
 
 function addMoneyPerSecond(mps){
-	player.moneyPerSecond = Math.round((player.moneyPerSecond + mps)*100)/100;
+	player.moneyPerSecond = D(player.moneyPerSecond).plus(D(mps));
 }
 
 function addNetMoneyPerSecond(nmps){
-	player.netMoneyPerSecond = Math.round((player.netMoneyPerSecond + nmps)*100)/100;
+	player.netMoneyPerSecond = D(player.netMoneyPerSecond).plus(D(nmps));
 }
 
 function addMoneyPerClick(mpc){
-	player.moneyPerClick = Math.round((player.moneyPerClick + mpc)*100)/100;
+	player.moneyPerClick = D(player.moneyPerClick).plus(D(mpc));
 }
 
 function addProofs(proofs){
-	player.proofs += Math.round(proofs);
-	player.proofsToNextCurr -= Math.round(proofs);
-	player.totalProofs += Math.round(proofs);
-	addMoney(-Math.round(proofs) * player.costPerProof);
+	var p = D(proofs).floor();
+	player.proofs = D(player.proofs).plus(p);
+	player.proofsToNextCurr = D(player.proofsToNextCurr).minus(p);
+	player.totalProofs = D(player.totalProofs).plus(p);
+	addMoney(D(p).neg().times(D(player.costPerProof)));
 }
 
 //function to display values
 function displayNum(num, ifMoney){
+	num = (num instanceof Decimal) ? num : D(num);
 	displayNum.suffixes = ["K", "M", "B", "T", "Qa", "Qt", "Sx", "Sp", "Oc", "Nn", "Dc", "UDc", "DDc", "TDc", "QaDc", "QtDc", "SxDc", "SpDc", "ODc", "NDc", "Vi", 
 						   "UVi", "DVi", "TVi", "QaVi", "QtVi", "SxVi", "SpVi", "OcVi", "NnVi", "Tg", "UTg", "DTg", "TTg", "QaTg", "QtTg", "SxTg", "SpTg", "OcTg", "NnTg", "Qd",
 						   "UQd", "DQd", "TQd", "QaQd", "QtQd", "SxQd", "SpQd", "OcQd", "NnQd", "Qq", "UQq", "DQq", "TQq", "QaQq", "QtQq", "SxQq", "SpQq", "OcQq", "NnQq", "Sg"]
@@ -67,18 +69,18 @@ function calcMult(mult){
 		totalBuildings += player.buildings[i].manual;
 	}
 	
-	player.mult[index] = Math.round(10000 + (player.tierUpgrades[index] * calcMult.factors[index] * totalBuildings * 10000)) / 10000;
+	player.mult[index] = D(10000).plus(D(player.tierUpgrades[index]).times(calcMult.factors[index]).times(totalBuildings).times(10000)).div(10000).toNumber();
 }
 
 function calcGlobalMult(){
 	for(var i = 0; i < globalMult.length; i++){
-		globalMult[i] = parseFloat((player.resetCurr[i] * 0.01) + 1).toFixed(2);
+		globalMult[i] = parseFloat(D(player.resetCurr[i]).times(0.01).plus(1).toFixed(2));
 	}
 }
 
 //function that calculates price of buying multiple buildings at once
 function calcTotalPrice(price, factor, number){
-	return price*((Math.pow(factor, number) - 1)/(factor - 1));
+	return D(price).times(D(factor).pow(number).minus(1).div(D(factor).minus(1)));
 }
 
 function checkAchievement(index){
@@ -671,24 +673,24 @@ function updateAll(){
 //this is a function to click the money button: allows auto button clicking
 function moneyButtonClick(amount) {
 	var ifUpdate = false;
-	addMoney(player.moneyPerClick * amount);
+	addMoney(D(player.moneyPerClick).times(amount));
 	player.clickTracker += amount;
 	player.totalClicks += amount;
 	if(player.clickTracker < 5000 * player.clicksToGain){ //while loop gets executed max 5000 times
     	while(player.clickTracker >= player.clicksToGain){
-    		var toAdd = Math.round(player.buildings[8].owned * player.mult[1] * globalMult[1])
+    		var toAdd = D(player.buildings[8].owned).times(player.mult[1]).times(globalMult[1]).floor()
     		player.clickTracker -= player.clicksToGain;
-    		addMoneyPerClick(0.1 * player.mult[0] * toAdd * globalMult[0]);
+    		addMoneyPerClick(D(0.1).times(player.mult[0]).times(toAdd).times(globalMult[0]));
     		for(var i = 0; i < numTiers - 1; i++){
-    			player.buildings[5*i + 3].owned += Math.round(player.buildings[5*(i+1) + 3].owned*player.mult[i+1]*globalMult[i+1]);
+    			player.buildings[5*i + 3].owned = D(player.buildings[5*i + 3].owned).plus(D(player.buildings[5*(i+1) + 3].owned).times(player.mult[i+1]).times(globalMult[i+1]).floor());
     		}
     	}
     	ifUpdate = true;
     }
     else{ //removes iterative component for large numbers
-        var toAdd = Math.round(player.buildings[8].owned * player.mult[1] * globalMult[1] * Math.floor(amount / player.clicksToGain));
+        var toAdd = D(player.buildings[8].owned).times(player.mult[1]).times(globalMult[1]).times(Math.floor(amount / player.clicksToGain)).floor();
         player.clickTracker = amount % player.clicksToGain;
-        addMoneyPerClick(0.1 * player.mult[0] * toAdd * globalMult[0]);
+        addMoneyPerClick(D(0.1).times(player.mult[0]).times(toAdd).times(globalMult[0]));
         for(var i = 0; i < numTiers - 1; i++){
             player.buildings[5*i + 3].owned += Math.round(player.buildings[5*(i+1) + 3].owned*player.mult[i+1]*globalMult[i+1] * Math.floor(amount / player.clicksToGain));
         }
@@ -815,7 +817,7 @@ function buyBuilding(index){
 	var numToBuy, moneyCost, proofCost;
 	if(player.numToBuy == "Max"){
 		var numToBuy = 0;
-		while(calcTotalPrice(player.buildings[index].moneyCost, player.buildings[index].factor, numToBuy) <= player.money && Math.round(calcTotalPrice(player.buildings[index].proofCost, player.buildings[index].factor, numToBuy)) <= player.proofs){
+		while(D(calcTotalPrice(player.buildings[index].moneyCost, player.buildings[index].factor, numToBuy)).lte(D(player.money)) && D(calcTotalPrice(player.buildings[index].proofCost, player.buildings[index].factor, numToBuy)).lte(D(player.proofs))){
 			numToBuy++;
 		}
 		numToBuy--;
@@ -825,18 +827,18 @@ function buyBuilding(index){
 	if(numToBuy <= 0) return;
 	
 	moneyCost = calcTotalPrice(player.buildings[index].moneyCost, player.buildings[index].factor, numToBuy);
-	proofCost = Math.round(calcTotalPrice(player.buildings[index].proofCost, player.buildings[index].factor, numToBuy));
+	proofCost = calcTotalPrice(player.buildings[index].proofCost, player.buildings[index].factor, numToBuy);
 	
-	if(player.money >= moneyCost && player.proofs >= proofCost){
+	if(D(player.money).gte(D(moneyCost)) && D(player.proofs).gte(D(proofCost))){
 		
-		player.buildings[index].owned += numToBuy;
-		player.buildings[index].manual += numToBuy;
+		player.buildings[index].owned = D(player.buildings[index].owned).plus(D(numToBuy));
+		player.buildings[index].manual = D(player.buildings[index].manual).plus(D(numToBuy));
 			
-		addMoney(-moneyCost);
-		player.proofs -= proofCost;
+		addMoney(D(moneyCost).neg());
+		player.proofs = D(player.proofs).minus(D(proofCost));
 			
-		player.buildings[index].moneyCost = Math.round((player.buildings[index].moneyCost * Math.pow(player.buildings[index].factor, numToBuy))*100)/100;
-		player.buildings[index].proofCost = Math.round(player.buildings[index].proofCost * Math.pow(player.buildings[index].factor, numToBuy));
+		player.buildings[index].moneyCost = D(player.buildings[index].moneyCost).times(D(player.buildings[index].factor).pow(numToBuy));
+		player.buildings[index].proofCost = D(player.buildings[index].proofCost).times(D(player.buildings[index].factor).pow(numToBuy));
 		
 		calcMult(Math.ceil(index/5.0 + 0.1)); //picks the right multiplier based on the index
 		switch(index){
@@ -845,8 +847,7 @@ function buyBuilding(index){
 				addNetMoneyPerSecond(player.deriv1Money * player.mult[0] * numToBuy * globalMult[0]);
 				break;
 			case 1: //combinatorics
-				player.proofsPerSecond += 1 * player.mult[0] * numToBuy * globalMult[0];
-				player.proofsPerSecond = Math.floor(player.proofsPerSecond);
+				player.proofsPerSecond = D(player.proofsPerSecond).plus(D(1).times(player.mult[0]).times(numToBuy).times(globalMult[0])).floor();
 				addNetMoneyPerSecond(-player.costPerProof * player.mult[0] * numToBuy * globalMult[0]);
 				break;
 			case 2: //computer
@@ -883,11 +884,11 @@ function buyTierUpgrade(index){
     
     cost = calcTotalPrice(player.tierUpgradeCosts[index], 1000, numToBuy);
     
-	if(player.money >= cost){
+	if(D(player.money).gte(D(cost))){
 		player.tierUpgrades[index]+= numToBuy;
 
 		addMoney(-cost);
-		player.tierUpgradeCosts[index] = Math.round((player.tierUpgradeCosts[index] * Math.pow(1000, numToBuy))*100)/100;
+		player.tierUpgradeCosts[index] = D(player.tierUpgradeCosts[index]).times(D(1000).pow(numToBuy));
 		calcMult(index + 1);
 		
 		updateUpgrades();
@@ -909,11 +910,11 @@ function buyUpgrade(index) {
 
 	cost = calcTotalPrice(player.upgradeCosts[index], upgradeCostFactor[index], numToBuy);
 
-	if (player.money >= cost) {
+	if (D(player.money).gte(D(cost))) {
 		player.upgrades[index] += numToBuy;
 
 		addMoney(-cost);
-		player.upgradeCosts[index] = Math.round((player.upgradeCosts[index] * Math.pow(upgradeCostFactor[index], numToBuy)) * 100) / 100;
+		player.upgradeCosts[index] = D(player.upgradeCosts[index]).times(D(upgradeCostFactor[index]).pow(numToBuy));
 
 		if (index == 1)	player.clickPower += numToBuy;
 
@@ -1014,7 +1015,7 @@ var update = function(){
 		addMoney(player.buildings[2].owned * 2 * player.mult[0] * globalMult[0] * player.timeMult);
 		
 		//checks if enough money to add full amount of proofs: if so, adds proofs, otherwise, adds as many proofs as possible
-		if(player.money >= player.buildings[1].owned * player.costPerProof * player.mult[0] * globalMult[0] * player.timeMult){
+		if(D(player.money).gte(D(player.buildings[1].owned).times(player.costPerProof).times(player.mult[0]).times(globalMult[0]).times(player.timeMult))){
 			addProofs(player.buildings[1].owned * player.mult[0] * globalMult[0] * player.timeMult);
 		}
 		else addProofs(Math.floor(player.money / player.costPerProof));
@@ -1088,7 +1089,7 @@ var update = function(){
 	}while(!isActive && update.intervalTracker > 0 && elapsedTime > player.updateInterval);
 	
 	//deals with infini-resets
-	if(!isFinite(player.money)){
+	if(D(player.money).gte(D("1.7976931348623157e308"))){
 		infiniReset();
 	}
 	
@@ -1130,17 +1131,17 @@ setInterval(save, 60000);
 function inventoryAdder(amount){
     if(amount < 250){
         while(amount > 0){
-        	player.mathematiciansToNextCurr -= Math.round(player.buildings[9].owned * player.mult[1] * globalMult[1]);
+        	player.mathematiciansToNextCurr = D(player.mathematiciansToNextCurr).minus(D(player.buildings[9].owned).times(player.mult[1]).times(globalMult[1]).floor());
         	
         	for(var i = 0; i < player.buildings.length - 5; i++){
         		switch(i % 5){
         			case 0:
         			case 1:
         			case 4:
-        				player.buildings[i].owned += Math.round(player.buildings[i+5].owned * player.mult[Math.floor(i/5) + 1] * globalMult[Math.floor(i/5) + 1]);
+        				player.buildings[i].owned = D(player.buildings[i].owned).plus(D(player.buildings[i+5].owned).times(player.mult[Math.floor(i/5) + 1]).times(globalMult[Math.floor(i/5) + 1]).floor());
         				break;
         			case 2:
-        				player.buildings[i].owned += Math.round(3 * player.buildings[i+5].owned * player.mult[Math.floor(i/5) + 1] * globalMult[Math.floor(i/5) + 1]);
+        				player.buildings[i].owned = D(player.buildings[i].owned).plus(D(3).times(player.buildings[i+5].owned).times(player.mult[Math.floor(i/5) + 1]).times(globalMult[Math.floor(i/5) + 1]).floor());
         				break;
         			default:
         				break;
@@ -1150,17 +1151,17 @@ function inventoryAdder(amount){
         }
     }
     else{
-        player.mathematiciansToNextCurr -= Math.round(player.buildings[9].owned * player.mult[1] * globalMult[1] * amount);
+        player.mathematiciansToNextCurr = D(player.mathematiciansToNextCurr).minus(D(player.buildings[9].owned).times(player.mult[1]).times(globalMult[1]).times(amount).floor());
         
         for(var i = 0; i < player.buildings.length - 5; i++){
             switch(i % 5){
                 case 0:
                 case 1:
                 case 4:
-                    player.buildings[i].owned += Math.round(player.buildings[i+5].owned * player.mult[Math.floor(i/5) + 1] * globalMult[Math.floor(i/5) + 1]) * amount;
+                    player.buildings[i].owned = D(player.buildings[i].owned).plus(D(player.buildings[i+5].owned).times(player.mult[Math.floor(i/5) + 1]).times(globalMult[Math.floor(i/5) + 1]).floor().times(amount));
                     break;
                 case 2:
-                    player.buildings[i].owned += Math.round(3 * player.buildings[i+5].owned * player.mult[Math.floor(i/5) + 1] * globalMult[Math.floor(i/5) + 1]) * amount;
+                    player.buildings[i].owned = D(player.buildings[i].owned).plus(D(3).times(player.buildings[i+5].owned).times(player.mult[Math.floor(i/5) + 1]).times(globalMult[Math.floor(i/5) + 1]).floor().times(amount));
                     break;
                 default:
                     break;
