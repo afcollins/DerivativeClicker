@@ -346,6 +346,32 @@ body {
 	background-color: #ADBAFF;
 }
 
+body.pastel .button { background-color: #DCD5C8; }
+body.pastel .buttonLit { background-color: #FFD9E8; }
+body.pastel .buttonLit:hover { background-color: #FFAFD2; }
+body.pastel #moneyButton { background-color: #FFD9E8; }
+body.pastel #numToBuy, body.pastel #numToBuy2 { background-color: #FFE9F2; }
+
+/* per-tier pastel rainbow for affordable building tiles */
+body.pastel #inventoryTable tr.tier1 .buttonLit, body.pastel #upgradesTable tr.tier1 .buttonLit { background-color: #FFD9E8; }
+body.pastel #inventoryTable tr.tier1 .buttonLit:hover, body.pastel #upgradesTable tr.tier1 .buttonLit:hover { background-color: #FFAFD2; }
+body.pastel #inventoryTable tr.tier2 .buttonLit, body.pastel #upgradesTable tr.tier2 .buttonLit { background-color: #FFE3C2; }
+body.pastel #inventoryTable tr.tier2 .buttonLit:hover, body.pastel #upgradesTable tr.tier2 .buttonLit:hover { background-color: #FFC98F; }
+body.pastel #inventoryTable tr.tier3 .buttonLit, body.pastel #upgradesTable tr.tier3 .buttonLit { background-color: #FFF3B0; }
+body.pastel #inventoryTable tr.tier3 .buttonLit:hover, body.pastel #upgradesTable tr.tier3 .buttonLit:hover { background-color: #FFE066; }
+body.pastel #inventoryTable tr.tier4 .buttonLit, body.pastel #upgradesTable tr.tier4 .buttonLit { background-color: #CFF3E4; }
+body.pastel #inventoryTable tr.tier4 .buttonLit:hover, body.pastel #upgradesTable tr.tier4 .buttonLit:hover { background-color: #9FE8CD; }
+body.pastel #row5Table .buttonLit, body.pastel #upgradesTable tr.tier5 .buttonLit { background-color: #CDEFFF; }
+body.pastel #row5Table .buttonLit:hover, body.pastel #upgradesTable tr.tier5 .buttonLit:hover { background-color: #9FDCFF; }
+body.pastel #row6Table .buttonLit, body.pastel #upgradesTable tr.tier6 .buttonLit { background-color: #E3D9FF; }
+body.pastel #row6Table .buttonLit:hover, body.pastel #upgradesTable tr.tier6 .buttonLit:hover { background-color: #C9B8FF; }
+body.pastel #row7Table .buttonLit, body.pastel #upgradesTable tr.tier7 .buttonLit { background-color: #FFCFC4; }
+body.pastel #row7Table .buttonLit:hover, body.pastel #upgradesTable tr.tier7 .buttonLit:hover { background-color: #FF9E8A; }
+body.pastel #upgradesTable tr.tier8 .buttonLit { background-color: #F3C6FF; }
+body.pastel #upgradesTable tr.tier8 .buttonLit:hover { background-color: #E29BFF; }
+body.pastel #upgradesTable tr.tier9 .buttonLit { background-color: #E6F5C8; }
+body.pastel #upgradesTable tr.tier9 .buttonLit:hover { background-color: #CDEB96; }
+
 /* uniform building tile heights regardless of wrapped cost lines */
 #tableContainer td.button, #tableContainer td.buttonLit {
 	height: 74px;

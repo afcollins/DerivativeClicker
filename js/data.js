@@ -100,6 +100,7 @@ var startPlayer = {
 	//settings
 	sciNotation: false,
 	compactTiles: false,
+	pastelTiles: true,
 	minTickLength: 100,
 	chartDelay: 10000,
 	chartLength: 100,

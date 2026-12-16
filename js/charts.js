@@ -13,7 +13,7 @@ $(function() {
         global: {
             useUTC: false
         },
-        colors: ['#ADBAFF'],
+        colors: ['#FF9EC7'],
         lang: {
         	numericSymbols: ["K", "M", "B", "T", "Qa", "Qt", "Sx", "Sp", "Oc", "Nn", "Dc"]
         }

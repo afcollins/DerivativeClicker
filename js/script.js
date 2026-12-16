@@ -337,6 +337,15 @@ function toggleCompactTiles(){
 	updateInventory();
 }
 
+function applyPastelClass(){
+	$("body").toggleClass("pastel", player.pastelTiles !== false);
+}
+
+function togglePastelTiles(){
+	player.pastelTiles = !(player.pastelTiles !== false);
+	applyPastelClass();
+}
+
 function setMinTickLength(){
     var minTickLength;
     do{
@@ -772,6 +781,7 @@ function updateInfini(){
 }
 
 function updateAll(){
+	applyPastelClass();
     updateMoney();
     updateInventory();
     updateUpgrades();
