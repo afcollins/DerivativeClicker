@@ -256,11 +256,20 @@ body {
 .button h3 {
 	text-align: center;
 	margin: 0px;
+	font-size: 15px;
+	line-height: 1.2;
 }
 
 .buttonLit h3 {
 	text-align: center;
 	margin: 0px;
+	font-size: 15px;
+	line-height: 1.2;
+}
+
+#tableContainer.compactTiles .button h3, #tableContainer.compactTiles .buttonLit h3 {
+	font-size: 12px;
+	line-height: 1.25;
 }
 
 /* second line of buttons */
@@ -268,13 +277,15 @@ body {
 .button p:nth-child(2) {
 	text-align: center;
 	margin: 0px;
-	font-size: 13px;
+	font-size: 12px;
+	line-height: 1.25;
 }
 
 .buttonLit p:nth-child(2) {
 	text-align: center;
 	margin: 0px;
-	font-size: 13px;
+	font-size: 12px;
+	line-height: 1.25;
 }
 
 /* last line of buttons */
@@ -282,11 +293,15 @@ body {
 .button p:last-child {
 	text-align: center;
 	margin: 0px;
+	font-size: 12px;
+	line-height: 1.25;
 }
 
 .buttonLit p:last-child {
 	text-align: center;
 	margin: 0px;
+	font-size: 12px;
+	line-height: 1.25;
 }
 
 /* buttons that aren't lit */
@@ -296,6 +311,7 @@ body {
 	border-radius: 5px;
 	cursor: pointer;
 	width: 18%;
+	padding: 3px 2px;
 	-webkit-user-select: none;
 	-moz-user-select: none;
 }

@@ -99,6 +99,7 @@ var startPlayer = {
 				   new Achievement("Centillionaire", "Make a centillion dollars in total", "player.totalMoneyEarned.greaterThan(1e303)")],
 	//settings
 	sciNotation: false,
+	compactTiles: false,
 	minTickLength: 100,
 	chartDelay: 10000,
 	chartLength: 100,
