@@ -198,3 +198,4 @@ var upgradeCostFactor = [1.5, 100];
 var globalMult = [1, 1, 1, 1, 1, 1, 1];
 
 var numTiers = 7;
+var DECIMAL_FIELDS = [];

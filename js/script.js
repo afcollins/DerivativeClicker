@@ -3,6 +3,8 @@ Rollover hilarious jokes/stats
 Reset currency buyables: change click improver to reset curr buyable, ticks between builds decrease, upgrades influenced by certain buildings
 */
 
+const D = (x) => new Decimal(x);
+
 var player = deepObjCopy(startPlayer);
 
 var isActive = true;
@@ -123,6 +125,7 @@ function cloneFunc(someFunc) {
 }
 
 function deepObjCopy (dupeObj) {
+    if (dupeObj instanceof Decimal) return new Decimal(dupeObj);
     var retObj = new Object();
     if (typeof(dupeObj) == 'object') {
         if (typeof(dupeObj.length) != 'undefined')
@@ -148,6 +151,14 @@ function deepObjCopy (dupeObj) {
 function init(){
 	player = deepObjCopy(startPlayer);
 };
+
+function serializePlayer() {
+	return deepObjCopy(player);
+}
+
+function deserializePlayer(data) {
+	return deepObjCopy(data);
+}
 
 function save() {
 	localStorage.setItem("playerStored", JSON.stringify(player));
