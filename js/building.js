@@ -1,9 +1,9 @@
 function Building(factor, moneyCost, proofCost){
-	this.owned = 0;
-	this.manual = 0;
+	this.owned = new Decimal(0);
+	this.manual = new Decimal(0);
 	this.factor = factor;
-	this.moneyCost = moneyCost;
-	this.proofCost = proofCost;
+	this.moneyCost = new Decimal(moneyCost);
+	this.proofCost = new Decimal(proofCost);
 }
 
 Building.prototype.add = function(num){
