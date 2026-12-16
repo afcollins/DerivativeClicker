@@ -51,6 +51,11 @@ function displayNum(num, ifMoney){
 	var sign = value.lt(0) ? "-" : "";
 	var abs = value.abs();
 
+	function plainString(){
+		if(abs.eq(0) || abs.lt("0.01")) return abs.toString();
+		return abs.toFixed(2).replace(/\.?0+$/, "");
+	}
+
 	function sciString(sigFigs){
 		if(abs.eq(0)) return "0";
 		var exponent = Math.floor(abs.log10());
@@ -59,8 +64,8 @@ function displayNum(num, ifMoney){
 	}
 
 	if(player.sciNotation){
-		if(abs.lt(100000)) return sign + (ifMoney ? abs.toFixed(2) : abs.toString());
-		return sciString(5);
+		if(abs.lt(100000)) return sign + (ifMoney ? abs.toFixed(2) : plainString());
+		return sciString(3);
 	}
 
 	if(!abs.eq(0)){
@@ -77,9 +82,15 @@ function displayNum(num, ifMoney){
 		}
 	}
 
-	return sign + (ifMoney ? abs.toFixed(2) : abs.toString());
+	return sign + (ifMoney ? abs.toFixed(2) : plainString());
 }
 
+
+function trunc2(value){
+	var truncated = D(value).times(100).trunc().div(100);
+	if(truncated.abs().lt("1e21")) return D(truncated.toFixed(2));
+	return truncated;
+}
 
 //function that recalculates the multipliers associated with upgrades
 function calcMult(mult){
@@ -442,48 +453,49 @@ function updateMoney() {
 }
 
 function updateInventory() {
+	var d2 = function(value, ifMoney){ return displayNum(trunc2(value), ifMoney); };
 	$("#tableContainer").toggleClass("compactTiles", !!player.compactTiles);
-	var firstRows = inventoryTemplate({compactTiles: player.compactTiles, deriv1Owned: displayNum(player.buildings[0].owned, false), deriv1Cost: displayNum(player.buildings[0].moneyCost, true), deriv1Manual: displayNum(player.buildings[0].manual, false), deriv1Power: displayNum(0.05 * player.mult[0] * globalMult[0], true),
-										deriv2Owned: displayNum(player.buildings[5].owned, false), deriv2Cost: displayNum(player.buildings[5].moneyCost, true), deriv2Manual: displayNum(player.buildings[5].manual, false), deriv2Power: displayNum(Math.round(player.mult[1] * globalMult[1]), false),
-										deriv3Owned: displayNum(player.buildings[10].owned, false), deriv3Cost: displayNum(player.buildings[10].moneyCost, true), deriv3Manual: displayNum(player.buildings[10].manual, false), deriv3Power: displayNum(Math.round(player.mult[2] * globalMult[2]), false),
-										deriv4Owned: displayNum(player.buildings[15].owned, false), deriv4MoneyCost: displayNum(player.buildings[15].moneyCost, true), deriv4WidgetCost: displayNum(player.buildings[15].proofCost, false), deriv4Manual: displayNum(player.buildings[15].manual, false), deriv4Power: displayNum(Math.round(player.mult[3] * globalMult[3]), false),
-										combinatoricsOwned: displayNum(player.buildings[1].owned, false), combinatoricsCost: displayNum(player.buildings[1].moneyCost, true), combinatoricsManual: displayNum(player.buildings[1].manual, false), combinatoricsPower: displayNum(Math.round(player.mult[0] * globalMult[0]), false),
-										probabilityOwned: displayNum(player.buildings[6].owned, false), probabilityCost: displayNum(player.buildings[6].moneyCost, true), probabilityManual: displayNum(player.buildings[6].manual, false), probabilityPower: displayNum(Math.round(player.mult[1] * globalMult[1]), false),
-										numberTheoryOwned: displayNum(player.buildings[11].owned, false), numberTheoryCost: displayNum(player.buildings[11].moneyCost, true), numberTheoryManual: displayNum(player.buildings[11].manual, false), numberTheoryPower: displayNum(Math.round(player.mult[2] * globalMult[2]), false),
-										calculusOwned: displayNum(player.buildings[16].owned, false), calculusCost: displayNum(player.buildings[16].moneyCost, true), calculusManual: displayNum(player.buildings[16].manual, false), calculusPower: displayNum(Math.round(player.mult[3] * globalMult[3]), false),
-										computerOwned: displayNum(player.buildings[2].owned, false), computerCost: displayNum(player.buildings[2].proofCost, false), computerManual: displayNum(player.buildings[2].manual, false), computerPower: displayNum(2 * player.mult[0] * globalMult[0], true), 
-										assemblyLineOwned: displayNum(player.buildings[7].owned, false), assemblyLineCost: displayNum(player.buildings[7].proofCost, false), assemblyLineManual: displayNum(player.buildings[7].manual, false), assemblyLinePower: displayNum(Math.round(3 * player.mult[1] * globalMult[1]), false),
-										factoryOwned: displayNum(player.buildings[12].owned, false), factoryCost: displayNum(player.buildings[12].proofCost, false), factoryManual: displayNum(player.buildings[12].manual, false), factoryPower: displayNum(Math.round(3 * player.mult[2] * globalMult[2]), false),
-										factoryArchitectOwned: displayNum(player.buildings[17].owned, false), factoryArchitectCost: displayNum(player.buildings[17].proofCost, false), factoryArchitectManual: displayNum(player.buildings[17].manual, false), factoryArchitectPower: displayNum(Math.round(3 * player.mult[3] * globalMult[3]), false),
-										highSchoolerOwned: displayNum(player.buildings[3].owned, false), highSchoolerCost: displayNum(player.buildings[3].moneyCost, true), highSchoolerManual: displayNum(player.buildings[3].manual, false), highSchoolerPower: displayNum(0.1 * player.mult[0] * globalMult[0], true),
-										undergraduateOwned: displayNum(player.buildings[8].owned, false), undergraduateCost: displayNum(player.buildings[8].moneyCost, true), undergraduateManual: displayNum(player.buildings[8].manual, false), undergraduatePower: displayNum(Math.round(player.mult[1] * globalMult[1]), false),
-										graduateStudentOwned: displayNum(player.buildings[13].owned, false), graduateStudentCost: displayNum(player.buildings[13].moneyCost, true), graduateStudentManual: displayNum(player.buildings[13].manual, false), graduateStudentPower: displayNum(Math.round(player.mult[2] * globalMult[2]), false),
-										postdocOwned: displayNum(player.buildings[18].owned, false), postdocCost: displayNum(player.buildings[18].moneyCost, true), postdocManual: displayNum(player.buildings[18].manual, false), postdocPower: displayNum(Math.round(player.mult[3] * globalMult[3]), false),
-										mathematicianOwned: displayNum(player.buildings[4].owned, false), mathematicianCost: displayNum(player.buildings[4].moneyCost, true), mathematicianManual: displayNum(player.buildings[4].manual, false),
-										andrewWilesOwned: displayNum(player.buildings[9].owned, false), andrewWilesCost: displayNum(player.buildings[9].moneyCost, true), andrewWilesManual: displayNum(player.buildings[9].manual, false), andrewWilesPower: displayNum(Math.round(player.mult[1] * globalMult[1]), false),
-										kurtGodelOwned: displayNum(player.buildings[14].owned, false), kurtGodelCost: displayNum(player.buildings[14].moneyCost, true), kurtGodelManual: displayNum(player.buildings[14].manual, false), kurtGodelPower: displayNum(Math.round(player.mult[2] * globalMult[2]), false),
-										georgRiemannOwned: displayNum(player.buildings[19].owned, false), georgRiemannCost: displayNum(player.buildings[19].moneyCost, true), georgRiemannManual: displayNum(player.buildings[19].manual, false), georgRiemannPower: displayNum(Math.round(player.mult[3] * globalMult[3]), false),
+	var firstRows = inventoryTemplate({compactTiles: player.compactTiles, deriv1Owned: d2(player.buildings[0].owned, false), deriv1Cost: d2(player.buildings[0].moneyCost, true), deriv1Manual: d2(player.buildings[0].manual, false), deriv1Power: d2(0.05 * player.mult[0] * globalMult[0], true),
+										deriv2Owned: d2(player.buildings[5].owned, false), deriv2Cost: d2(player.buildings[5].moneyCost, true), deriv2Manual: d2(player.buildings[5].manual, false), deriv2Power: d2(Math.round(player.mult[1] * globalMult[1]), false),
+										deriv3Owned: d2(player.buildings[10].owned, false), deriv3Cost: d2(player.buildings[10].moneyCost, true), deriv3Manual: d2(player.buildings[10].manual, false), deriv3Power: d2(Math.round(player.mult[2] * globalMult[2]), false),
+										deriv4Owned: d2(player.buildings[15].owned, false), deriv4MoneyCost: d2(player.buildings[15].moneyCost, true), deriv4WidgetCost: d2(player.buildings[15].proofCost, false), deriv4Manual: d2(player.buildings[15].manual, false), deriv4Power: d2(Math.round(player.mult[3] * globalMult[3]), false),
+										combinatoricsOwned: d2(player.buildings[1].owned, false), combinatoricsCost: d2(player.buildings[1].moneyCost, true), combinatoricsManual: d2(player.buildings[1].manual, false), combinatoricsPower: d2(Math.round(player.mult[0] * globalMult[0]), false),
+										probabilityOwned: d2(player.buildings[6].owned, false), probabilityCost: d2(player.buildings[6].moneyCost, true), probabilityManual: d2(player.buildings[6].manual, false), probabilityPower: d2(Math.round(player.mult[1] * globalMult[1]), false),
+										numberTheoryOwned: d2(player.buildings[11].owned, false), numberTheoryCost: d2(player.buildings[11].moneyCost, true), numberTheoryManual: d2(player.buildings[11].manual, false), numberTheoryPower: d2(Math.round(player.mult[2] * globalMult[2]), false),
+										calculusOwned: d2(player.buildings[16].owned, false), calculusCost: d2(player.buildings[16].moneyCost, true), calculusManual: d2(player.buildings[16].manual, false), calculusPower: d2(Math.round(player.mult[3] * globalMult[3]), false),
+										computerOwned: d2(player.buildings[2].owned, false), computerCost: d2(player.buildings[2].proofCost, false), computerManual: d2(player.buildings[2].manual, false), computerPower: d2(2 * player.mult[0] * globalMult[0], true), 
+										assemblyLineOwned: d2(player.buildings[7].owned, false), assemblyLineCost: d2(player.buildings[7].proofCost, false), assemblyLineManual: d2(player.buildings[7].manual, false), assemblyLinePower: d2(Math.round(3 * player.mult[1] * globalMult[1]), false),
+										factoryOwned: d2(player.buildings[12].owned, false), factoryCost: d2(player.buildings[12].proofCost, false), factoryManual: d2(player.buildings[12].manual, false), factoryPower: d2(Math.round(3 * player.mult[2] * globalMult[2]), false),
+										factoryArchitectOwned: d2(player.buildings[17].owned, false), factoryArchitectCost: d2(player.buildings[17].proofCost, false), factoryArchitectManual: d2(player.buildings[17].manual, false), factoryArchitectPower: d2(Math.round(3 * player.mult[3] * globalMult[3]), false),
+										highSchoolerOwned: d2(player.buildings[3].owned, false), highSchoolerCost: d2(player.buildings[3].moneyCost, true), highSchoolerManual: d2(player.buildings[3].manual, false), highSchoolerPower: d2(0.1 * player.mult[0] * globalMult[0], true),
+										undergraduateOwned: d2(player.buildings[8].owned, false), undergraduateCost: d2(player.buildings[8].moneyCost, true), undergraduateManual: d2(player.buildings[8].manual, false), undergraduatePower: d2(Math.round(player.mult[1] * globalMult[1]), false),
+										graduateStudentOwned: d2(player.buildings[13].owned, false), graduateStudentCost: d2(player.buildings[13].moneyCost, true), graduateStudentManual: d2(player.buildings[13].manual, false), graduateStudentPower: d2(Math.round(player.mult[2] * globalMult[2]), false),
+										postdocOwned: d2(player.buildings[18].owned, false), postdocCost: d2(player.buildings[18].moneyCost, true), postdocManual: d2(player.buildings[18].manual, false), postdocPower: d2(Math.round(player.mult[3] * globalMult[3]), false),
+										mathematicianOwned: d2(player.buildings[4].owned, false), mathematicianCost: d2(player.buildings[4].moneyCost, true), mathematicianManual: d2(player.buildings[4].manual, false),
+										andrewWilesOwned: d2(player.buildings[9].owned, false), andrewWilesCost: d2(player.buildings[9].moneyCost, true), andrewWilesManual: d2(player.buildings[9].manual, false), andrewWilesPower: d2(Math.round(player.mult[1] * globalMult[1]), false),
+										kurtGodelOwned: d2(player.buildings[14].owned, false), kurtGodelCost: d2(player.buildings[14].moneyCost, true), kurtGodelManual: d2(player.buildings[14].manual, false), kurtGodelPower: d2(Math.round(player.mult[2] * globalMult[2]), false),
+										georgRiemannOwned: d2(player.buildings[19].owned, false), georgRiemannCost: d2(player.buildings[19].moneyCost, true), georgRiemannManual: d2(player.buildings[19].manual, false), georgRiemannPower: d2(Math.round(player.mult[3] * globalMult[3]), false),
 										clicksToGain: player.clicksToGain, buildingPeriod: player.buildingInterval});
 	
-	var row5 = row5Template({compactTiles: player.compactTiles, deriv5Owned: displayNum(player.buildings[20].owned, false), deriv5MoneyCost: displayNum(player.buildings[20].moneyCost, true), deriv5ProofCost: displayNum(player.buildings[20].proofCost, true), deriv5Manual: displayNum(player.buildings[20].manual, false), deriv5Power: displayNum(Math.round(player.mult[4] * globalMult[4]), false),
-										algebraOwned: displayNum(player.buildings[21].owned, false), algebraCost: displayNum(player.buildings[21].moneyCost, true), algebraManual: displayNum(player.buildings[21].manual, false), algebraPower: displayNum(Math.round(player.mult[4] * globalMult[4]), false),
-										designSchoolOwned: displayNum(player.buildings[22].owned, false), designSchoolCost: displayNum(player.buildings[22].proofCost, true), designSchoolManual: displayNum(player.buildings[22].manual, false), designSchoolPower: displayNum(Math.round(3 * player.mult[4] * globalMult[4]), false),
-										researchScientistOwned: displayNum(player.buildings[23].owned, false), researchScientistCost: displayNum(player.buildings[23].moneyCost, true), researchScientistManual: displayNum(player.buildings[23].manual, false), researchScientistPower: displayNum(Math.round(player.mult[4] * globalMult[4]), false),
-										carlGaussOwned: displayNum(player.buildings[24].owned, false), carlGaussCost: displayNum(player.buildings[24].moneyCost, true), carlGaussManual: displayNum(player.buildings[24].manual, false), carlGaussPower: displayNum(Math.round(player.mult[4] * globalMult[4]), false),
+	var row5 = row5Template({compactTiles: player.compactTiles, deriv5Owned: d2(player.buildings[20].owned, false), deriv5MoneyCost: d2(player.buildings[20].moneyCost, true), deriv5ProofCost: d2(player.buildings[20].proofCost, true), deriv5Manual: d2(player.buildings[20].manual, false), deriv5Power: d2(Math.round(player.mult[4] * globalMult[4]), false),
+										algebraOwned: d2(player.buildings[21].owned, false), algebraCost: d2(player.buildings[21].moneyCost, true), algebraManual: d2(player.buildings[21].manual, false), algebraPower: d2(Math.round(player.mult[4] * globalMult[4]), false),
+										designSchoolOwned: d2(player.buildings[22].owned, false), designSchoolCost: d2(player.buildings[22].proofCost, true), designSchoolManual: d2(player.buildings[22].manual, false), designSchoolPower: d2(Math.round(3 * player.mult[4] * globalMult[4]), false),
+										researchScientistOwned: d2(player.buildings[23].owned, false), researchScientistCost: d2(player.buildings[23].moneyCost, true), researchScientistManual: d2(player.buildings[23].manual, false), researchScientistPower: d2(Math.round(player.mult[4] * globalMult[4]), false),
+										carlGaussOwned: d2(player.buildings[24].owned, false), carlGaussCost: d2(player.buildings[24].moneyCost, true), carlGaussManual: d2(player.buildings[24].manual, false), carlGaussPower: d2(Math.round(player.mult[4] * globalMult[4]), false),
 										clicksToGain: player.clicksToGain, buildingPeriod: player.buildingInterval});
 										
-	var row6 = row6Template({compactTiles: player.compactTiles, deriv6Owned: displayNum(player.buildings[25].owned, false), deriv6MoneyCost: displayNum(player.buildings[25].moneyCost, true), deriv6ProofCost: displayNum(player.buildings[25].proofCost, true), deriv6Manual: displayNum(player.buildings[25].manual, false), deriv6Power: displayNum(Math.round(player.mult[5] * globalMult[5]), false),
-										geometryOwned: displayNum(player.buildings[26].owned, false), geometryCost: displayNum(player.buildings[26].moneyCost, true), geometryManual: displayNum(player.buildings[26].manual, false), geometryPower: displayNum(Math.round(player.mult[5] * globalMult[5]), false),
-										deanArchitectureOwned: displayNum(player.buildings[27].owned, false), deanArchitectureCost: displayNum(player.buildings[27].proofCost, true), deanArchitectureManual: displayNum(player.buildings[27].manual, false), deanArchitecturePower: displayNum(Math.round(3 * player.mult[5] * globalMult[5]), false),
-										labManagerOwned: displayNum(player.buildings[28].owned, false), labManagerCost: displayNum(player.buildings[28].moneyCost, true), labManagerManual: displayNum(player.buildings[28].manual, false), labManagerPower: displayNum(Math.round(player.mult[5] * globalMult[5]), false),
-										leonhardEulerOwned: displayNum(player.buildings[29].owned, false), leonhardEulerCost: displayNum(player.buildings[29].moneyCost, true), leonhardEulerManual: displayNum(player.buildings[29].manual, false), leonhardEulerPower: displayNum(Math.round(player.mult[5] * globalMult[5]), false),
+	var row6 = row6Template({compactTiles: player.compactTiles, deriv6Owned: d2(player.buildings[25].owned, false), deriv6MoneyCost: d2(player.buildings[25].moneyCost, true), deriv6ProofCost: d2(player.buildings[25].proofCost, true), deriv6Manual: d2(player.buildings[25].manual, false), deriv6Power: d2(Math.round(player.mult[5] * globalMult[5]), false),
+										geometryOwned: d2(player.buildings[26].owned, false), geometryCost: d2(player.buildings[26].moneyCost, true), geometryManual: d2(player.buildings[26].manual, false), geometryPower: d2(Math.round(player.mult[5] * globalMult[5]), false),
+										deanArchitectureOwned: d2(player.buildings[27].owned, false), deanArchitectureCost: d2(player.buildings[27].proofCost, true), deanArchitectureManual: d2(player.buildings[27].manual, false), deanArchitecturePower: d2(Math.round(3 * player.mult[5] * globalMult[5]), false),
+										labManagerOwned: d2(player.buildings[28].owned, false), labManagerCost: d2(player.buildings[28].moneyCost, true), labManagerManual: d2(player.buildings[28].manual, false), labManagerPower: d2(Math.round(player.mult[5] * globalMult[5]), false),
+										leonhardEulerOwned: d2(player.buildings[29].owned, false), leonhardEulerCost: d2(player.buildings[29].moneyCost, true), leonhardEulerManual: d2(player.buildings[29].manual, false), leonhardEulerPower: d2(Math.round(player.mult[5] * globalMult[5]), false),
 										clicksToGain: player.clicksToGain, buildingPeriod: player.buildingInterval});
 										
-	var row7 = row7Template({compactTiles: player.compactTiles, deriv7Owned: displayNum(player.buildings[30].owned, false), deriv7MoneyCost: displayNum(player.buildings[30].moneyCost, true), deriv7ProofCost: displayNum(player.buildings[30].proofCost, true), deriv7Manual: displayNum(player.buildings[30].manual, false), deriv7Power: displayNum(Math.round(player.mult[6] * globalMult[6]), false),
-										arithmeticOwned: displayNum(player.buildings[31].owned, false), arithmeticCost: displayNum(player.buildings[31].moneyCost, true), arithmeticManual: displayNum(player.buildings[31].manual, false), arithmeticPower: displayNum(Math.round(player.mult[6] * globalMult[6]), false),
-										chancellorOwned: displayNum(player.buildings[32].owned, false), chancellorCost: displayNum(player.buildings[32].proofCost, true), chancellorManual: displayNum(player.buildings[32].manual, false), chancellorPower: displayNum(Math.round(3 * player.mult[6] * globalMult[6]), false),
-										researchLabOwned: displayNum(player.buildings[33].owned, false), researchLabCost: displayNum(player.buildings[33].moneyCost, true), researchLabManual: displayNum(player.buildings[33].manual, false), researchLabPower: displayNum(Math.round(player.mult[6] * globalMult[6]), false),
-										isaacNewtonOwned: displayNum(player.buildings[34].owned, false), isaacNewtonCost: displayNum(player.buildings[34].moneyCost, true), isaacNewtonManual: displayNum(player.buildings[34].manual, false), isaacNewtonPower: displayNum(Math.round(player.mult[6] * globalMult[6]), false),
+	var row7 = row7Template({compactTiles: player.compactTiles, deriv7Owned: d2(player.buildings[30].owned, false), deriv7MoneyCost: d2(player.buildings[30].moneyCost, true), deriv7ProofCost: d2(player.buildings[30].proofCost, true), deriv7Manual: d2(player.buildings[30].manual, false), deriv7Power: d2(Math.round(player.mult[6] * globalMult[6]), false),
+										arithmeticOwned: d2(player.buildings[31].owned, false), arithmeticCost: d2(player.buildings[31].moneyCost, true), arithmeticManual: d2(player.buildings[31].manual, false), arithmeticPower: d2(Math.round(player.mult[6] * globalMult[6]), false),
+										chancellorOwned: d2(player.buildings[32].owned, false), chancellorCost: d2(player.buildings[32].proofCost, true), chancellorManual: d2(player.buildings[32].manual, false), chancellorPower: d2(Math.round(3 * player.mult[6] * globalMult[6]), false),
+										researchLabOwned: d2(player.buildings[33].owned, false), researchLabCost: d2(player.buildings[33].moneyCost, true), researchLabManual: d2(player.buildings[33].manual, false), researchLabPower: d2(Math.round(player.mult[6] * globalMult[6]), false),
+										isaacNewtonOwned: d2(player.buildings[34].owned, false), isaacNewtonCost: d2(player.buildings[34].moneyCost, true), isaacNewtonManual: d2(player.buildings[34].manual, false), isaacNewtonPower: d2(Math.round(player.mult[6] * globalMult[6]), false),
 										clicksToGain: player.clicksToGain, buildingPeriod: player.buildingInterval});
 	
 	$("#firstRows").html(firstRows);

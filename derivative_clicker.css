@@ -111,6 +111,22 @@ body {
 	width: 90%;
 }
 
+/* identical tile widths across all inventory tables */
+#inventoryTable, #row5Table, #row6Table, #row7Table {
+	table-layout: fixed;
+}
+
+#row5Table, #row6Table, #row7Table {
+	width: 100%;
+}
+
+#inventoryTable .button, #inventoryTable .buttonLit,
+#row5Table .button, #row5Table .buttonLit,
+#row6Table .button, #row6Table .buttonLit,
+#row7Table .button, #row7Table .buttonLit {
+	width: 19.2%;
+}
+
 #row5, #row6, #row7 {
 	margin-top: -2px;
 	padding-top: 0px;
@@ -328,6 +344,16 @@ body {
 
 .buttonLit:hover {
 	background-color: #ADBAFF;
+}
+
+/* uniform building tile heights regardless of wrapped cost lines */
+#tableContainer td.button, #tableContainer td.buttonLit {
+	height: 74px;
+	vertical-align: top;
+}
+
+#tableContainer.compactTiles td.button, #tableContainer.compactTiles td.buttonLit {
+	height: 56px;
 }
 
 .option {
