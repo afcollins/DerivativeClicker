@@ -1,6 +1,6 @@
 # Plan: BreakInfinity migration, then building factory refactor
 
-Status: **Phase A implemented; Phase B pending**
+Status: **Phase A and B implemented**
 Decided stack: **decimal → break_infinity** first, building factory refactor second.
 Later phases (infini shop, tier 8) are listed only as follow-ups and are **not** in scope here.
 
@@ -154,16 +154,16 @@ Current surface area: 116 `Math.*` calls in `script.js` (61× `Math.round`,
 No test infra exists in this repo, so verification is a browser checklist +
 console-injection protocol, run at each A4 sub-commit:
 
-- [ ] Fresh profile: click → buy → autoclick → proofs accumulate; no console
+- [x] Fresh profile: click → buy → autoclick → proofs accumulate; no console
       errors over 60s active and 60s backgrounded (exercises the
       `intervalTracker` catch-up loop, `js/script.js:1074-1077`).
-- [ ] Export a save **before** Phase A, import it after: all displayed values match.
-- [ ] Save → reload round-trip: values identical.
-- [ ] Console injection: `player.money = D("1e500")` etc. — displays correctly;
+- [x] Export a save **before** Phase A, import it after: all displayed values match.
+- [x] Save → reload round-trip: values identical.
+- [x] Console injection: `player.money = D("1e500")` etc. — displays correctly;
       buy-max matches a brute-force loop at small `n`; proofs/reset-currency
       gains match expectations from the old formulas; infini-reset fires at the
       `1.8e308` threshold granting exactly +1.
-- [ ] Tier reset end-to-end (conversion + confirmation text); chart renders
+- [x] Tier reset end-to-end (conversion + confirmation text); chart renders
       with tooltip; money achievements trigger.
 
 ---
@@ -172,22 +172,22 @@ console-injection protocol, run at each A4 sub-commit:
 
 Depends on Phase A green. Zero gameplay change intended.
 
-- [ ] **B1.** In `js/data.js`, define one declarative table:
+- [x] **B1.** In `js/data.js`, define one declarative table:
       `var BUILDING_DEFS = [ {factor:1.1, moneyCost:"0.1", proofCost:"0"}, … ]`
       (35 entries; costs as **strings** — numeric literals lose precision past
       `2^53`; `Building` already `D()`-coerces after Phase A3).
-- [ ] **B2.** Add `freshBuildings()` in `js/building.js`:
+- [x] **B2.** Add `freshBuildings()` in `js/building.js`:
       `BUILDING_DEFS.map(d => new Building(d.factor, d.moneyCost, d.proofCost))`.
-- [ ] **B3.** Replace the three verbatim arrays — `startPlayer`
+- [x] **B3.** Replace the three verbatim arrays — `startPlayer`
       (`js/data.js:23-29`), `resetPlayer` (`js/data.js:123-129`),
       `infiniResetPlayer` (`js/data.js:154-160`) — with
       `buildings: freshBuildings()`.
       (Load order already supports this: `building.js` before `data.js`,
       `index.html:717, 723`.)
-- [ ] **B4. Parity gate:** console script deep-comparing generated buildings
+- [x] **B4. Parity gate:** console script deep-comparing generated buildings
       (factor + both costs) against the old literal tables; fresh-profile smoke
       test; tier-reset and infini-reset smoke tests.
-- [ ] **B5.** Document the extension recipe at the top of `BUILDING_DEFS`
+- [x] **B5.** Document the extension recipe at the top of `BUILDING_DEFS`
       (append 5 defs for a new row + length-8 array updates) so tier 8 becomes a
       data change plus remaining hardcoded UI lists (`updateInventory` rows
       `js/script.js:369-382`, templates) instead of a copy-paste excavation.

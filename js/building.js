@@ -6,6 +6,10 @@ function Building(factor, moneyCost, proofCost){
 	this.proofCost = new Decimal(proofCost);
 }
 
+function freshBuildings(){
+	return BUILDING_DEFS.map(function(d){ return new Building(d.factor, d.moneyCost, d.proofCost); });
+}
+
 Building.prototype.add = function(num){
 	this.owned = new Decimal(this.owned).plus(num);
 }

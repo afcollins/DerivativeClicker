@@ -1,3 +1,21 @@
+/* Building definitions: one {factor, moneyCost, proofCost} per building,
+ * grouped in tiers of 5. Costs are strings so values past 2^53 stay exact
+ * (Building coerces them to Decimal via freshBuildings).
+ * To add a tier: append 5 defs here, then update the length-8 arrays
+ * (tierUpgrades/tierUpgradeCosts/mult/numResets/resetCurr), numTiers,
+ * and the remaining hardcoded UI lists (updateInventory rows in script.js,
+ * row8Template, upgrades/prestige rows in index.html).
+ */
+var BUILDING_DEFS = [
+	{factor:1.1, moneyCost:"0.1", proofCost:"0"}, {factor:1.1, moneyCost:"25000", proofCost:"0"}, {factor:1.3, moneyCost:"0", proofCost:"3"}, {factor:1.1, moneyCost:"5", proofCost:"0"}, {factor:1.05, moneyCost:"1000", proofCost:"0"},
+	{factor:1.2, moneyCost:"500", proofCost:"0"}, {factor:1.3, moneyCost:"20000000", proofCost:"0"}, {factor:1.8, moneyCost:"0", proofCost:"20000"}, {factor:1.2, moneyCost:"1000", proofCost:"0"}, {factor:1.2, moneyCost:"100000000", proofCost:"0"},
+	{factor:1.3, moneyCost:"20000", proofCost:"0"}, {factor:1.8, moneyCost:"1000000000", proofCost:"0"}, {factor:2.5, moneyCost:"0", proofCost:"1000000"}, {factor:1.4, moneyCost:"100000", proofCost:"0"}, {factor:1.5, moneyCost:"10000000000000", proofCost:"0"},
+	{factor:1.5, moneyCost:"1000000", proofCost:"1000"}, {factor:2.5, moneyCost:"500000000000", proofCost:"0"}, {factor:4, moneyCost:"0", proofCost:"30000000"}, {factor:2, moneyCost:"10000000", proofCost:"0"}, {factor:2, moneyCost:"1000000000000000000", proofCost:"0"},
+	{factor:2, moneyCost:"200000000", proofCost:"500000"}, {factor:3, moneyCost:"20000000000000", proofCost:"0"}, {factor:5, moneyCost:"0", proofCost:"1000000000"}, {factor:2.7, moneyCost:"10000000000", proofCost:"0"}, {factor:3, moneyCost:"100000000000000000000000", proofCost:"0"},
+	{factor:2.3, moneyCost:"50000000000", proofCost:"25000000"}, {factor:3.5, moneyCost:"10000000000000000", proofCost:"0"}, {factor:6, moneyCost:"0", proofCost:"300000000000"}, {factor:3.2, moneyCost:"10000000000000", proofCost:"0"}, {factor:3.5, moneyCost:"10000000000000000000000000", proofCost:"0"},
+	{factor:2.7, moneyCost:"1000000000000", proofCost:"1000000000"}, {factor:4, moneyCost:"500000000000000000", proofCost:"0"}, {factor:8, moneyCost:"0", proofCost:"10000000000000"}, {factor:3.7, moneyCost:"1000000000000000", proofCost:"0"}, {factor:4, moneyCost:"1000000000000000000000000000", proofCost:"0"}
+];
+
 var startPlayer = {
 	//currencies
 	money: new Decimal("0.1"),
@@ -20,13 +38,7 @@ var startPlayer = {
 	25: deriv6, 26: geometry, 27: dean of architecture, 28: lab manager, 29: leonhard euler
 	30: deriv7, 31: arithmetic, 32: chancellor, 33: research lab, 34: isaac newton
 	*/
-	buildings: [new Building(1.1, 0.1, 0), new Building(1.1, 25000, 0), new Building(1.3, 0, 3), new Building(1.1, 5, 0), new Building(1.05, 1000, 0),
-				 new Building(1.2, 500, 0), new Building(1.3, 20000000, 0), new Building(1.8, 0, 20000), new Building(1.2, 1000, 0), new Building(1.2, 100000000, 0),
-				 new Building(1.3, 20000, 0), new Building(1.8, 1000000000, 0), new Building(2.5, 0, 1000000), new Building(1.4, 100000, 0), new Building(1.5, 10000000000000, 0),
-				 new Building(1.5, 1000000, 1000), new Building(2.5, 500000000000, 0), new Building(4, 0, 30000000), new Building(2, 10000000, 0), new Building(2, 1000000000000000000, 0),
-				 new Building(2, 200000000, 500000), new Building(3, 20000000000000, 0), new Building(5, 0, 1000000000), new Building(2.7, 10000000000, 0), new Building(3, 100000000000000000000000, 0),
-				 new Building(2.3, 50000000000, 25000000), new Building(3.5, 10000000000000000, 0), new Building(6, 0, 300000000000), new Building(3.2, 10000000000000, 0), new Building(3.5, 10000000000000000000000000, 0),
-				 new Building(2.7, 1000000000000, 1000000000), new Building(4, 500000000000000000, 0), new Building(8, 0, 10000000000000), new Building(3.7, 1000000000000000, 0), new Building(4, 1000000000000000000000000000, 0)],
+	buildings: freshBuildings(),
 
 	/* upgrades: indexes
 	tier upgrades: 0: tier 1 upgrade, 1: tier 2 upgrade, 2: tier 3 upgrade, 3: tier 4 upgrade, 4: tier 5 upgrade, 5: tier 6 upgrade, 6: tier 7 upgrade
@@ -122,13 +134,7 @@ var resetPlayer = {
 	proofsPerSecond: new Decimal(0),
 	costPerProof: 5,
 	deriv1Money: 0.05,
-	buildings: [new Building(1.1, 0.1, 0), new Building(1.1, 25000, 0), new Building(1.3, 0, 3), new Building(1.1, 5, 0), new Building(1.05, 1000, 0),
-				 new Building(1.2, 500, 0), new Building(1.3, 20000000, 0), new Building(1.8, 0, 20000), new Building(1.2, 1000, 0), new Building(1.2, 100000000, 0),
-				 new Building(1.3, 20000, 0), new Building(1.8, 1000000000, 0), new Building(2.5, 0, 1000000), new Building(1.4, 100000, 0), new Building(1.5, 10000000000000, 0),
-				 new Building(1.5, 1000000, 1000), new Building(2.5, 500000000000, 0), new Building(4, 0, 30000000), new Building(2, 10000000, 0), new Building(2, 1000000000000000000, 0),
-				 new Building(2, 200000000, 500000), new Building(3, 20000000000000, 0), new Building(5, 0, 1000000000), new Building(2.7, 10000000000, 0), new Building(3, 100000000000000000000000, 0),
-				 new Building(2.3, 50000000000, 25000000), new Building(3.5, 10000000000000000, 0), new Building(6, 0, 300000000000), new Building(3.2, 10000000000000, 0), new Building(3.5, 10000000000000000000000000, 0),
-				 new Building(2.7, 1000000000000, 1000000000), new Building(4, 500000000000000000, 0), new Building(8, 0, 10000000000000), new Building(3.7, 1000000000000000, 0), new Building(4, 1000000000000000000000000000, 0)],
+	buildings: freshBuildings(),
 	tierUpgrades: [0, 0, 0, 0, 0, 0, 0],
 	upgrades: [0, 0],
 	tierUpgradeCosts: [new Decimal("1e6"), new Decimal("1e9"), new Decimal("1e12"), new Decimal("1e15"), new Decimal("1e18"), new Decimal("1e21"), new Decimal("1e24")],
@@ -153,13 +159,7 @@ var infiniResetPlayer = {
 	proofsPerSecond: new Decimal(0),
 	costPerProof: 5,
 	deriv1Money: 0.05,
-	buildings: [new Building(1.1, 0.1, 0), new Building(1.1, 25000, 0), new Building(1.3, 0, 3), new Building(1.1, 5, 0), new Building(1.05, 1000, 0),
-				 new Building(1.2, 500, 0), new Building(1.3, 20000000, 0), new Building(1.8, 0, 20000), new Building(1.2, 1000, 0), new Building(1.2, 100000000, 0),
-				 new Building(1.3, 20000, 0), new Building(1.8, 1000000000, 0), new Building(2.5, 0, 1000000), new Building(1.4, 100000, 0), new Building(1.5, 10000000000000, 0),
-				 new Building(1.5, 1000000, 1000), new Building(2.5, 500000000000, 0), new Building(4, 0, 30000000), new Building(2, 10000000, 0), new Building(2, 1000000000000000000, 0),
-				 new Building(2, 200000000, 500000), new Building(3, 20000000000000, 0), new Building(5, 0, 1000000000), new Building(2.7, 10000000000, 0), new Building(3, 100000000000000000000000, 0),
-				 new Building(2.3, 50000000000, 25000000), new Building(3.5, 10000000000000000, 0), new Building(6, 0, 300000000000), new Building(3.2, 10000000000000, 0), new Building(3.5, 10000000000000000000000000, 0),
-				 new Building(2.7, 1000000000000, 1000000000), new Building(4, 500000000000000000, 0), new Building(8, 0, 10000000000000), new Building(3.7, 1000000000000000, 0), new Building(4, 1000000000000000000000000000, 0)],
+	buildings: freshBuildings(),
 	tierUpgrades: [0, 0, 0, 0, 0, 0, 0],
 	upgrades: [0, 0],
 	tierUpgradeCosts: [new Decimal("1e6"), new Decimal("1e9"), new Decimal("1e12"), new Decimal("1e15"), new Decimal("1e18"), new Decimal("1e21"), new Decimal("1e24")],
