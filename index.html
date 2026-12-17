@@ -19,7 +19,7 @@
 	</head>
 <body>
 	<div id="container">
-		<div id="navbar"><a href="newplayer.html" target="_newtab">New Player Guide</a> | <a href="changelog.txt" target="_newtab">Changelog</a> | <a href="http://www.reddit.com/r/derivclicker/" target="_newtab">Subreddit</a> | <a href="https://github.com/gzgreg/DerivativeClicker/tree/gh-pages" target="_newtab">Github</a> | <a id="donateLink">Donate</a></div> 
+		<div id="navbar"><a href="newplayer.html" target="_newtab">New Player Guide</a> | <a href="changelog.txt" target="_newtab">Changelog</a> | <a href="http://www.reddit.com/r/derivclicker/" target="_newtab">Subreddit</a> | <a href="https://github.com/gzgreg/DerivativeClicker/tree/gh-pages" target="_newtab">Github</a> | <a id="donateLink">Donate</a></div>
 		<div id="donate">
 			I hope you're enjoying the game. As a student, your donations are greatly appreciated!<br />
 			<br />
@@ -100,19 +100,20 @@
 					<div id="row6"></div>
 				<div id="row7"></div>
 				<div id="row8"></div>
+				<div id="row9"></div>
 			</div>
 				<div id="numToBuyContainer"><p>Enter number to buy at once(currently <span id="currentNumToBuy" class="strong"></span>): <input type="number" id="numToBuy"><span class="buttonLit submitNumToBuy" onclick="getNumToBuy($('#numToBuy').val())">Submit</span></p>
 				<p>Or, <span class="buttonLit submitNumToBuy" onclick="getNumToBuy(-1)">Buy Maximum</span></p></div>
 			</div>
 			<script type="text/template" id="inventoryTemplate">
 				<table id="inventoryTable">
-					<!--------- 
-						ROW 1 
+					<!---------
+						ROW 1
 					----------->
 					<tr id="row1" class="tier1">
 						<td id="deriv1" class="button" onmousedown="buyBuilding(0)">
 							<h3>1st Derivative<% if(compactTiles){ %> ×<%= deriv1Owned %> (<%= deriv1Manual %>)<% } %></h3>
-							<p><% if(!compactTiles){ %><%= deriv1Power %>$/tick:<br />costs<% } %> $<%= deriv1Cost %></p> 
+							<p><% if(!compactTiles){ %><%= deriv1Power %>$/tick:<br />costs<% } %> $<%= deriv1Cost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= deriv1Owned %> (<%= deriv1Manual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
@@ -246,13 +247,13 @@
 			</script>
 			<script type="text/template" id="row5Template">
 				<table id="row5Table">
-					<!--------- 
-						ROW 5 
+					<!---------
+						ROW 5
 					----------->
 					<tr>
 						<td id="deriv5" class="button" onmousedown="buyBuilding(20)">
 							<h3>5th Derivative<% if(compactTiles){ %> ×<%= deriv5Owned %> (<%= deriv5Manual %>)<% } %></h3>
-							<p><% if(!compactTiles){ %><%= deriv5Power %> 4th derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv5MoneyCost %> and <%= deriv5ProofCost %> proofs</p> 
+							<p><% if(!compactTiles){ %><%= deriv5Power %> 4th derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv5MoneyCost %> and <%= deriv5ProofCost %> proofs</p>
 							<% if(!compactTiles){ %><p>Owned: <%= deriv5Owned %> (<%= deriv5Manual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
@@ -284,13 +285,13 @@
 			</script>
 			<script type="text/template" id="row6Template">
 				<table id="row6Table">
-					<!--------- 
-						ROW 6 
+					<!---------
+						ROW 6
 					----------->
 					<tr>
 						<td id="deriv6" class="button" onmousedown="buyBuilding(25)">
 							<h3>6th Derivative<% if(compactTiles){ %> ×<%= deriv6Owned %> (<%= deriv6Manual %>)<% } %></h3>
-							<p><% if(!compactTiles){ %><%= deriv6Power %> 5th derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv6MoneyCost %> and <%= deriv6ProofCost %> proofs</p> 
+							<p><% if(!compactTiles){ %><%= deriv6Power %> 5th derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv6MoneyCost %> and <%= deriv6ProofCost %> proofs</p>
 							<% if(!compactTiles){ %><p>Owned: <%= deriv6Owned %> (<%= deriv6Manual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
@@ -322,13 +323,13 @@
 			</script>
 			<script type="text/template" id="row7Template">
 				<table id="row7Table">
-					<!--------- 
-						ROW 6 
+					<!---------
+						ROW 6
 					----------->
 					<tr>
 						<td id="deriv7" class="button" onmousedown="buyBuilding(30)">
 							<h3>7th Derivative<% if(compactTiles){ %> ×<%= deriv7Owned %> (<%= deriv7Manual %>)<% } %></h3>
-							<p><% if(!compactTiles){ %><%= deriv7Power %> 6th derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv7MoneyCost %> and <%= deriv7ProofCost %> proofs</p> 
+							<p><% if(!compactTiles){ %><%= deriv7Power %> 6th derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv7MoneyCost %> and <%= deriv7ProofCost %> proofs</p>
 							<% if(!compactTiles){ %><p>Owned: <%= deriv7Owned %> (<%= deriv7Manual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
@@ -389,6 +390,41 @@
 							<h3>David Hilbert<% if(compactTiles){ %> ×<%= hilbertOwned %> (<%= hilbertManual %>)<% } %></h3>
 							<p><% if(!compactTiles){ %><%= hilbertPower %> Newton/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= hilbertCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= hilbertOwned %> (<%= hilbertManual %>)</p><% } %>
+						</td>
+					</tr>
+				</table>
+			</script>
+			<script type="text/template" id="row9Template">
+				<table id="row9Table">
+					<tr>
+						<td id="deriv9" class="button" onmousedown="buyBuilding(40)">
+							<h3>9th Derivative<% if(compactTiles){ %> ×<%= deriv9Owned %> (<%= deriv9Manual %>)<% } %></h3>
+							<p><% if(!compactTiles){ %><%= deriv9Power %> 8th derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv9MoneyCost %> and <%= deriv9ProofCost %> proofs</p>
+							<% if(!compactTiles){ %><p>Owned: <%= deriv9Owned %> (<%= deriv9Manual %>)</p><% } %>
+						</td>
+						<td class="spacer"></td>
+						<td id="analysis" class="button" onmousedown="buyBuilding(41)">
+							<h3>Analysis<% if(compactTiles){ %> ×<%= analysisOwned %> (<%= analysisManual %>)<% } %></h3>
+							<p><% if(!compactTiles){ %><%= analysisPower %> topology/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= analysisCost %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= analysisOwned %> (<%= analysisManual %>)</p><% } %>
+						</td>
+						<td class="spacer"></td>
+						<td id="globalConsortium" class="button" onmousedown="buyBuilding(42)">
+							<h3>Global Consortium<% if(compactTiles){ %> ×<%= globalConsortiumOwned %> (<%= globalConsortiumManual %>)<% } %></h3>
+							<p><% if(!compactTiles){ %><%= globalConsortiumPower %> national academies/<%= buildingPeriod %> ticks:<br />costs<% } %> <%= globalConsortiumCost %> proofs</p>
+							<% if(!compactTiles){ %><p>Owned: <%= globalConsortiumOwned %> (<%= globalConsortiumManual %>)</p><% } %>
+						</td>
+						<td class="spacer"></td>
+						<td id="thinkTank" class="button" onmousedown="buyBuilding(43)">
+							<h3>Think Tank<% if(compactTiles){ %> ×<%= thinkTankOwned %> (<%= thinkTankManual %>)<% } %></h3>
+							<p><% if(!compactTiles){ %><%= thinkTankPower %> research institutes/<%= clicksToGain %> clicks:<br />costs<% } %> $<%= thinkTankCost %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= thinkTankOwned %> (<%= thinkTankManual %>)</p><% } %>
+						</td>
+						<td class="spacer"></td>
+						<td id="noether" class="button" onmousedown="buyBuilding(44)">
+							<h3>Emmy Noether<% if(compactTiles){ %> ×<%= noetherOwned %> (<%= noetherManual %>)<% } %></h3>
+							<p><% if(!compactTiles){ %><%= noetherPower %> Hilbert/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= noetherCost %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= noetherOwned %> (<%= noetherManual %>)</p><% } %>
 						</td>
 					</tr>
 				</table>
@@ -488,6 +524,17 @@
 						<td class="spacer"></td>
 						<td id="ifUnlocked8">
 							Boosts all 8th tier buildings by 8% per 8th tier building manually bought, each. <span class="strong">Current 8th tier multiplier: <%= tier8Mult %></span>
+						</td>
+					</tr>
+					<tr id="tier9UpgradeRow" class="tier9">
+						<td id="tier9Upgrade" class="button" onmousedown="buyTierUpgrade(8)">
+							<h3>Upgrade 9th Tier<% if(compactTiles){ %> ×<%= tier9UpgradeOwned %><% } %></h3>
+							<p>Costs: $<%= tier9UpgradeCost %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= tier9UpgradeOwned %></p><% } %>
+						</td>
+						<td class="spacer"></td>
+						<td id="ifUnlocked9">
+							Boosts all 9th tier buildings by 10% per 9th tier building manually bought, each. <span class="strong">Current 9th tier multiplier: <%= tier9Mult %></span>
 						</td>
 					</tr>
 					<tr class="extra1">
@@ -620,7 +667,7 @@
 			<!-- End Stats Tab -->
 			<div id="prestigeContainer">
 				<div class="buttonLit" id="reset" onmousedown="reset(JSON.parse($(&quot;#resetTier&quot;).val()))">Reset</div>
-				Reset to gain various bonuses. Choose tier: 
+				Reset to gain various bonuses. Choose tier:
 				<select id="resetTier">
 					<option value="1">Tier 1</option>
 					<option value="2">Tier 2</option>
@@ -630,6 +677,7 @@
 					<option value="6">Tier 6</option>
 					<option value="7">Tier 7</option>
 					<option value="8">Tier 8</option>
+					<option value="9">Tier 9</option>
 				</select>
 				<br />
 				<div id="prestige"></div>
@@ -686,10 +734,10 @@
 						</tr>
 						<tr>
 							<td>
-								<div class="button" onmousedown="buyCurrBuyable(27)">F</div>
-								<div class="button" onmousedown="buyCurrBuyable(26)">C</div>
 								<div class="button" onmousedown="buyCurrBuyable(24)">B</div>
 								<div class="button" onmousedown="buyCurrBuyable(25)">A</div>
+								<div class="button" onmousedown="buyCurrBuyable(26)">C</div>
+								<div class="button" onmousedown="buyCurrBuyable(27)">F</div>
 							</td>
 						</tr>
 					</table>
@@ -760,6 +808,13 @@
 						<td><%= tier8GlobalMult %></td>
 						<td><%= tier8CurrTracker %></td>
 					</tr>
+					<tr>
+						<td>9</td>
+						<td><%= tier9Resets %></td>
+						<td><%= tier9ResetCurr %></td>
+						<td><%= tier9GlobalMult %></td>
+						<td><%= tier9CurrTracker %></td>
+					</tr>
 				</table>
 				<br />
 				<table id="prestigeDataTable">
@@ -826,4 +881,4 @@
 	})
 	</script>
 </html>
-          
+

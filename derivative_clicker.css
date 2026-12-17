@@ -105,18 +105,18 @@ body {
 	display: inline-block;
 }
 
-#inventoryTable, #row5, #row6, #row7, #row8{
+#inventoryTable, #row5, #row6, #row7, #row8, #row9{
 	margin-left: auto;
 	margin-right: auto;
 	width: 90%;
 }
 
 /* identical tile widths across all inventory tables */
-#inventoryTable, #row5Table, #row6Table, #row7Table, #row8Table {
+#inventoryTable, #row5Table, #row6Table, #row7Table, #row8Table, #row9Table {
 	table-layout: fixed;
 }
 
-#row5Table, #row6Table, #row7Table, #row8Table {
+#row5Table, #row6Table, #row7Table, #row8Table, #row9Table {
 	width: 100%;
 }
 
@@ -124,7 +124,8 @@ body {
 #row5Table .button, #row5Table .buttonLit,
 #row6Table .button, #row6Table .buttonLit,
 #row7Table .button, #row7Table .buttonLit,
-#row8Table .button, #row8Table .buttonLit {
+#row8Table .button, #row8Table .buttonLit,
+#row9Table .button, #row9Table .buttonLit {
 	width: 19.2%;
 }
 
@@ -136,7 +137,7 @@ body {
 #numToBuyContainer, #numToBuyContainer2{
 	margin-top: 30px;
 	display: block;
-	text-align: center; 
+	text-align: center;
 }
 
 #numToBuy, #numToBuy2 {
@@ -378,6 +379,8 @@ body.pastel #upgradesTable tr.extra2 .buttonLit { background-color: #E6F5C8; }
 body.pastel #upgradesTable tr.extra2 .buttonLit:hover { background-color: #CDEB96; }
 body.pastel #row8Table .buttonLit, body.pastel #upgradesTable tr.tier8 .buttonLit { background-color: #D0BFFF; }
 body.pastel #row8Table .buttonLit:hover, body.pastel #upgradesTable tr.tier8 .buttonLit:hover { background-color: #B197FC; }
+body.pastel #row9Table .buttonLit, body.pastel #upgradesTable tr.tier9 .buttonLit { background-color: #BFC9FF; }
+body.pastel #row9Table .buttonLit:hover, body.pastel #upgradesTable tr.tier9 .buttonLit:hover { background-color: #93A5FF; }
 
 /* uniform building tile heights regardless of wrapped cost lines */
 #tableContainer td.button, #tableContainer td.buttonLit {
@@ -430,32 +433,32 @@ body.pastel #row8Table .buttonLit:hover, body.pastel #upgradesTable tr.tier8 .bu
 }
 
 /* Other appearance stuff */
-#tabs { 
-    background: transparent; 
-    border: none; 
-} 
-#tabs .ui-widget-header { 
-    background: transparent; 
-    border: none; 
-    border-bottom: 1px solid #c0c0c0; 
-    -moz-border-radius: 0px; 
-    -webkit-border-radius: 0px; 
-    border-radius: 0px; 
-} 
+#tabs {
+    background: transparent;
+    border: none;
+}
+#tabs .ui-widget-header {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #c0c0c0;
+    -moz-border-radius: 0px;
+    -webkit-border-radius: 0px;
+    border-radius: 0px;
+}
 
-#tabs .ui-tabs-nav .ui-state-default { 
-    background: transparent; 
-    border: none; 
-} 
-#tabs .ui-tabs-nav .ui-state-active { 
-    background: transparent no-repeat bottom center; 
-    border: none; 
-} 
-#tabs .ui-tabs-nav .ui-state-default a { 
-    color: #AAAAAA; 
-} 
-#tabs .ui-tabs-nav .ui-state-active a { 
-    color: #000000; 
+#tabs .ui-tabs-nav .ui-state-default {
+    background: transparent;
+    border: none;
+}
+#tabs .ui-tabs-nav .ui-state-active {
+    background: transparent no-repeat bottom center;
+    border: none;
+}
+#tabs .ui-tabs-nav .ui-state-default a {
+    color: #AAAAAA;
+}
+#tabs .ui-tabs-nav .ui-state-active a {
+    color: #000000;
 }
 
 .ui-tooltip {

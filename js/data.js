@@ -14,7 +14,8 @@ var BUILDING_DEFS = [
 	{factor:2, moneyCost:"200000000", proofCost:"500000"}, {factor:3, moneyCost:"20000000000000", proofCost:"0"}, {factor:5, moneyCost:"0", proofCost:"1000000000"}, {factor:2.7, moneyCost:"10000000000", proofCost:"0"}, {factor:3, moneyCost:"100000000000000000000000", proofCost:"0"},
 	{factor:2.3, moneyCost:"50000000000", proofCost:"25000000"}, {factor:3.5, moneyCost:"10000000000000000", proofCost:"0"}, {factor:6, moneyCost:"0", proofCost:"300000000000"}, {factor:3.2, moneyCost:"10000000000000", proofCost:"0"}, {factor:3.5, moneyCost:"10000000000000000000000000", proofCost:"0"},
 	{factor:2.7, moneyCost:"1000000000000", proofCost:"1000000000"}, {factor:4, moneyCost:"500000000000000000", proofCost:"0"}, {factor:8, moneyCost:"0", proofCost:"10000000000000"}, {factor:3.7, moneyCost:"1000000000000000", proofCost:"0"}, {factor:4, moneyCost:"1000000000000000000000000000", proofCost:"0"},
-	{factor:3.1, moneyCost:"50000000000000", proofCost:"50000000000"}, {factor:4.5, moneyCost:"30000000000000000000", proofCost:"0"}, {factor:9, moneyCost:"0", proofCost:"500000000000000"}, {factor:4.2, moneyCost:"10000000000000000000000000000000", proofCost:"0"}, {factor:4.5, moneyCost:"1000000000000000000000000000000", proofCost:"0"}
+	{factor:3.1, moneyCost:"50000000000000", proofCost:"50000000000"}, {factor:4.5, moneyCost:"30000000000000000000", proofCost:"0"}, {factor:9, moneyCost:"0", proofCost:"500000000000000"}, {factor:4.2, moneyCost:"10000000000000000000000000000000", proofCost:"0"}, {factor:4.5, moneyCost:"1000000000000000000000000000000", proofCost:"0"},
+	{factor:3.4, moneyCost:"2000000000000000", proofCost:"2000000000000"}, {factor:5, moneyCost:"1000000000000000000000", proofCost:"0"}, {factor:10, moneyCost:"0", proofCost:"20000000000000000"}, {factor:4.6, moneyCost:"100000000000000000000000000000000000", proofCost:"0"}, {factor:5, moneyCost:"1000000000000000000000000000000000", proofCost:"0"}
 ];
 
 var startPlayer = {
@@ -39,6 +40,7 @@ var startPlayer = {
 	25: deriv6, 26: geometry, 27: dean of architecture, 28: lab manager, 29: leonhard euler
 	30: deriv7, 31: arithmetic, 32: chancellor, 33: research lab, 34: isaac newton
 	35: deriv8, 36: topology, 37: national academy, 38: research institute, 39: david hilbert
+	40: deriv9, 41: analysis, 42: global consortium, 43: think tank, 44: emmy noether
 	*/
 	buildings: freshBuildings(),
 
@@ -46,13 +48,13 @@ var startPlayer = {
 	tier upgrades: 0: tier 1 upgrade, 1: tier 2 upgrade, 2: tier 3 upgrade, 3: tier 4 upgrade, 4: tier 5 upgrade, 5: tier 6 upgrade, 6: tier 7 upgrade
 	upgrades: 0: autoclicker, 1: click improver
 	*/	
-	tierUpgrades: [0, 0, 0, 0, 0, 0, 0, 0],
+	tierUpgrades: [0, 0, 0, 0, 0, 0, 0, 0, 0],
 	upgrades: [0, 0],
-	tierUpgradeCosts: [new Decimal(1000000), new Decimal(1000000000), new Decimal("1000000000000"), new Decimal("1000000000000000"), new Decimal("1000000000000000000"), new Decimal("1000000000000000000000"), new Decimal("1000000000000000000000000"), new Decimal("1e27")],
+	tierUpgradeCosts: [new Decimal(1000000), new Decimal(1000000000), new Decimal("1000000000000"), new Decimal("1000000000000000"), new Decimal("1000000000000000000"), new Decimal("1000000000000000000000"), new Decimal("1000000000000000000000000"), new Decimal("1e27"), new Decimal("1e30")],
 	upgradeCosts: [new Decimal(100000), new Decimal(10000000)],
 	
 	//upgrade multipliers
-	mult: [1, 1, 1, 1, 1, 1, 1, 1],
+	mult: [1, 1, 1, 1, 1, 1, 1, 1, 1],
 	
 	//other tracking variables
 	clickTracker: 0,
@@ -120,8 +122,8 @@ var startPlayer = {
 	chartLength: 100,
 	
 	//the next two variables are erased by infini-resets
-	numResets: [0, 0, 0, 0, 0, 0, 0, 0],
-	resetCurr: [new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0)],
+	numResets: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+	resetCurr: [new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0)],
 	versionNum: versionNum
 };
 
@@ -137,11 +139,11 @@ var resetPlayer = {
 	costPerProof: 5,
 	deriv1Money: 0.05,
 	buildings: freshBuildings(),
-	tierUpgrades: [0, 0, 0, 0, 0, 0, 0, 0],
+	tierUpgrades: [0, 0, 0, 0, 0, 0, 0, 0, 0],
 	upgrades: [0, 0],
-	tierUpgradeCosts: [new Decimal("1e6"), new Decimal("1e9"), new Decimal("1e12"), new Decimal("1e15"), new Decimal("1e18"), new Decimal("1e21"), new Decimal("1e24"), new Decimal("1e27")],
+	tierUpgradeCosts: [new Decimal("1e6"), new Decimal("1e9"), new Decimal("1e12"), new Decimal("1e15"), new Decimal("1e18"), new Decimal("1e21"), new Decimal("1e24"), new Decimal("1e27"), new Decimal("1e30")],
 	upgradeCosts: [new Decimal(100000), new Decimal(10000000)],
-	mult: [1, 1, 1, 1, 1, 1, 1, 1],
+	mult: [1, 1, 1, 1, 1, 1, 1, 1, 1],
 	clickTracker: 0,
 	updateInterval: 1000,
 	timeMult: 1,
@@ -162,11 +164,11 @@ var infiniResetPlayer = {
 	costPerProof: 5,
 	deriv1Money: 0.05,
 	buildings: freshBuildings(),
-	tierUpgrades: [0, 0, 0, 0, 0, 0, 0, 0],
+	tierUpgrades: [0, 0, 0, 0, 0, 0, 0, 0, 0],
 	upgrades: [0, 0],
-	tierUpgradeCosts: [new Decimal("1e6"), new Decimal("1e9"), new Decimal("1e12"), new Decimal("1e15"), new Decimal("1e18"), new Decimal("1e21"), new Decimal("1e24"), new Decimal("1e27")],
+	tierUpgradeCosts: [new Decimal("1e6"), new Decimal("1e9"), new Decimal("1e12"), new Decimal("1e15"), new Decimal("1e18"), new Decimal("1e21"), new Decimal("1e24"), new Decimal("1e27"), new Decimal("1e30")],
 	upgradeCosts: [new Decimal(100000), new Decimal(10000000)],
-	mult: [1, 1, 1, 1, 1, 1, 1, 1],
+	mult: [1, 1, 1, 1, 1, 1, 1, 1, 1],
 	clickTracker: 0,
 	updateInterval: 1000,
 	timeMult: 1,
@@ -190,16 +192,16 @@ var infiniResetPlayer = {
 	               new CurrBuyable([1e3, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e3, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e3, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 5e3, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 1e4, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 2e4, 0]),
 				   new CurrBuyable([1e5, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e5, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e5, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 2e5, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 5e5, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 5e5, 0]),
 	               new CurrBuyable([1e7, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e7, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e7, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 1e9, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 2e9, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 5e9, 0]), new CurrBuyable([0, 0, 0, 0, 0, 0, 1e31]), new CurrBuyable([0, 0, 0, 0, 0, 0, 5e31]), new CurrBuyable([0, 0, 0, 0, 0, 0, 2e32]), new CurrBuyable([0, 0, 0, 0, 0, 0, 5e32])],
-   	numResets: [0, 0, 0, 0, 0, 0, 0, 0],
-	resetCurr: [new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0)]
+   	numResets: [0, 0, 0, 0, 0, 0, 0, 0, 0],
+	resetCurr: [new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0)]
 }
 
-var versionNum = 0.36;
+var versionNum = 0.37;
 
 //these variables hold constants between plays
 var upgradeCostFactor = [1.5, 100];
 
-var globalMult = [1, 1, 1, 1, 1, 1, 1, 1];
+var globalMult = [1, 1, 1, 1, 1, 1, 1, 1, 1];
 
-var numTiers = 8;
+var numTiers = 9;
 var DECIMAL_FIELDS = ["money","moneyPerSecond","netMoneyPerSecond","moneyPerClick","moneyPerAutoclick","proofs","proofsPerSecond","totalMoneyEarned","totalProofs","tierUpgradeCosts[]","upgradeCosts[]","proofsToNextCurr","mathematiciansToNextCurr","resetCurrTracker","proofCurrPerTick","mathematicianCurrPerTick","resetCurr[]","buildings[].owned","buildings[].manual","buildings[].moneyCost","buildings[].proofCost"];

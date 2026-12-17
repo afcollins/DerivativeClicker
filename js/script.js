@@ -95,7 +95,7 @@ function trunc2(value){
 //function that recalculates the multipliers associated with upgrades
 function calcMult(mult){
 	var index = mult - 1;
-	calcMult.factors = [0.0005, 0.002, 0.005, 0.01, 0.02, 0.04, 0.06, 0.08];
+	calcMult.factors = [0.0005, 0.002, 0.005, 0.01, 0.02, 0.04, 0.06, 0.08, 0.1];
 	var totalBuildings = D(0);
 
 	for(var i = mult*5 - 5; i < mult*5; i++){
@@ -455,6 +455,7 @@ var row5Template = _.template($("#row5Template").html())
 var row6Template = _.template($("#row6Template").html())
 var row7Template = _.template($("#row7Template").html())
 var row8Template = _.template($("#row8Template").html())
+var row9Template = _.template($("#row9Template").html())
 var upgradesTemplate = _.template($("#upgradesTemplate").html());
 var statsTemplate = _.template($("#statsTemplate").html());
 var prestigeTemplate = _.template($("#prestigeTemplate").html());
@@ -480,7 +481,7 @@ function updateInventory() {
 										probabilityOwned: d2(D(player.buildings[6].owned).floor(), false), probabilityCost: d2(player.buildings[6].moneyCost, true), probabilityManual: d2(D(player.buildings[6].manual).floor(), false), probabilityPower: d2(Math.round(player.mult[1] * globalMult[1]), false),
 										numberTheoryOwned: d2(D(player.buildings[11].owned).floor(), false), numberTheoryCost: d2(player.buildings[11].moneyCost, true), numberTheoryManual: d2(D(player.buildings[11].manual).floor(), false), numberTheoryPower: d2(Math.round(player.mult[2] * globalMult[2]), false),
 										calculusOwned: d2(D(player.buildings[16].owned).floor(), false), calculusCost: d2(player.buildings[16].moneyCost, true), calculusManual: d2(D(player.buildings[16].manual).floor(), false), calculusPower: d2(Math.round(player.mult[3] * globalMult[3]), false),
-										computerOwned: d2(D(player.buildings[2].owned).floor(), false), computerCost: d2(player.buildings[2].proofCost, false), computerManual: d2(D(player.buildings[2].manual).floor(), false), computerPower: d2(2 * player.mult[0] * globalMult[0], true), 
+										computerOwned: d2(D(player.buildings[2].owned).floor(), false), computerCost: d2(player.buildings[2].proofCost, false), computerManual: d2(D(player.buildings[2].manual).floor(), false), computerPower: d2(2 * player.mult[0] * globalMult[0], true),
 										assemblyLineOwned: d2(D(player.buildings[7].owned).floor(), false), assemblyLineCost: d2(player.buildings[7].proofCost, false), assemblyLineManual: d2(D(player.buildings[7].manual).floor(), false), assemblyLinePower: d2(Math.round(3 * player.mult[1] * globalMult[1]), false),
 										factoryOwned: d2(D(player.buildings[12].owned).floor(), false), factoryCost: d2(player.buildings[12].proofCost, false), factoryManual: d2(D(player.buildings[12].manual).floor(), false), factoryPower: d2(Math.round(3 * player.mult[2] * globalMult[2]), false),
 										factoryArchitectOwned: d2(D(player.buildings[17].owned).floor(), false), factoryArchitectCost: d2(player.buildings[17].proofCost, false), factoryArchitectManual: d2(D(player.buildings[17].manual).floor(), false), factoryArchitectPower: d2(Math.round(3 * player.mult[3] * globalMult[3]), false),
@@ -522,6 +523,13 @@ function updateInventory() {
 										hilbertOwned: d2(D(player.buildings[39].owned).floor(), false), hilbertCost: d2(player.buildings[39].moneyCost, true), hilbertManual: d2(D(player.buildings[39].manual).floor(), false), hilbertPower: d2(Math.round(player.mult[7] * globalMult[7]), false),
 										clicksToGain: player.clicksToGain, buildingPeriod: player.buildingInterval});
 
+	var row9 = row9Template({compactTiles: player.compactTiles, deriv9Owned: d2(D(player.buildings[40].owned).floor(), false), deriv9MoneyCost: d2(player.buildings[40].moneyCost, true), deriv9ProofCost: d2(player.buildings[40].proofCost, true), deriv9Manual: d2(D(player.buildings[40].manual).floor(), false), deriv9Power: d2(Math.round(player.mult[8] * globalMult[8]), false),
+										analysisOwned: d2(D(player.buildings[41].owned).floor(), false), analysisCost: d2(player.buildings[41].moneyCost, true), analysisManual: d2(D(player.buildings[41].manual).floor(), false), analysisPower: d2(Math.round(player.mult[8] * globalMult[8]), false),
+										globalConsortiumOwned: d2(D(player.buildings[42].owned).floor(), false), globalConsortiumCost: d2(player.buildings[42].proofCost, false), globalConsortiumManual: d2(D(player.buildings[42].manual).floor(), false), globalConsortiumPower: d2(Math.round(3 * player.mult[8] * globalMult[8]), false),
+										thinkTankOwned: d2(D(player.buildings[43].owned).floor(), false), thinkTankCost: d2(player.buildings[43].moneyCost, true), thinkTankManual: d2(D(player.buildings[43].manual).floor(), false), thinkTankPower: d2(Math.round(player.mult[8] * globalMult[8]), false),
+										noetherOwned: d2(D(player.buildings[44].owned).floor(), false), noetherCost: d2(player.buildings[44].moneyCost, true), noetherManual: d2(D(player.buildings[44].manual).floor(), false), noetherPower: d2(Math.round(player.mult[8] * globalMult[8]), false),
+										clicksToGain: player.clicksToGain, buildingPeriod: player.buildingInterval});
+
 	$("#firstRows").html(firstRows);
 	if(ifUnlockedTier(5)) $("#row5").html(row5);
 	else $("#row5").html(null);
@@ -531,6 +539,8 @@ function updateInventory() {
 	else $("#row7").html(null);
 	if(ifUnlockedTier(8)) $("#row8").html(row8);
 	else $("#row8").html(null);
+	if(ifUnlockedTier(9)) $("#row9").html(row9);
+	else $("#row9").html(null);
 	
 	//updates whether buttons are lit using a list of buttons	
 	var buttonList = jQuery.makeArray($("#tableContainer div table tr .button"));
@@ -610,6 +620,7 @@ function updatePrestige(){
 										tier6Resets: player.numResets[5], tier6ResetCurr: displayNum(player.resetCurr[5], false), tier6GlobalMult: displayNum(globalMult[5], false), tier6CurrTracker: displayNum(D(player.resetCurr[4]).div(player.resetCurrFactor).floor(), false),
 										tier7Resets: player.numResets[6], tier7ResetCurr: displayNum(player.resetCurr[6], false), tier7GlobalMult: displayNum(globalMult[6], false), tier7CurrTracker: displayNum(D(player.resetCurr[5]).div(player.resetCurrFactor).floor(), false),
 										tier8Resets: player.numResets[7], tier8ResetCurr: displayNum(player.resetCurr[7], false), tier8GlobalMult: displayNum(globalMult[7], false), tier8CurrTracker: displayNum(D(player.resetCurr[6]).div(player.resetCurrFactor).floor(), false),
+										tier9Resets: player.numResets[8], tier9ResetCurr: displayNum(player.resetCurr[8], false), tier9GlobalMult: displayNum(globalMult[8], false), tier9CurrTracker: displayNum(D(player.resetCurr[7]).div(player.resetCurrFactor).floor(), false),
 										proofsToNextCurr: displayNum(player.proofsToNextCurr, false), mathematiciansToNextCurr: displayNum(player.mathematiciansToNextCurr, false),
 										proofsToNextCurrMax: displayNum(D(10).times(D(10).times(D(10).plus(player.proofsToCurrTracker)).pow(6)), false), mathematiciansToNextCurrMax: displayNum(D(7000).times(D(10).plus(player.mathematiciansToNextCurrTracker).pow(6)), false),
 										proofsPerTick: displayNum(player.proofsPerSecond, false), proofCurrPerTick: displayNum(D(player.proofCurrPerTick).round(), false),
@@ -646,7 +657,7 @@ function updatePrestige(){
 	}
 }
 
-var resetCurrDomOrder = [0,6,12,18, 1,7,13,19, 2,8,14,20, 3,9,15,21, 4,10,16,22, 5,11,17,23, 27,26,24,25];
+var resetCurrDomOrder = [0,6,12,18, 1,7,13,19, 2,8,14,20, 3,9,15,21, 4,10,16,22, 5,11,17,23, 24,25,26,27];
 
 function updateResetCurrBuyables(){
 	var $resetCurrTable = $("#resetCurrTable tr td .button, #resetCurrTable tr td .buttonLit")
@@ -720,7 +731,7 @@ function updateResetCurrBuyablesTitles(){
 }
 
 function ifUnlockedTier(tier){
-	if(tier == 8) return player.numResets[5] > 0; // tier 8 unlocks on your first tier 6 reset (tier 7 resets need tier 8 Hilberts feeding Newtons)
+	if(tier >= 8) return player.numResets[tier - 3] > 0; // tier 8 unlocks on first tier 6 reset, tier 9 on first tier 7 reset (higher resets need the next tier feeding down)
 	return player.currBuyables[tier - 5].owned;
 }
 
@@ -734,6 +745,7 @@ function updateUpgrades(){
 										tier6UpgradeCost: displayNum(player.tierUpgradeCosts[5], true), tier6UpgradeOwned: displayNum(player.tierUpgrades[5], false), tier6Mult: displayNum(Math.floor(player.mult[5] * 100) / 100, false),
 										tier7UpgradeCost: displayNum(player.tierUpgradeCosts[6], true), tier7UpgradeOwned: displayNum(player.tierUpgrades[6], false), tier7Mult: displayNum(Math.floor(player.mult[6] * 100) / 100, false),
 										tier8UpgradeCost: displayNum(player.tierUpgradeCosts[7], true), tier8UpgradeOwned: displayNum(player.tierUpgrades[7], false), tier8Mult: displayNum(Math.floor(player.mult[7] * 100) / 100, false),
+										tier9UpgradeCost: displayNum(player.tierUpgradeCosts[8], true), tier9UpgradeOwned: displayNum(player.tierUpgrades[8], false), tier9Mult: displayNum(Math.floor(player.mult[8] * 100) / 100, false),
 										autoclickerCost: displayNum(player.upgradeCosts[0], true), autoclickerOwned: displayNum(player.upgrades[0], false), autoclickInterval: player.autoclickInterval,
 										manualClickBoosterCost: displayNum(player.upgradeCosts[1], true), manualClickBoosterOwned: displayNum(player.upgrades[1], false), clickPower: displayNum(player.clickPower, false)});
 	
@@ -748,6 +760,8 @@ function updateUpgrades(){
 	else $("#tier7UpgradeRow").css('display', 'table-row');
 	if(!ifUnlockedTier(8)) $("#tier8UpgradeRow").css('display', 'none');
 	else $("#tier8UpgradeRow").css('display', 'table-row');
+	if(!ifUnlockedTier(9)) $("#tier9UpgradeRow").css('display', 'none');
+	else $("#tier9UpgradeRow").css('display', 'table-row');
 	
 	buttonList = jQuery.makeArray($("#upgradesTable tr .button"));
 	

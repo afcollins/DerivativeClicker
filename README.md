@@ -7,6 +7,9 @@ Github Pages hosted version of Derivative Clicker
 Changelog
 =========
 
+###Version 0.37 (12/16/2026)
+Added tier 9 buildings (9th Derivative, Analysis, Global Consortium, Think Tank, Emmy Noether). Tier 9 unlocks on your first tier 7 reset. Tier 7 prestige buyables added, ordered cheapest-first.
+
 ###Version 0.36 (12/16/2026)
 Added tier 8 buildings (8th Derivative, Topology, National Academy, Research Institute, David Hilbert) with tier 7/8 reset currency tracking. Tier 8 unlocks on your first tier 6 reset. Removed the automatic infini-reset at ~1.8e308 money.
 
