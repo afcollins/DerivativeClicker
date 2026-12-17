@@ -284,9 +284,13 @@ body {
 	line-height: 1.2;
 }
 
-#tableContainer.compactTiles .button h3, #tableContainer.compactTiles .buttonLit h3 {
+#tableContainer.compactTiles .button h3, #tableContainer.compactTiles .buttonLit h3, #upgradesContainer.compactTiles .button h3, #upgradesContainer.compactTiles .buttonLit h3 {
 	font-size: 12px;
-	line-height: 1.25;
+}
+
+#tableContainer.compactTiles .button p:nth-child(2), #tableContainer.compactTiles .buttonLit p:nth-child(2), #upgradesContainer.compactTiles .button p:nth-child(2), #upgradesContainer.compactTiles .buttonLit p:nth-child(2) {
+	font-size: 11px;
+	line-height: 1.2;
 }
 
 /* second line of buttons */
@@ -381,8 +385,8 @@ body.pastel #row8Table .buttonLit:hover, body.pastel #upgradesTable tr.tier8 .bu
 	vertical-align: top;
 }
 
-#tableContainer.compactTiles td.button, #tableContainer.compactTiles td.buttonLit {
-	height: 56px;
+#tableContainer.compactTiles td.button, #tableContainer.compactTiles td.buttonLit, #upgradesContainer.compactTiles td.button, #upgradesContainer.compactTiles td.buttonLit {
+	height: 42px;
 }
 
 .option {

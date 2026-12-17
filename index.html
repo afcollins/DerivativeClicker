@@ -112,31 +112,31 @@
 					<tr id="row1" class="tier1">
 						<td id="deriv1" class="button" onmousedown="buyBuilding(0)">
 							<h3>1st Derivative<% if(compactTiles){ %> ×<%= deriv1Owned %> (<%= deriv1Manual %>)<% } %></h3>
-							<p><%= deriv1Power %>$/tick<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= deriv1Cost %>.</p> 
+							<p><% if(!compactTiles){ %><%= deriv1Power %>$/tick:<br />costs<% } %> $<%= deriv1Cost %></p> 
 							<% if(!compactTiles){ %><p>Owned: <%= deriv1Owned %> (<%= deriv1Manual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="combinatorics" class="button" onmousedown="buyBuilding(1)">
 							<h3>Combinatorics<% if(compactTiles){ %> ×<%= combinatoricsOwned %> (<%= combinatoricsManual %>)<% } %></h3>
-							<p><%= combinatoricsPower %> proof/tick<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= combinatoricsCost %>.</p>
+							<p><% if(!compactTiles){ %><%= combinatoricsPower %> proof/tick:<br />costs<% } %> $<%= combinatoricsCost %></p>
 							<% if(!compactTiles){ %><p> Owned: <%= combinatoricsOwned %> (<%= combinatoricsManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="computer" class= "button" onmousedown="buyBuilding(2)">
 							<h3>Computer<% if(compactTiles){ %> ×<%= computerOwned %> (<%= computerManual %>)<% } %></h3>
-							<p><%= computerPower %>$/tick<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> <%= computerCost %> proofs.</p>
+							<p><% if(!compactTiles){ %><%= computerPower %>$/tick:<br />costs<% } %> <%= computerCost %> proofs</p>
 							<% if(!compactTiles){ %><p>Owned: <%= computerOwned %> (<%= computerManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="highSchooler" class="button" onmousedown="buyBuilding(3)">
 							<h3>High Schooler<% if(compactTiles){ %> ×<%= highSchoolerOwned %> (<%= highSchoolerManual %>)<% } %></h3>
-							<p><%= highSchoolerPower %>$/click<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= highSchoolerCost %>.</p>
+							<p><% if(!compactTiles){ %><%= highSchoolerPower %>$/click:<br />costs<% } %> $<%= highSchoolerCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= highSchoolerOwned %> (<%= highSchoolerManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="mathematician" class="button" onmousedown="buyBuilding(4)">
 							<h3>Mathematician<% if(compactTiles){ %> ×<%= mathematicianOwned %> (<%= mathematicianManual %>)<% } %></h3>
-							<p>Faster ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= mathematicianCost %>.</p>
+							<p><% if(!compactTiles){ %>Faster ticks:<br />costs<% } %> $<%= mathematicianCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= mathematicianOwned %> (<%= mathematicianManual %>)</p><% } %>
 						</td>
 					</tr>
@@ -146,31 +146,31 @@
 					<tr class="tier2">
 						<td id="deriv2" class="button" onmousedown="buyBuilding(5)">
 							<h3>2nd Derivative<% if(compactTiles){ %> ×<%= deriv2Owned %> (<%= deriv2Manual %>)<% } %></h3>
-							<p><%= deriv2Power %> 1st derivative/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= deriv2Cost %>.</p>
+							<p><% if(!compactTiles){ %><%= deriv2Power %> 1st derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv2Cost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= deriv2Owned %> (<%= deriv2Manual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="probability" class="button" onmousedown="buyBuilding(6)">
 							<h3>Probability<% if(compactTiles){ %> ×<%= probabilityOwned %> (<%= probabilityManual %>)<% } %></h3>
-							<p><%= probabilityPower %> combinatorics/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= probabilityCost %></p>
+							<p><% if(!compactTiles){ %><%= probabilityPower %> combinatorics/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= probabilityCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= probabilityOwned %> (<%= probabilityManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="assemblyLine" class= "button" onmousedown="buyBuilding(7)">
 							<h3>Assembly Line<% if(compactTiles){ %> ×<%= assemblyLineOwned %> (<%= assemblyLineManual %>)<% } %></h3>
-							<p><%= assemblyLinePower %> computers/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> <%= assemblyLineCost %> proofs.</p>
+							<p><% if(!compactTiles){ %><%= assemblyLinePower %> computers/<%= buildingPeriod %> ticks:<br />costs<% } %> <%= assemblyLineCost %> proofs</p>
 							<% if(!compactTiles){ %><p>Owned: <%= assemblyLineOwned %> (<%= assemblyLineManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="undergraduate" class="button" onmousedown="buyBuilding(8)">
 							<h3>Undergraduate<% if(compactTiles){ %> ×<%= undergraduateOwned %> (<%= undergraduateManual %>)<% } %></h3>
-							<p><%= undergraduatePower %> high schooler/<%= clicksToGain %> clicks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= undergraduateCost %>.</p>
+							<p><% if(!compactTiles){ %><%= undergraduatePower %> high schooler/<%= clicksToGain %> clicks:<br />costs<% } %> $<%= undergraduateCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= undergraduateOwned %> (<%= undergraduateManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="andrewWiles" class="button" onmousedown="buyBuilding(9)">
 							<h3>Andrew Wiles<% if(compactTiles){ %> ×<%= andrewWilesOwned %> (<%= andrewWilesManual %>)<% } %></h3>
-							<p><%= andrewWilesPower %> mathematician/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= andrewWilesCost %>.</p>
+							<p><% if(!compactTiles){ %><%= andrewWilesPower %> mathematician/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= andrewWilesCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= andrewWilesOwned %> (<%= andrewWilesManual %>)</p><% } %>
 						</td>
 					</tr>
@@ -180,31 +180,31 @@
 					<tr class="tier3">
 						<td id="deriv3" class="button" onmousedown="buyBuilding(10)">
 							<h3>3rd Derivative<% if(compactTiles){ %> ×<%= deriv3Owned %> (<%= deriv3Manual %>)<% } %></h3>
-							<p><%= deriv3Power %> 2nd derivative/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= deriv3Cost %>.</p>
+							<p><% if(!compactTiles){ %><%= deriv3Power %> 2nd derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv3Cost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= deriv3Owned %> (<%= deriv3Manual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="numberTheory" class="button" onmousedown="buyBuilding(11)">
 							<h3>Number Theory<% if(compactTiles){ %> ×<%= numberTheoryOwned %> (<%= numberTheoryManual %>)<% } %></h3>
-							<p><%= numberTheoryPower %> probability/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= numberTheoryCost %></p>
+							<p><% if(!compactTiles){ %><%= numberTheoryPower %> probability/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= numberTheoryCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= numberTheoryOwned %> (<%= numberTheoryManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="factory" class= "button" onmousedown="buyBuilding(12)">
 							<h3>Factory<% if(compactTiles){ %> ×<%= factoryOwned %> (<%= factoryManual %>)<% } %></h3>
-							<p><%= factoryPower %> assembly lines/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> <%= factoryCost %> proofs.</p>
+							<p><% if(!compactTiles){ %><%= factoryPower %> assembly lines/<%= buildingPeriod %> ticks:<br />costs<% } %> <%= factoryCost %> proofs</p>
 							<% if(!compactTiles){ %><p>Owned: <%= factoryOwned %> (<%= factoryManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="graduateStudent" class="button" onmousedown="buyBuilding(13)">
 							<h3>Graduate Student<% if(compactTiles){ %> ×<%= graduateStudentOwned %> (<%= graduateStudentManual %>)<% } %></h3>
-							<p><%= graduateStudentPower %> undergraduate/<%= clicksToGain %> clicks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= graduateStudentCost %>.</p>
+							<p><% if(!compactTiles){ %><%= graduateStudentPower %> <% if(compactTiles){ %>undergrad<% } else { %>undergraduate<% } %>/<%= clicksToGain %> clicks:<br />costs<% } %> $<%= graduateStudentCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= graduateStudentOwned %> (<%= graduateStudentManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="kurtGodel" class="button" onmousedown="buyBuilding(14)">
 							<h3>Kurt Gödel<% if(compactTiles){ %> ×<%= kurtGodelOwned %> (<%= kurtGodelManual %>)<% } %></h3>
-							<p><%= kurtGodelPower %> Wiles/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= kurtGodelCost %>.</p>
+							<p><% if(!compactTiles){ %><%= kurtGodelPower %> Wiles/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= kurtGodelCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= kurtGodelOwned %> (<%= kurtGodelManual %>)</p><% } %>
 						</td>
 					</tr>
@@ -214,31 +214,31 @@
 				   <tr class="tier4">
 						<td id="deriv4" class="button" onmousedown="buyBuilding(15)">
 						   <h3>4th Derivative<% if(compactTiles){ %> ×<%= deriv4Owned %> (<%= deriv4Manual %>)<% } %></h3>
-						   <p><%= deriv4Power %> 3rd derivative/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= deriv4MoneyCost %> and <%= deriv4WidgetCost %> proofs.</p>
+						   <p><% if(!compactTiles){ %><%= deriv4Power %> 3rd derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv4MoneyCost %> and <%= deriv4WidgetCost %> proofs</p>
 						   <% if(!compactTiles){ %><p>Owned: <%= deriv4Owned %> (<%= deriv4Manual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="calculus" class="button" onmousedown="buyBuilding(16)">
 							<h3>Calculus<% if(compactTiles){ %> ×<%= calculusOwned %> (<%= calculusManual %>)<% } %></h3>
-							<p><%= calculusPower %> number theory/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= calculusCost %></p>
+							<p><% if(!compactTiles){ %><%= calculusPower %> number theory/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= calculusCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= calculusOwned %> (<%= calculusManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="factoryArchitect" class= "button" onmousedown="buyBuilding(17)">
 							<h3>Factory Architect<% if(compactTiles){ %> ×<%= factoryArchitectOwned %> (<%= factoryArchitectManual %>)<% } %></h3>
-							<p><%= factoryArchitectPower %> factories/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> <%= factoryArchitectCost %> proofs.</p>
+							<p><% if(!compactTiles){ %><%= factoryArchitectPower %> factories/<%= buildingPeriod %> ticks:<br />costs<% } %> <%= factoryArchitectCost %> proofs</p>
 							<% if(!compactTiles){ %><p>Owned: <%= factoryArchitectOwned %> (<%= factoryArchitectManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="postdoc" class="button" onmousedown="buyBuilding(18)">
 							<h3>Postdoc<% if(compactTiles){ %> ×<%= postdocOwned %> (<%= postdocManual %>)<% } %></h3>
-							<p><%= postdocPower %> graduate student/<%= clicksToGain %> clicks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= postdocCost %>.</p>
+							<p><% if(!compactTiles){ %><%= postdocPower %> <% if(compactTiles){ %>grad student<% } else { %>graduate student<% } %>/<%= clicksToGain %> clicks:<br />costs<% } %> $<%= postdocCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= postdocOwned %> (<%= postdocManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="georgRiemann" class="button" onmousedown="buyBuilding(19)">
 							<h3>Bernhard Riemann<% if(compactTiles){ %> ×<%= georgRiemannOwned %> (<%= georgRiemannManual %>)<% } %></h3>
-							<p><%= georgRiemannPower %> Gödel/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= georgRiemannCost %>.</p>
+							<p><% if(!compactTiles){ %><%= georgRiemannPower %> Gödel/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= georgRiemannCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= georgRiemannOwned %> (<%= georgRiemannManual %>)</p><% } %>
 						</td>
 					</tr>
@@ -252,31 +252,31 @@
 					<tr>
 						<td id="deriv5" class="button" onmousedown="buyBuilding(20)">
 							<h3>5th Derivative<% if(compactTiles){ %> ×<%= deriv5Owned %> (<%= deriv5Manual %>)<% } %></h3>
-							<p><%= deriv5Power %> 4th derivative/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= deriv5MoneyCost %> and <%= deriv5ProofCost %> proofs.</p> 
+							<p><% if(!compactTiles){ %><%= deriv5Power %> 4th derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv5MoneyCost %> and <%= deriv5ProofCost %> proofs</p> 
 							<% if(!compactTiles){ %><p>Owned: <%= deriv5Owned %> (<%= deriv5Manual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="algebra" class="button" onmousedown="buyBuilding(21)">
 							<h3>Algebra<% if(compactTiles){ %> ×<%= algebraOwned %> (<%= algebraManual %>)<% } %></h3>
-							<p><%= algebraPower %> calculus/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= algebraCost %></p>
+							<p><% if(!compactTiles){ %><%= algebraPower %> calculus/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= algebraCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= algebraOwned %> (<%= algebraManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="designSchool" class="button" onmousedown="buyBuilding(22)">
 							<h3>Design School<% if(compactTiles){ %> ×<%= designSchoolOwned %> (<%= designSchoolManual %>)<% } %></h3>
-							<p><%= designSchoolPower %> architects/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> <%= designSchoolCost %> proofs.</p>
+							<p><% if(!compactTiles){ %><%= designSchoolPower %> architects/<%= buildingPeriod %> ticks:<br />costs<% } %> <%= designSchoolCost %> proofs</p>
 							<% if(!compactTiles){ %><p>Owned: <%= designSchoolOwned %> (<%= designSchoolManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="researchScientist" class="button" onmousedown="buyBuilding(23)">
 							<h3>Research Scientist<% if(compactTiles){ %> ×<%= researchScientistOwned %> (<%= researchScientistManual %>)<% } %></h3>
-							<p><%= researchScientistPower %> postdoc/<%= clicksToGain %> clicks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= researchScientistCost %>.</p>
+							<p><% if(!compactTiles){ %><%= researchScientistPower %> postdoc/<%= clicksToGain %> clicks:<br />costs<% } %> $<%= researchScientistCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= researchScientistOwned %> (<%= researchScientistManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="carlGauss" class="button" onmousedown="buyBuilding(24)">
 							<h3>Carl Gauss<% if(compactTiles){ %> ×<%= carlGaussOwned %> (<%= carlGaussManual %>)<% } %></h3>
-							<p><%= carlGaussPower %> Riemann/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= carlGaussCost %>.</p>
+							<p><% if(!compactTiles){ %><%= carlGaussPower %> Riemann/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= carlGaussCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= carlGaussOwned %> (<%= carlGaussManual %>)</p><% } %>
 						</td>
 					</tr>
@@ -290,31 +290,31 @@
 					<tr>
 						<td id="deriv6" class="button" onmousedown="buyBuilding(25)">
 							<h3>6th Derivative<% if(compactTiles){ %> ×<%= deriv6Owned %> (<%= deriv6Manual %>)<% } %></h3>
-							<p><%= deriv6Power %> 5th derivative/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= deriv6MoneyCost %> and <%= deriv6ProofCost %> proofs.</p> 
+							<p><% if(!compactTiles){ %><%= deriv6Power %> 5th derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv6MoneyCost %> and <%= deriv6ProofCost %> proofs</p> 
 							<% if(!compactTiles){ %><p>Owned: <%= deriv6Owned %> (<%= deriv6Manual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="geometry" class="button" onmousedown="buyBuilding(26)">
 							<h3>Geometry<% if(compactTiles){ %> ×<%= geometryOwned %> (<%= geometryManual %>)<% } %></h3>
-							<p><%= geometryPower %> algebra/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= geometryCost %>.</p>
+							<p><% if(!compactTiles){ %><%= geometryPower %> algebra/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= geometryCost %></p>
 							<% if(!compactTiles){ %><p> Owned: <%= geometryOwned %> (<%= geometryManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="deanArchitecture" class="button" onmousedown="buyBuilding(27)">
-							<h3>Dean of Architecture<% if(compactTiles){ %> ×<%= deanArchitectureOwned %> (<%= deanArchitectureManual %>)<% } %></h3>
-							<p><%= deanArchitecturePower %> schools/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> <%= deanArchitectureCost %> proofs.</p>
+							<h3><% if(compactTiles){ %>Dean of Arch.<% } else { %>Dean of Architecture<% } %><% if(compactTiles){ %> ×<%= deanArchitectureOwned %> (<%= deanArchitectureManual %>)<% } %></h3>
+							<p><% if(!compactTiles){ %><%= deanArchitecturePower %> schools/<%= buildingPeriod %> ticks:<br />costs<% } %> <%= deanArchitectureCost %> proofs</p>
 							<% if(!compactTiles){ %><p>Owned: <%= deanArchitectureOwned %> (<%= deanArchitectureManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="labManager" class="button" onmousedown="buyBuilding(28)">
 							<h3>Lab Manager<% if(compactTiles){ %> ×<%= labManagerOwned %> (<%= labManagerManual %>)<% } %></h3>
-							<p><%= labManagerPower %> scientist/<%= clicksToGain %> clicks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= labManagerCost %>.</p>
+							<p><% if(!compactTiles){ %><%= labManagerPower %> scientist/<%= clicksToGain %> clicks:<br />costs<% } %> $<%= labManagerCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= labManagerOwned %> (<%= labManagerManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="leonhardEuler" class="button" onmousedown="buyBuilding(29)">
 							<h3>Leonhard Euler<% if(compactTiles){ %> ×<%= leonhardEulerOwned %> (<%= leonhardEulerManual %>)<% } %></h3>
-							<p><%= leonhardEulerPower %> Gauss/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= leonhardEulerCost %>.</p>
+							<p><% if(!compactTiles){ %><%= leonhardEulerPower %> Gauss/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= leonhardEulerCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= leonhardEulerOwned %> (<%= leonhardEulerManual %>)</p><% } %>
 						</td>
 					</tr>
@@ -328,31 +328,31 @@
 					<tr>
 						<td id="deriv7" class="button" onmousedown="buyBuilding(30)">
 							<h3>7th Derivative<% if(compactTiles){ %> ×<%= deriv7Owned %> (<%= deriv7Manual %>)<% } %></h3>
-							<p><%= deriv7Power %> 6th derivative/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= deriv7MoneyCost %> and <%= deriv7ProofCost %> proofs.</p> 
+							<p><% if(!compactTiles){ %><%= deriv7Power %> 6th derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv7MoneyCost %> and <%= deriv7ProofCost %> proofs</p> 
 							<% if(!compactTiles){ %><p>Owned: <%= deriv7Owned %> (<%= deriv7Manual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="arithmetic" class="button" onmousedown="buyBuilding(31)">
 							<h3>Arithmetic<% if(compactTiles){ %> ×<%= arithmeticOwned %> (<%= arithmeticManual %>)<% } %></h3>
-							<p><%= arithmeticPower %> geometry/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= arithmeticCost %>.</p>
+							<p><% if(!compactTiles){ %><%= arithmeticPower %> geometry/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= arithmeticCost %></p>
 							<% if(!compactTiles){ %><p> Owned: <%= arithmeticOwned %> (<%= arithmeticManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="chancellor" class="button" onmousedown="buyBuilding(32)">
 							<h3>Chancellor<% if(compactTiles){ %> ×<%= chancellorOwned %> (<%= chancellorManual %>)<% } %></h3>
-							<p><%= chancellorPower %> deans/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> <%= chancellorCost %> proofs.</p>
+							<p><% if(!compactTiles){ %><%= chancellorPower %> deans/<%= buildingPeriod %> ticks:<br />costs<% } %> <%= chancellorCost %> proofs</p>
 							<% if(!compactTiles){ %><p>Owned: <%= chancellorOwned %> (<%= chancellorManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="researchLab" class="button" onmousedown="buyBuilding(33)">
 							<h3>Research Lab<% if(compactTiles){ %> ×<%= researchLabOwned %> (<%= researchLabManual %>)<% } %></h3>
-							<p><%= researchLabPower %> lab manager/<%= clicksToGain %> clicks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= researchLabCost %>.</p>
+							<p><% if(!compactTiles){ %><%= researchLabPower %> lab manager/<%= clicksToGain %> clicks:<br />costs<% } %> $<%= researchLabCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= researchLabOwned %> (<%= researchLabManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="isaacNewton" class="button" onmousedown="buyBuilding(34)">
 							<h3>Isaac Newton<% if(compactTiles){ %> ×<%= isaacNewtonOwned %> (<%= isaacNewtonManual %>)<% } %></h3>
-							<p><%= isaacNewtonPower %> Euler/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= isaacNewtonCost %>.</p>
+							<p><% if(!compactTiles){ %><%= isaacNewtonPower %> Euler/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= isaacNewtonCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= isaacNewtonOwned %> (<%= isaacNewtonManual %>)</p><% } %>
 						</td>
 					</tr>
@@ -363,31 +363,31 @@
 					<tr>
 						<td id="deriv8" class="button" onmousedown="buyBuilding(35)">
 							<h3>8th Derivative<% if(compactTiles){ %> ×<%= deriv8Owned %> (<%= deriv8Manual %>)<% } %></h3>
-							<p><%= deriv8Power %> 7th derivative/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= deriv8MoneyCost %> and <%= deriv8ProofCost %> proofs.</p>
+							<p><% if(!compactTiles){ %><%= deriv8Power %> 7th derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv8MoneyCost %> and <%= deriv8ProofCost %> proofs</p>
 							<% if(!compactTiles){ %><p>Owned: <%= deriv8Owned %> (<%= deriv8Manual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="topology" class="button" onmousedown="buyBuilding(36)">
 							<h3>Topology<% if(compactTiles){ %> ×<%= topologyOwned %> (<%= topologyManual %>)<% } %></h3>
-							<p><%= topologyPower %> arithmetic/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= topologyCost %>.</p>
+							<p><% if(!compactTiles){ %><%= topologyPower %> arithmetic/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= topologyCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= topologyOwned %> (<%= topologyManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="nationalAcademy" class="button" onmousedown="buyBuilding(37)">
 							<h3>National Academy<% if(compactTiles){ %> ×<%= nationalAcademyOwned %> (<%= nationalAcademyManual %>)<% } %></h3>
-							<p><%= nationalAcademyPower %> chancellors/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> <%= nationalAcademyCost %> proofs.</p>
+							<p><% if(!compactTiles){ %><%= nationalAcademyPower %> chancellors/<%= buildingPeriod %> ticks:<br />costs<% } %> <%= nationalAcademyCost %> proofs</p>
 							<% if(!compactTiles){ %><p>Owned: <%= nationalAcademyOwned %> (<%= nationalAcademyManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="researchInstitute" class="button" onmousedown="buyBuilding(38)">
 							<h3>Research Institute<% if(compactTiles){ %> ×<%= researchInstituteOwned %> (<%= researchInstituteManual %>)<% } %></h3>
-							<p><%= researchInstitutePower %> research labs/<%= clicksToGain %> clicks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= researchInstituteCost %>.</p>
+							<p><% if(!compactTiles){ %><%= researchInstitutePower %> research labs/<%= clicksToGain %> clicks:<br />costs<% } %> $<%= researchInstituteCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= researchInstituteOwned %> (<%= researchInstituteManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="hilbert" class="button" onmousedown="buyBuilding(39)">
 							<h3>David Hilbert<% if(compactTiles){ %> ×<%= hilbertOwned %> (<%= hilbertManual %>)<% } %></h3>
-							<p><%= hilbertPower %> Newton/<%= buildingPeriod %> ticks<% if(compactTiles){ %> →<% } else { %>:<br />costs<% } %> $<%= hilbertCost %>.</p>
+							<p><% if(!compactTiles){ %><%= hilbertPower %> Newton/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= hilbertCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= hilbertOwned %> (<%= hilbertManual %>)</p><% } %>
 						</td>
 					</tr>
@@ -404,9 +404,9 @@
 				<table id="upgradesTable">
 					<tr class="tier1">
 						<td id="tier1Upgrade" class="button" onmousedown="buyTierUpgrade(0)">
-							<h3>Upgrade 1st Tier</h3>
+							<h3>Upgrade 1st Tier<% if(compactTiles){ %> ×<%= tier1UpgradeOwned %><% } %></h3>
 							<p>Costs: $<%= tier1UpgradeCost %>.</p>
-							<p>Owned: <%= tier1UpgradeOwned %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= tier1UpgradeOwned %></p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td>
@@ -415,9 +415,9 @@
 					</tr>
 					<tr class="tier2">
 						<td id="tier2Upgrade" class="button" onmousedown="buyTierUpgrade(1)">
-							<h3>Upgrade 2nd Tier</h3>
+							<h3>Upgrade 2nd Tier<% if(compactTiles){ %> ×<%= tier2UpgradeOwned %><% } %></h3>
 							<p>Costs: $<%= tier2UpgradeCost %>.</p>
-							<p>Owned: <%= tier2UpgradeOwned %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= tier2UpgradeOwned %></p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td>
@@ -426,9 +426,9 @@
 					</tr>
 					<tr class="tier3">
 						<td id="tier3Upgrade" class="button" onmousedown="buyTierUpgrade(2)">
-							<h3>Upgrade 3rd Tier</h3>
+							<h3>Upgrade 3rd Tier<% if(compactTiles){ %> ×<%= tier3UpgradeOwned %><% } %></h3>
 							<p>Costs: $<%= tier3UpgradeCost %>.</p>
-							<p>Owned: <%= tier3UpgradeOwned %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= tier3UpgradeOwned %></p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td>
@@ -437,9 +437,9 @@
 					</tr>
 					<tr class="tier4">
 						<td id="tier4Upgrade" class="button" onmousedown="buyTierUpgrade(3)">
-							<h3>Upgrade 4th Tier</h3>
+							<h3>Upgrade 4th Tier<% if(compactTiles){ %> ×<%= tier4UpgradeOwned %><% } %></h3>
 							<p>Costs: $<%= tier4UpgradeCost %>.</p>
-							<p>Owned: <%= tier4UpgradeOwned %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= tier4UpgradeOwned %></p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td>
@@ -448,9 +448,9 @@
 					</tr>
 					<tr id="tier5UpgradeRow" class="tier5">
 						<td id="tier5Upgrade" class="button" onmousedown="buyTierUpgrade(4)">
-							<h3>Upgrade 5th Tier</h3>
+							<h3>Upgrade 5th Tier<% if(compactTiles){ %> ×<%= tier5UpgradeOwned %><% } %></h3>
 							<p>Costs: $<%= tier5UpgradeCost %>.</p>
-							<p>Owned: <%= tier5UpgradeOwned %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= tier5UpgradeOwned %></p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="ifUnlocked5">
@@ -459,9 +459,9 @@
 					</tr>
 					<tr id="tier6UpgradeRow" class="tier6">
 						<td id="tier6Upgrade" class="button" onmousedown="buyTierUpgrade(5)">
-							<h3>Upgrade 6th Tier</h3>
+							<h3>Upgrade 6th Tier<% if(compactTiles){ %> ×<%= tier6UpgradeOwned %><% } %></h3>
 							<p>Costs: $<%= tier6UpgradeCost %>.</p>
-							<p>Owned: <%= tier6UpgradeOwned %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= tier6UpgradeOwned %></p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="ifUnlocked6">
@@ -470,9 +470,9 @@
 					</tr>
 					<tr id="tier7UpgradeRow" class="tier7">
 						<td id="tier7Upgrade" class="button" onmousedown="buyTierUpgrade(6)">
-							<h3>Upgrade 7th Tier</h3>
+							<h3>Upgrade 7th Tier<% if(compactTiles){ %> ×<%= tier7UpgradeOwned %><% } %></h3>
 							<p>Costs: $<%= tier7UpgradeCost %>.</p>
-							<p>Owned: <%= tier7UpgradeOwned %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= tier7UpgradeOwned %></p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="ifUnlocked7">
@@ -481,9 +481,9 @@
 					</tr>
 					<tr id="tier8UpgradeRow" class="tier8">
 						<td id="tier8Upgrade" class="button" onmousedown="buyTierUpgrade(7)">
-							<h3>Upgrade 8th Tier</h3>
+							<h3>Upgrade 8th Tier<% if(compactTiles){ %> ×<%= tier8UpgradeOwned %><% } %></h3>
 							<p>Costs: $<%= tier8UpgradeCost %>.</p>
-							<p>Owned: <%= tier8UpgradeOwned %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= tier8UpgradeOwned %></p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td id="ifUnlocked8">
@@ -492,9 +492,9 @@
 					</tr>
 					<tr class="extra1">
 						<td id="autoclicker" class="button" onmousedown="buyUpgrade(0)">
-							<h3>Autoclicker</h3>
+							<h3>Autoclicker<% if(compactTiles){ %> ×<%= autoclickerOwned %><% } %></h3>
 							<p>Costs: $<%= autoclickerCost %>.</p>
-							<p>Owned: <%= autoclickerOwned %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= autoclickerOwned %></p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td>
@@ -503,9 +503,9 @@
 					</tr>
 					<tr class="extra2">
 						<td id="manualClickBooster" class="button" onmousedown="buyUpgrade(1)">
-							<h3>Click Booster</h3>
+							<h3>Click Booster<% if(compactTiles){ %> ×<%= manualClickBoosterOwned %><% } %></h3>
 							<p>Costs: $<%= manualClickBoosterCost %>.</p>
-							<p>Owned: <%= manualClickBoosterOwned %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= manualClickBoosterOwned %></p><% } %>
 						</td>
 						<td class="spacer"></td>
 						<td>
