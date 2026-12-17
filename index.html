@@ -109,15 +109,15 @@
 			<script type="text/template" id="inventoryTemplate">
 				<table id="inventoryTable">
 				<tr>
-					<td class="colCell"><span class="buttonLit colBuy" onmousedown="buyNextInColumn(0)">Buy Next</span></td>
+					<td class="buttonLit colBuy" onmousedown="buyNextInColumn(0)">Buy Next</td>
 					<td class="spacer"></td>
-					<td class="colCell"><span class="buttonLit colBuy" onmousedown="buyNextInColumn(1)">Buy Next</span></td>
+					<td class="buttonLit colBuy" onmousedown="buyNextInColumn(1)">Buy Next</td>
 					<td class="spacer"></td>
-					<td class="colCell"><span class="buttonLit colBuy" onmousedown="buyNextInColumn(2)">Buy Next</span></td>
+					<td class="buttonLit colBuy" onmousedown="buyNextInColumn(2)">Buy Next</td>
 					<td class="spacer"></td>
-					<td class="colCell"><span class="buttonLit colBuy" onmousedown="buyNextInColumn(3)">Buy Next</span></td>
+					<td class="buttonLit colBuy" onmousedown="buyNextInColumn(3)">Buy Next</td>
 					<td class="spacer"></td>
-					<td class="colCell"><span class="buttonLit colBuy" onmousedown="buyNextInColumn(4)">Buy Next</span></td>
+					<td class="buttonLit colBuy" onmousedown="buyNextInColumn(4)">Buy Next</td>
 					<td class="spacer"></td>
 					<td class="spacer rowBuySpacer"></td>
 				</tr>
@@ -155,7 +155,7 @@
 							<% if(!compactTiles){ %><p>Owned: <%= mathematicianOwned %> (<%= mathematicianManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
-						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(0)">Buy Next</span></td>
+						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(0)">Buy Next</td>
 					</tr>
 					<!------------
 						ROW 2
@@ -191,7 +191,7 @@
 							<% if(!compactTiles){ %><p>Owned: <%= andrewWilesOwned %> (<%= andrewWilesManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
-						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(1)">Buy Next</span></td>
+						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(1)">Buy Next</td>
 					</tr>
 					<!-----------
 						ROW 3
@@ -227,7 +227,7 @@
 							<% if(!compactTiles){ %><p>Owned: <%= kurtGodelOwned %> (<%= kurtGodelManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
-						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(2)">Buy Next</span></td>
+						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(2)">Buy Next</td>
 					</tr>
 				   <!-----------
 				   		ROW 4
@@ -263,7 +263,7 @@
 							<% if(!compactTiles){ %><p>Owned: <%= georgRiemannOwned %> (<%= georgRiemannManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
-						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(3)">Buy Next</span></td>
+						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(3)">Buy Next</td>
 					</tr>
 				</table>
 			</script>
@@ -303,7 +303,7 @@
 							<% if(!compactTiles){ %><p>Owned: <%= carlGaussOwned %> (<%= carlGaussManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
-						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(4)">Buy Next</span></td>
+						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(4)">Buy Next</td>
 					</tr>
 				</table>
 			</script>
@@ -343,7 +343,7 @@
 							<% if(!compactTiles){ %><p>Owned: <%= leonhardEulerOwned %> (<%= leonhardEulerManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
-						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(5)">Buy Next</span></td>
+						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(5)">Buy Next</td>
 					</tr>
 				</table>
 			</script>
@@ -383,7 +383,7 @@
 							<% if(!compactTiles){ %><p>Owned: <%= isaacNewtonOwned %> (<%= isaacNewtonManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
-						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(6)">Buy Next</span></td>
+						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(6)">Buy Next</td>
 					</tr>
 				</table>
 			</script>
@@ -420,7 +420,7 @@
 							<% if(!compactTiles){ %><p>Owned: <%= hilbertOwned %> (<%= hilbertManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
-						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(7)">Buy Next</span></td>
+						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(7)">Buy Next</td>
 					</tr>
 				</table>
 			</script>
@@ -457,20 +457,24 @@
 							<% if(!compactTiles){ %><p>Owned: <%= noetherOwned %> (<%= noetherManual %>)</p><% } %>
 						</td>
 						<td class="spacer"></td>
-						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(8)">Buy Next</span></td>
+						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(8)">Buy Next</td>
 					</tr>
 				</table>
 			</script>
 			<!-- End Inventory Tab -->
 			<!-- Begin Upgrades Tab -->
 			<div id="upgradesContainer">
-				<div><span class="buttonLit colBuy" onmousedown="buyNextUpgrade()">Buy Next</span></div>
 				<div id="upgrades"></div>
 				<div id="numToBuyContainer2"><p>Enter number to buy at once(currently <span id="currentNumToBuy2" class="strong"></span>): <input type="number" id="numToBuy2"><span class="buttonLit submitNumToBuy" onclick="getNumToBuy($('#numToBuy2').val())">Submit</span></p>
 				<p>Or, <span class="buttonLit submitNumToBuy" onclick="getNumToBuy(-1)">Buy Maximum</span></p></div>
 			</div>
 			<script id="upgradesTemplate" type="text/template">
 				<table id="upgradesTable">
+					<tr>
+						<td class="buttonLit buyNextUpgradeBtn" onmousedown="buyNextUpgrade()">Buy Next</td>
+						<td class="spacer"></td>
+						<td></td>
+					</tr>
 					<tr class="tier1">
 						<td id="tier1Upgrade" class="button" onmousedown="buyTierUpgrade(0)">
 							<h3>Upgrade 1st Tier<% if(compactTiles){ %> ×<%= tier1UpgradeOwned %><% } %></h3>

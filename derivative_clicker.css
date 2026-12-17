@@ -411,24 +411,26 @@ body.pastel .opt9:hover { background-color: #CDEB96; }
 }
 
 /* column/row Buy Next buttons */
-#tableContainer td.colCell {
-	width: 16.8%;
+#tableContainer td.colBuy {
+	height: 24px;
+	font-size: 12px;
 	text-align: center;
 }
 
-#tableContainer td.rowBuyCell {
+#tableContainer td.rowBuy {
 	width: 11%;
 	vertical-align: middle;
 	text-align: center;
+	font-size: 12px;
 }
 
-.colBuy, .rowBuy {
-	display: inline-block;
-	width: auto;
-	padding: 2px 7px;
+#tableContainer.compactTiles td.colBuy {
+	height: 22px;
+}
+
+#upgradesTable td.buyNextUpgradeBtn {
 	font-size: 12px;
-	line-height: 1.2;
-	white-space: nowrap;
+	text-align: center;
 }
 
 td.rowBuySpacer {
