@@ -105,25 +105,26 @@ body {
 	display: inline-block;
 }
 
-#inventoryTable, #row5, #row6, #row7{
+#inventoryTable, #row5, #row6, #row7, #row8{
 	margin-left: auto;
 	margin-right: auto;
 	width: 90%;
 }
 
 /* identical tile widths across all inventory tables */
-#inventoryTable, #row5Table, #row6Table, #row7Table {
+#inventoryTable, #row5Table, #row6Table, #row7Table, #row8Table {
 	table-layout: fixed;
 }
 
-#row5Table, #row6Table, #row7Table {
+#row5Table, #row6Table, #row7Table, #row8Table {
 	width: 100%;
 }
 
 #inventoryTable .button, #inventoryTable .buttonLit,
 #row5Table .button, #row5Table .buttonLit,
 #row6Table .button, #row6Table .buttonLit,
-#row7Table .button, #row7Table .buttonLit {
+#row7Table .button, #row7Table .buttonLit,
+#row8Table .button, #row8Table .buttonLit {
 	width: 19.2%;
 }
 
@@ -367,10 +368,12 @@ body.pastel #row6Table .buttonLit, body.pastel #upgradesTable tr.tier6 .buttonLi
 body.pastel #row6Table .buttonLit:hover, body.pastel #upgradesTable tr.tier6 .buttonLit:hover { background-color: #C9B8FF; }
 body.pastel #row7Table .buttonLit, body.pastel #upgradesTable tr.tier7 .buttonLit { background-color: #FFCFC4; }
 body.pastel #row7Table .buttonLit:hover, body.pastel #upgradesTable tr.tier7 .buttonLit:hover { background-color: #FF9E8A; }
-body.pastel #upgradesTable tr.tier8 .buttonLit { background-color: #F3C6FF; }
-body.pastel #upgradesTable tr.tier8 .buttonLit:hover { background-color: #E29BFF; }
-body.pastel #upgradesTable tr.tier9 .buttonLit { background-color: #E6F5C8; }
-body.pastel #upgradesTable tr.tier9 .buttonLit:hover { background-color: #CDEB96; }
+body.pastel #upgradesTable tr.extra1 .buttonLit { background-color: #F3C6FF; }
+body.pastel #upgradesTable tr.extra1 .buttonLit:hover { background-color: #E29BFF; }
+body.pastel #upgradesTable tr.extra2 .buttonLit { background-color: #E6F5C8; }
+body.pastel #upgradesTable tr.extra2 .buttonLit:hover { background-color: #CDEB96; }
+body.pastel #row8Table .buttonLit, body.pastel #upgradesTable tr.tier8 .buttonLit { background-color: #D0BFFF; }
+body.pastel #row8Table .buttonLit:hover, body.pastel #upgradesTable tr.tier8 .buttonLit:hover { background-color: #B197FC; }
 
 /* uniform building tile heights regardless of wrapped cost lines */
 #tableContainer td.button, #tableContainer td.buttonLit {

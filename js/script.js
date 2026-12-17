@@ -95,7 +95,7 @@ function trunc2(value){
 //function that recalculates the multipliers associated with upgrades
 function calcMult(mult){
 	var index = mult - 1;
-	calcMult.factors = [0.0005, 0.002, 0.005, 0.01, 0.02, 0.04, 0.06];
+	calcMult.factors = [0.0005, 0.002, 0.005, 0.01, 0.02, 0.04, 0.06, 0.08];
 	var totalBuildings = D(0);
 
 	for(var i = mult*5 - 5; i < mult*5; i++){
@@ -447,6 +447,7 @@ var inventoryTemplate = _.template($("#inventoryTemplate").html());
 var row5Template = _.template($("#row5Template").html())
 var row6Template = _.template($("#row6Template").html())
 var row7Template = _.template($("#row7Template").html())
+var row8Template = _.template($("#row8Template").html())
 var upgradesTemplate = _.template($("#upgradesTemplate").html());
 var statsTemplate = _.template($("#statsTemplate").html());
 var prestigeTemplate = _.template($("#prestigeTemplate").html());
@@ -507,6 +508,13 @@ function updateInventory() {
 										isaacNewtonOwned: d2(player.buildings[34].owned, false), isaacNewtonCost: d2(player.buildings[34].moneyCost, true), isaacNewtonManual: d2(player.buildings[34].manual, false), isaacNewtonPower: d2(Math.round(player.mult[6] * globalMult[6]), false),
 										clicksToGain: player.clicksToGain, buildingPeriod: player.buildingInterval});
 	
+	var row8 = row8Template({compactTiles: player.compactTiles, deriv8Owned: d2(player.buildings[35].owned, false), deriv8MoneyCost: d2(player.buildings[35].moneyCost, true), deriv8ProofCost: d2(player.buildings[35].proofCost, true), deriv8Manual: d2(player.buildings[35].manual, false), deriv8Power: d2(Math.round(player.mult[7] * globalMult[7]), false),
+										topologyOwned: d2(player.buildings[36].owned, false), topologyCost: d2(player.buildings[36].moneyCost, true), topologyManual: d2(player.buildings[36].manual, false), topologyPower: d2(Math.round(player.mult[7] * globalMult[7]), false),
+										nationalAcademyOwned: d2(player.buildings[37].owned, false), nationalAcademyCost: d2(player.buildings[37].proofCost, false), nationalAcademyManual: d2(player.buildings[37].manual, false), nationalAcademyPower: d2(Math.round(3 * player.mult[7] * globalMult[7]), false),
+										researchInstituteOwned: d2(player.buildings[38].owned, false), researchInstituteCost: d2(player.buildings[38].moneyCost, true), researchInstituteManual: d2(player.buildings[38].manual, false), researchInstitutePower: d2(Math.round(player.mult[7] * globalMult[7]), false),
+										hilbertOwned: d2(player.buildings[39].owned, false), hilbertCost: d2(player.buildings[39].moneyCost, true), hilbertManual: d2(player.buildings[39].manual, false), hilbertPower: d2(Math.round(player.mult[7] * globalMult[7]), false),
+										clicksToGain: player.clicksToGain, buildingPeriod: player.buildingInterval});
+
 	$("#firstRows").html(firstRows);
 	if(ifUnlockedTier(5)) $("#row5").html(row5);
 	else $("#row5").html(null);
@@ -514,6 +522,8 @@ function updateInventory() {
 	else $("#row6").html(null);
 	if(ifUnlockedTier(7)) $("#row7").html(row7);
 	else $("#row7").html(null);
+	if(ifUnlockedTier(8)) $("#row8").html(row8);
+	else $("#row8").html(null);
 	
 	//updates whether buttons are lit using a list of buttons	
 	var buttonList = jQuery.makeArray($("#tableContainer div table tr .button"));
@@ -591,6 +601,8 @@ function updatePrestige(){
 										tier4Resets: player.numResets[3], tier4ResetCurr: displayNum(player.resetCurr[3], false), tier4GlobalMult: displayNum(globalMult[3], false), tier4CurrTracker: displayNum(D(player.resetCurr[2]).div(player.resetCurrFactor).floor(), false),
 										tier5Resets: player.numResets[4], tier5ResetCurr: displayNum(player.resetCurr[4], false), tier5GlobalMult: displayNum(globalMult[4], false), tier5CurrTracker: displayNum(D(player.resetCurr[3]).div(player.resetCurrFactor).floor(), false),
 										tier6Resets: player.numResets[5], tier6ResetCurr: displayNum(player.resetCurr[5], false), tier6GlobalMult: displayNum(globalMult[5], false), tier6CurrTracker: displayNum(D(player.resetCurr[4]).div(player.resetCurrFactor).floor(), false),
+										tier7Resets: player.numResets[6], tier7ResetCurr: displayNum(player.resetCurr[6], false), tier7GlobalMult: displayNum(globalMult[6], false), tier7CurrTracker: displayNum(D(player.resetCurr[5]).div(player.resetCurrFactor).floor(), false),
+										tier8Resets: player.numResets[7], tier8ResetCurr: displayNum(player.resetCurr[7], false), tier8GlobalMult: displayNum(globalMult[7], false), tier8CurrTracker: displayNum(D(player.resetCurr[6]).div(player.resetCurrFactor).floor(), false),
 										proofsToNextCurr: displayNum(player.proofsToNextCurr, false), mathematiciansToNextCurr: displayNum(player.mathematiciansToNextCurr, false),
 										proofsToNextCurrMax: displayNum(D(10).times(D(10).times(D(10).plus(player.proofsToCurrTracker)).pow(6)), false), mathematiciansToNextCurrMax: displayNum(D(7000).times(D(10).plus(player.mathematiciansToNextCurrTracker).pow(6)), false),
 										proofsPerTick: displayNum(player.proofsPerSecond, false), proofCurrPerTick: displayNum(D(player.proofCurrPerTick).round(), false),
@@ -627,16 +639,18 @@ function updatePrestige(){
 	}
 }
 
+var resetCurrDomOrder = [0,6,12,18, 1,7,13,19, 2,8,14,20, 3,9,15,21, 4,10,16,22, 5,11,17,23, 27,26,24,25];
+
 function updateResetCurrBuyables(){
 	var $resetCurrTable = $("#resetCurrTable tr td .button, #resetCurrTable tr td .buttonLit")
     var buttonListProto = jQuery.makeArray($resetCurrTable);
     var buttonList = new Array(buttonListProto.length);
     for(i = 0; i < buttonListProto.length; i++){ //reorder elements to be in data order instead of DOM order
-        buttonList[(i%4)*6 + Math.floor(i/4)] = buttonListProto[i];
+        buttonList[resetCurrDomOrder[i]] = buttonListProto[i];
     }
     
     for(var i = 0; i < buttonList.length; i++){
-    	var altIndex = (i%6)*4 + Math.floor(i/6);
+    	var altIndex = resetCurrDomOrder.indexOf(i);
         if (player.currBuyables[i].owned){
             buttonList[i].innerHTML = "X";
             buttonList[i].className = "button";
@@ -692,9 +706,14 @@ function updateResetCurrBuyablesTitles(){
 	updateResetCurrBuyables.originalTitles[21] = "Reduces reset currency conversion factor by 1.<br /> Costs " + displayNum(1000000000, false) + " tier 4 reset currency.";
 	updateResetCurrBuyables.originalTitles[22] = "Reduces reset currency conversion factor by 1.<br /> Costs " + displayNum(2000000000, false) + " tier 5 reset currency.";
 	updateResetCurrBuyables.originalTitles[23] = "Reduces reset currency conversion factor by 1.<br /> Costs " + displayNum(5000000000, false) + " tier 6 reset currency.";
+	updateResetCurrBuyables.originalTitles[24] = "Reduces ticks for new buildings by 1.<br /> Costs " + displayNum("1e31", false) + " tier 7 reset currency.";
+	updateResetCurrBuyables.originalTitles[25] = "Reduces ticks between autoclicks by 10.<br /> Costs " + displayNum("5e31", false) + " tier 7 reset currency.";
+	updateResetCurrBuyables.originalTitles[26] = "Reduces clicks for new clicker buildings by 1.<br /> Costs " + displayNum("2e32", false) + " tier 7 reset currency.";
+	updateResetCurrBuyables.originalTitles[27] = "Divides multiplying factor for buying buildings (past 1) by 1.1.<br /> Costs " + displayNum("5e32", false) + " tier 7 reset currency.";
 }
 
 function ifUnlockedTier(tier){
+	if(tier == 8) return player.numResets[5] > 0; // tier 8 unlocks on your first tier 6 reset (tier 7 resets need tier 8 Hilberts feeding Newtons)
 	return player.currBuyables[tier - 5].owned;
 }
 
@@ -706,6 +725,7 @@ function updateUpgrades(){
 										tier5UpgradeCost: displayNum(player.tierUpgradeCosts[4], true), tier5UpgradeOwned: displayNum(player.tierUpgrades[4], false), tier5Mult: displayNum(Math.floor(player.mult[4] * 100) / 100, false),
 										tier6UpgradeCost: displayNum(player.tierUpgradeCosts[5], true), tier6UpgradeOwned: displayNum(player.tierUpgrades[5], false), tier6Mult: displayNum(Math.floor(player.mult[5] * 100) / 100, false),
 										tier7UpgradeCost: displayNum(player.tierUpgradeCosts[6], true), tier7UpgradeOwned: displayNum(player.tierUpgrades[6], false), tier7Mult: displayNum(Math.floor(player.mult[6] * 100) / 100, false),
+										tier8UpgradeCost: displayNum(player.tierUpgradeCosts[7], true), tier8UpgradeOwned: displayNum(player.tierUpgrades[7], false), tier8Mult: displayNum(Math.floor(player.mult[7] * 100) / 100, false),
 										autoclickerCost: displayNum(player.upgradeCosts[0], true), autoclickerOwned: displayNum(player.upgrades[0], false), autoclickInterval: player.autoclickInterval,
 										manualClickBoosterCost: displayNum(player.upgradeCosts[1], true), manualClickBoosterOwned: displayNum(player.upgrades[1], false), clickPower: displayNum(player.clickPower, false)});
 	
@@ -718,6 +738,8 @@ function updateUpgrades(){
 	else $("#tier6UpgradeRow").css('display', 'table-row');
 	if(!ifUnlockedTier(7)) $("#tier7UpgradeRow").css('display', 'none');
 	else $("#tier7UpgradeRow").css('display', 'table-row');
+	if(!ifUnlockedTier(8)) $("#tier8UpgradeRow").css('display', 'none');
+	else $("#tier8UpgradeRow").css('display', 'table-row');
 	
 	buttonList = jQuery.makeArray($("#upgradesTable tr .button"));
 	
@@ -916,9 +938,9 @@ $(document).ready(function(){
 	var buttonListProto = jQuery.makeArray($resetCurrTable);
     updateResetCurrBuyables.originalHtmlContents = new Array(buttonListProto.length);
     for(var i = 0; i < buttonListProto.length; i++){
-    	updateResetCurrBuyables.originalHtmlContents[i] = buttonListProto[(i%6)*4 + Math.floor(i/6)].innerHTML;
+    	updateResetCurrBuyables.originalHtmlContents[resetCurrDomOrder[i]] = buttonListProto[i].innerHTML;
     }
-    updateResetCurrBuyables.originalTitles = new Array(24);
+    updateResetCurrBuyables.originalTitles = new Array(28);
 	updateResetCurrBuyablesTitles();
 	
 	$("#resetCurrTable tr td .buttonLit, #resetCurrTable tr td .button").tooltipster({theme: 'tooltipster-noir', contentAsHTML: true, delay: 0, speed: 200});
@@ -1083,17 +1105,27 @@ function buyCurrBuyable(index) {
 		case 15:
 		case 16:
 		case 17:
+		case 24:
 			player.buildingInterval -= 1;
 			break;
 		case 18: //autoclick tick reducers
 		case 19:
 		case 20:
+		case 25:
 			player.autoclickInterval -= 10;
 			break;
 		case 21: //reset currency conversion factor
 		case 22:
 		case 23:
 			player.resetCurrFactor -= 1;
+			break;
+		case 26: //click improver, tier 7 currency
+			player.clicksToGain = Math.max(1, player.clicksToGain - 1);
+			break;
+		case 27: //factor reducer, tier 7 currency
+			for (var i = 0; i < player.buildings.length; i++){
+				player.buildings[i].factor = 1 + (player.buildings[i].factor - 1) / 1.1;
+			}
 			break;
 		default:
 			break;
@@ -1208,12 +1240,6 @@ var update = function(){
 		if(!isActive) update.intervalTracker -= player.updateInterval * player.timeMult;
 		
 	}while(!isActive && update.intervalTracker > 0 && elapsedTime > player.updateInterval);
-	
-	//deals with infini-resets
-	if(D(player.money).gte(D("1.7976931348623157e308"))){
-		infiniReset();
-	}
-	
 	
 	//checks active tab, updates appropriate things
 	var activeTab = $("#tabs").tabs("option", "active");

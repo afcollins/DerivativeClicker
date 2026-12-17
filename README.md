@@ -7,6 +7,9 @@ Github Pages hosted version of Derivative Clicker
 Changelog
 =========
 
+###Version 0.36 (12/16/2026)
+Added tier 8 buildings (8th Derivative, Topology, National Academy, Research Institute, David Hilbert) with tier 7/8 reset currency tracking. Tier 8 unlocks on your first tier 6 reset. Removed the automatic infini-reset at ~1.8e308 money.
+
 ###Version 0.35 (12/16/2026)
 Migrated money-economy numbers to break_infinity Decimals (values past 1e308 now work; infini-reset still triggers at ~1.8e308). Saves from older versions migrate automatically. No balance changes.
 
