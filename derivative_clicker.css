@@ -120,13 +120,13 @@ body {
 	width: 100%;
 }
 
-#inventoryTable .button, #inventoryTable .buttonLit,
-#row5Table .button, #row5Table .buttonLit,
-#row6Table .button, #row6Table .buttonLit,
-#row7Table .button, #row7Table .buttonLit,
-#row8Table .button, #row8Table .buttonLit,
-#row9Table .button, #row9Table .buttonLit {
-	width: 19.2%;
+#inventoryTable td.button, #inventoryTable td.buttonLit,
+#row5Table td.button, #row5Table td.buttonLit,
+#row6Table td.button, #row6Table td.buttonLit,
+#row7Table td.button, #row7Table td.buttonLit,
+#row8Table td.button, #row8Table td.buttonLit,
+#row9Table td.button, #row9Table td.buttonLit {
+	width: 16.8%;
 }
 
 #row5, #row6, #row7 {
@@ -373,14 +373,32 @@ body.pastel #row6Table .buttonLit, body.pastel #upgradesTable tr.tier6 .buttonLi
 body.pastel #row6Table .buttonLit:hover, body.pastel #upgradesTable tr.tier6 .buttonLit:hover { background-color: #C9B8FF; }
 body.pastel #row7Table .buttonLit, body.pastel #upgradesTable tr.tier7 .buttonLit { background-color: #FFCFC4; }
 body.pastel #row7Table .buttonLit:hover, body.pastel #upgradesTable tr.tier7 .buttonLit:hover { background-color: #FF9E8A; }
-body.pastel #upgradesTable tr.extra1 .buttonLit { background-color: #F3C6FF; }
-body.pastel #upgradesTable tr.extra1 .buttonLit:hover { background-color: #E29BFF; }
-body.pastel #upgradesTable tr.extra2 .buttonLit { background-color: #E6F5C8; }
-body.pastel #upgradesTable tr.extra2 .buttonLit:hover { background-color: #CDEB96; }
-body.pastel #row8Table .buttonLit, body.pastel #upgradesTable tr.tier8 .buttonLit { background-color: #D0BFFF; }
-body.pastel #row8Table .buttonLit:hover, body.pastel #upgradesTable tr.tier8 .buttonLit:hover { background-color: #B197FC; }
-body.pastel #row9Table .buttonLit, body.pastel #upgradesTable tr.tier9 .buttonLit { background-color: #BFC9FF; }
-body.pastel #row9Table .buttonLit:hover, body.pastel #upgradesTable tr.tier9 .buttonLit:hover { background-color: #93A5FF; }
+body.pastel #upgradesTable tr.extra1 .buttonLit { background-color: #D0BFFF; }
+body.pastel #upgradesTable tr.extra1 .buttonLit:hover { background-color: #B197FC; }
+body.pastel #upgradesTable tr.extra2 .buttonLit { background-color: #BFC9FF; }
+body.pastel #upgradesTable tr.extra2 .buttonLit:hover { background-color: #93A5FF; }
+body.pastel #row8Table .buttonLit, body.pastel #upgradesTable tr.tier8 .buttonLit { background-color: #F3C6FF; }
+body.pastel #row8Table .buttonLit:hover, body.pastel #upgradesTable tr.tier8 .buttonLit:hover { background-color: #E29BFF; }
+body.pastel #row9Table .buttonLit, body.pastel #upgradesTable tr.tier9 .buttonLit { background-color: #E6F5C8; }
+body.pastel #row9Table .buttonLit:hover, body.pastel #upgradesTable tr.tier9 .buttonLit:hover { background-color: #CDEB96; }
+body.pastel .opt1 { background-color: #FFD9E8; }
+body.pastel .opt1:hover { background-color: #FFAFD2; }
+body.pastel .opt2 { background-color: #FFE3C2; }
+body.pastel .opt2:hover { background-color: #FFC98F; }
+body.pastel .opt3 { background-color: #FFF3B0; }
+body.pastel .opt3:hover { background-color: #FFE066; }
+body.pastel .opt4 { background-color: #CFF3E4; }
+body.pastel .opt4:hover { background-color: #9FE8CD; }
+body.pastel .opt5 { background-color: #CDEFFF; }
+body.pastel .opt5:hover { background-color: #9FDCFF; }
+body.pastel .opt6 { background-color: #E3D9FF; }
+body.pastel .opt6:hover { background-color: #C9B8FF; }
+body.pastel .opt7 { background-color: #FFCFC4; }
+body.pastel .opt7:hover { background-color: #FF9E8A; }
+body.pastel .opt8 { background-color: #F3C6FF; }
+body.pastel .opt8:hover { background-color: #E29BFF; }
+body.pastel .opt9 { background-color: #E6F5C8; }
+body.pastel .opt9:hover { background-color: #CDEB96; }
 
 /* uniform building tile heights regardless of wrapped cost lines */
 #tableContainer td.button, #tableContainer td.buttonLit {
@@ -392,14 +410,40 @@ body.pastel #row9Table .buttonLit:hover, body.pastel #upgradesTable tr.tier9 .bu
 	height: 34px;
 }
 
+/* column/row Buy Next buttons */
+#tableContainer td.colCell {
+	width: 16.8%;
+	text-align: center;
+}
+
+#tableContainer td.rowBuyCell {
+	width: 11%;
+	vertical-align: middle;
+	text-align: center;
+}
+
+.colBuy, .rowBuy {
+	display: inline-block;
+	width: auto;
+	padding: 2px 7px;
+	font-size: 12px;
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+td.rowBuySpacer {
+	width: 11%;
+}
+
 .option {
 	margin-left: auto;
 	margin-right: auto;
-	margin-bottom: 100px;
+	margin-bottom: 4px;
 	text-align: center;
-	font-size: 30px;
-	width: 250px;
-	height: 20px;
+	font-size: 14px;
+	line-height: 1.2;
+	width: 190px;
+	padding: 4px 8px;
 }
 
 .achievement {

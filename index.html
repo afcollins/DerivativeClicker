@@ -103,10 +103,24 @@
 				<div id="row9"></div>
 			</div>
 				<div id="numToBuyContainer"><p>Enter number to buy at once(currently <span id="currentNumToBuy" class="strong"></span>): <input type="number" id="numToBuy"><span class="buttonLit submitNumToBuy" onclick="getNumToBuy($('#numToBuy').val())">Submit</span></p>
-				<p>Or, <span class="buttonLit submitNumToBuy" onclick="getNumToBuy(-1)">Buy Maximum</span></p></div>
+				<p>Or, <span class="buttonLit submitNumToBuy" onclick="getNumToBuy(-1)">Buy Maximum</span></p>
+				</div>
 			</div>
 			<script type="text/template" id="inventoryTemplate">
 				<table id="inventoryTable">
+				<tr>
+					<td class="colCell"><span class="buttonLit colBuy" onmousedown="buyNextInColumn(0)">Buy Next</span></td>
+					<td class="spacer"></td>
+					<td class="colCell"><span class="buttonLit colBuy" onmousedown="buyNextInColumn(1)">Buy Next</span></td>
+					<td class="spacer"></td>
+					<td class="colCell"><span class="buttonLit colBuy" onmousedown="buyNextInColumn(2)">Buy Next</span></td>
+					<td class="spacer"></td>
+					<td class="colCell"><span class="buttonLit colBuy" onmousedown="buyNextInColumn(3)">Buy Next</span></td>
+					<td class="spacer"></td>
+					<td class="colCell"><span class="buttonLit colBuy" onmousedown="buyNextInColumn(4)">Buy Next</span></td>
+					<td class="spacer"></td>
+					<td class="spacer rowBuySpacer"></td>
+				</tr>
 					<!---------
 						ROW 1
 					----------->
@@ -140,6 +154,8 @@
 							<p><% if(!compactTiles){ %>Faster ticks:<br />costs<% } %> $<%= mathematicianCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= mathematicianOwned %> (<%= mathematicianManual %>)</p><% } %>
 						</td>
+						<td class="spacer"></td>
+						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(0)">Buy Next</span></td>
 					</tr>
 					<!------------
 						ROW 2
@@ -174,6 +190,8 @@
 							<p><% if(!compactTiles){ %><%= andrewWilesPower %> mathematician/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= andrewWilesCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= andrewWilesOwned %> (<%= andrewWilesManual %>)</p><% } %>
 						</td>
+						<td class="spacer"></td>
+						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(1)">Buy Next</span></td>
 					</tr>
 					<!-----------
 						ROW 3
@@ -208,6 +226,8 @@
 							<p><% if(!compactTiles){ %><%= kurtGodelPower %> Wiles/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= kurtGodelCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= kurtGodelOwned %> (<%= kurtGodelManual %>)</p><% } %>
 						</td>
+						<td class="spacer"></td>
+						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(2)">Buy Next</span></td>
 					</tr>
 				   <!-----------
 				   		ROW 4
@@ -242,6 +262,8 @@
 							<p><% if(!compactTiles){ %><%= georgRiemannPower %> Gödel/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= georgRiemannCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= georgRiemannOwned %> (<%= georgRiemannManual %>)</p><% } %>
 						</td>
+						<td class="spacer"></td>
+						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(3)">Buy Next</span></td>
 					</tr>
 				</table>
 			</script>
@@ -280,6 +302,8 @@
 							<p><% if(!compactTiles){ %><%= carlGaussPower %> Riemann/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= carlGaussCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= carlGaussOwned %> (<%= carlGaussManual %>)</p><% } %>
 						</td>
+						<td class="spacer"></td>
+						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(4)">Buy Next</span></td>
 					</tr>
 				</table>
 			</script>
@@ -318,6 +342,8 @@
 							<p><% if(!compactTiles){ %><%= leonhardEulerPower %> Gauss/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= leonhardEulerCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= leonhardEulerOwned %> (<%= leonhardEulerManual %>)</p><% } %>
 						</td>
+						<td class="spacer"></td>
+						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(5)">Buy Next</span></td>
 					</tr>
 				</table>
 			</script>
@@ -356,6 +382,8 @@
 							<p><% if(!compactTiles){ %><%= isaacNewtonPower %> Euler/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= isaacNewtonCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= isaacNewtonOwned %> (<%= isaacNewtonManual %>)</p><% } %>
 						</td>
+						<td class="spacer"></td>
+						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(6)">Buy Next</span></td>
 					</tr>
 				</table>
 			</script>
@@ -391,6 +419,8 @@
 							<p><% if(!compactTiles){ %><%= hilbertPower %> Newton/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= hilbertCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= hilbertOwned %> (<%= hilbertManual %>)</p><% } %>
 						</td>
+						<td class="spacer"></td>
+						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(7)">Buy Next</span></td>
 					</tr>
 				</table>
 			</script>
@@ -426,6 +456,8 @@
 							<p><% if(!compactTiles){ %><%= noetherPower %> Hilbert/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= noetherCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= noetherOwned %> (<%= noetherManual %>)</p><% } %>
 						</td>
+						<td class="spacer"></td>
+						<td class="rowBuyCell"><span class="buttonLit rowBuy" onmousedown="buyNextInRow(8)">Buy Next</span></td>
 					</tr>
 				</table>
 			</script>
@@ -566,22 +598,22 @@
 			<div id="options">
 				<table id="optionTable">
 					<tr>
-						<td class="buttonLit option" id="wipe" onclick="wipe()">Wipe Save</td>
+						<td class="buttonLit option opt1" id="wipe" onclick="wipe()">Wipe Save</td>
 						<td class="spacer"></td>
 						<td>Warning: This cannot be undone!</td>
 					</tr>
 					<tr>
-						<td class="buttonLit option" id="toggleChart" onclick="$(&quot;#chartStuff&quot;).toggle(); enableChart = !enableChart">Toggle Chart</td>
+						<td class="buttonLit option opt2" id="toggleChart" onclick="$(&quot;#chartStuff&quot;).toggle(); enableChart = !enableChart">Toggle Chart</td>
 						<td class="spacer"></td>
 						<td>Toggle chart off to increase speed of game.</td>
 					</tr>
 					<tr>
-						<td class="buttonLit option" id="save" onclick="save()">Save</td>
+						<td class="buttonLit option opt3" id="save" onclick="save()">Save</td>
 						<td class="spacer"></td>
 						<td>Last save time: <span id="lastSave">None</span></td>
 					</tr>
 					<tr>
-						<td class="buttonLit option" id="exportSave" onclick="exportSave()">Export Save</td>
+						<td class="buttonLit option opt4" id="exportSave" onclick="exportSave()">Export Save</td>
 						<td class="spacer"></td>
 						<td id="exportSaveContents" style="display: none">
 							Copy this text:
@@ -589,26 +621,26 @@
 						</td>
 					</tr>
 					<tr>
-						<td class="buttonLit option" id="importSave" onclick="importSave()">Import Save</td>
+						<td class="buttonLit option opt5" id="importSave" onclick="importSave()">Import Save</td>
 						<td class="spacer" colspan="2"></td>
 					</tr>
 					<tr>
-						<td class="buttonLit option" onclick="toggleSciNotation()">Toggle Numbers</td>
+						<td class="buttonLit option opt6" onclick="toggleSciNotation()">Toggle Numbers</td>
 						<td class="spacer"></td>
 						<td>Toggles numbers between suffixes and scientific.</td>
 					</tr>
 					<tr>
-						<td class="buttonLit option" onclick="toggleCompactTiles()">Toggle Dense Tiles</td>
+						<td class="buttonLit option opt7" onclick="toggleCompactTiles()">Toggle Dense Tiles</td>
 						<td class="spacer"></td>
 						<td>2-line building tiles with counts in the title. Handy late-game.</td>
 					</tr>
 					<tr>
-						<td class="buttonLit option" onclick="togglePastelTiles()">Toggle Pastel Colors</td>
+						<td class="buttonLit option opt8" onclick="togglePastelTiles()">Toggle Pastel Colors</td>
 						<td class="spacer"></td>
 						<td>Pastel rainbow tile colors on/off (off restores the classic look).</td>
 					</tr>
 					<tr>
-						<td class="buttonLit option" id="selectMinTickLength" onclick="setMinTickLength()">Set Tick Speed</td>
+						<td class="buttonLit option opt9" id="selectMinTickLength" onclick="setMinTickLength()">Set Tick Speed</td>
 						<td class="spacer"></td>
 						<td>Sets the minimum tick length for time multiplier activation. Currently <span id="minTickLength">100</span> ms.</td>
 					</tr>

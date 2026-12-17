@@ -117,6 +117,8 @@ var startPlayer = {
 	sciNotation: false,
 	compactTiles: false,
 	pastelTiles: true,
+	colBuyNext: [0, 0, 0, 0, 0],
+	rowBuyNext: [0, 0, 0, 0, 0, 0, 0, 0, 0],
 	minTickLength: 100,
 	chartDelay: 10000,
 	chartLength: 100,

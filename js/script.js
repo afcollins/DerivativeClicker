@@ -982,6 +982,24 @@ $(document).ready(function(){
 
 //function to buy buildings: onclick events
 
+function buyNextInColumn(col){
+	if(!Array.isArray(player.colBuyNext)) player.colBuyNext = [0, 0, 0, 0, 0];
+	var startTier = player.colBuyNext[col] || 0;
+	for(var k = 0; k < numTiers; k++){
+		buyBuilding(((startTier + k) % numTiers) * 5 + col);
+	}
+	player.colBuyNext[col] = (startTier + 1) % numTiers;
+}
+
+function buyNextInRow(tier){
+	if(!Array.isArray(player.rowBuyNext)) player.rowBuyNext = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+	var startCol = player.rowBuyNext[tier] || 0;
+	for(var k = 0; k < 5; k++){
+		buyBuilding(tier * 5 + ((startCol + k) % 5));
+	}
+	player.rowBuyNext[tier] = (startCol + 1) % 5;
+}
+
 function buyBuilding(index){
 	var numToBuy, moneyCost, proofCost;
 	if(player.numToBuy == "Max"){
