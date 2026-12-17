@@ -991,6 +991,16 @@ function buyNextInColumn(col){
 	player.colBuyNext[col] = (startTier + 1) % numTiers;
 }
 
+function buyNextUpgrade(){
+	var start = player.upgradeBuyNext || 0;
+	for(var k = 0; k < numTiers + 2; k++){
+		var idx = (start + k) % (numTiers + 2);
+		if(idx < numTiers) buyTierUpgrade(idx);
+		else buyUpgrade(idx - numTiers);
+	}
+	player.upgradeBuyNext = (start + 1) % (numTiers + 2);
+}
+
 function buyNextInRow(tier){
 	if(!Array.isArray(player.rowBuyNext)) player.rowBuyNext = [0, 0, 0, 0, 0, 0, 0, 0, 0];
 	var startCol = player.rowBuyNext[tier] || 0;

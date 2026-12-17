@@ -464,6 +464,7 @@
 			<!-- End Inventory Tab -->
 			<!-- Begin Upgrades Tab -->
 			<div id="upgradesContainer">
+				<div><span class="buttonLit colBuy" onmousedown="buyNextUpgrade()">Buy Next</span></div>
 				<div id="upgrades"></div>
 				<div id="numToBuyContainer2"><p>Enter number to buy at once(currently <span id="currentNumToBuy2" class="strong"></span>): <input type="number" id="numToBuy2"><span class="buttonLit submitNumToBuy" onclick="getNumToBuy($('#numToBuy2').val())">Submit</span></p>
 				<p>Or, <span class="buttonLit submitNumToBuy" onclick="getNumToBuy(-1)">Buy Maximum</span></p></div>
