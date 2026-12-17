@@ -389,7 +389,7 @@ body.pastel #row9Table .buttonLit:hover, body.pastel #upgradesTable tr.tier9 .bu
 }
 
 #tableContainer.compactTiles td.button, #tableContainer.compactTiles td.buttonLit, #upgradesContainer.compactTiles td.button, #upgradesContainer.compactTiles td.buttonLit {
-	height: 42px;
+	height: 34px;
 }
 
 .option {
