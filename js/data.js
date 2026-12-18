@@ -54,7 +54,7 @@ var startPlayer = {
 	upgradeCosts: [new Decimal(100000), new Decimal(10000000)],
 	
 	//upgrade multipliers
-	mult: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+	mult: [new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1)],
 	
 	//other tracking variables
 	clickTracker: 0,
@@ -72,9 +72,9 @@ var startPlayer = {
 	totalManualClicks: 0,
 	totalTicks: 0,
 	proofsToNextCurr: new Decimal("10000000000000"),
-	proofsToCurrTracker: 0,
+	proofsToCurrTracker: new Decimal(0),
 	mathematiciansToNextCurr: new Decimal(7000000000),
-	mathematiciansToNextCurrTracker: 0,
+	mathematiciansToNextCurrTracker: new Decimal(0),
 	resetCurrTracker: new Decimal(0), //this variable does have to be reset
 	infiniCurr: 0,
 	infiniResetDone: false,
@@ -93,10 +93,10 @@ var startPlayer = {
 	 * 4: factor decrease stage 2, 10: click improver stage 5, 16: building tick decrease stage 5, 22: reset currency conversion factor stage 2
 	 * 5: factor decrease stage 3, 11: click improver stage 6, 17: building tick decrease stage 6, 23: reset currency conversion factor stage 3
 	 */
-	currBuyables: [new CurrBuyable([10, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 50, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 100, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 100, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 100, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 100, 0]),
-	               new CurrBuyable([1e3, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e3, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e3, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 5e3, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 1e4, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 2e4, 0]),
-				   new CurrBuyable([1e5, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e5, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e5, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 2e5, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 5e5, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 5e5, 0]),
-	               new CurrBuyable([1e7, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e7, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e7, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 1e9, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 2e9, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 5e9, 0]), new CurrBuyable([0, 0, 0, 0, 0, 0, 1e31]), new CurrBuyable([0, 0, 0, 0, 0, 0, 5e31]), new CurrBuyable([0, 0, 0, 0, 0, 0, 2e32]), new CurrBuyable([0, 0, 0, 0, 0, 0, 5e32])],
+	currBuyables: [new CurrBuyable([10, 0, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 50, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 100, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 100, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 100, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 100, 0, 0]),
+	               new CurrBuyable([1e3, 0, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e3, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e3, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 5e3, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 1e4, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 2e4, 0, 0]),
+				   new CurrBuyable([1e5, 0, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e5, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e5, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 2e5, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 5e5, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 5e5, 0, 0]),
+	               new CurrBuyable([1e7, 0, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e7, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e7, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 1e9, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 2e9, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 5e9, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 0, 1e31, 0]), new CurrBuyable([0, 0, 0, 0, 0, 0, 5e31, 0]), new CurrBuyable([0, 0, 0, 0, 0, 0, 2e32, 0]), new CurrBuyable([0, 0, 0, 0, 0, 0, 5e32, 0])],
 	
 	achievements: [new Achievement("First Click", "Click for the first time!", "player.totalManualClicks > 0"), new Achievement("Clicking 'Expert'", "Click 100 times", "player.totalManualClicks > 100"),
 				   new Achievement("Needs More Click", "Click 1000 times", "player.totalManualClicks > 1000"), new Achievement("Algorithmic Clicker", "Click 10000 times", "player.totalManualClicks > 10000"),
@@ -117,8 +117,7 @@ var startPlayer = {
 	sciNotation: false,
 	compactTiles: false,
 	pastelTiles: true,
-	colBuyNext: [0, 0, 0, 0, 0],
-	upgradeBuyNext: 0,
+
 	minTickLength: 100,
 	chartDelay: 10000,
 	chartLength: 100,
@@ -145,7 +144,7 @@ var resetPlayer = {
 	upgrades: [0, 0],
 	tierUpgradeCosts: [new Decimal("1e6"), new Decimal("1e9"), new Decimal("1e12"), new Decimal("1e15"), new Decimal("1e18"), new Decimal("1e21"), new Decimal("1e24"), new Decimal("1e27"), new Decimal("1e30")],
 	upgradeCosts: [new Decimal(100000), new Decimal(10000000)],
-	mult: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+	mult: [new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1)],
 	clickTracker: 0,
 	updateInterval: 1000,
 	timeMult: 1,
@@ -170,14 +169,14 @@ var infiniResetPlayer = {
 	upgrades: [0, 0],
 	tierUpgradeCosts: [new Decimal("1e6"), new Decimal("1e9"), new Decimal("1e12"), new Decimal("1e15"), new Decimal("1e18"), new Decimal("1e21"), new Decimal("1e24"), new Decimal("1e27"), new Decimal("1e30")],
 	upgradeCosts: [new Decimal(100000), new Decimal(10000000)],
-	mult: [1, 1, 1, 1, 1, 1, 1, 1, 1],
+	mult: [new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1)],
 	clickTracker: 0,
 	updateInterval: 1000,
 	timeMult: 1,
 	proofsToNextCurr: new Decimal("10000000000000"),
-	proofsToCurrTracker: 0,
+	proofsToCurrTracker: new Decimal(0),
 	mathematiciansToNextCurr: new Decimal(7000000000),
-	mathematiciansToNextCurrTracker: 0,
+	mathematiciansToNextCurrTracker: new Decimal(0),
 	totalMoneyEarned: new Decimal(0),
 	totalProofs: new Decimal(0),
 	totalClicks: 0,
@@ -190,10 +189,10 @@ var infiniResetPlayer = {
 	buildingInterval: 10,
 	autoclickInterval: 60,
 	clicksToGain: 25,
-	currBuyables: [new CurrBuyable([10, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 50, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 100, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 100, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 100, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 100, 0]),
-	               new CurrBuyable([1e3, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e3, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e3, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 5e3, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 1e4, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 2e4, 0]),
-				   new CurrBuyable([1e5, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e5, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e5, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 2e5, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 5e5, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 5e5, 0]),
-	               new CurrBuyable([1e7, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e7, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e7, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 1e9, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 2e9, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 5e9, 0]), new CurrBuyable([0, 0, 0, 0, 0, 0, 1e31]), new CurrBuyable([0, 0, 0, 0, 0, 0, 5e31]), new CurrBuyable([0, 0, 0, 0, 0, 0, 2e32]), new CurrBuyable([0, 0, 0, 0, 0, 0, 5e32])],
+	currBuyables: [new CurrBuyable([10, 0, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 50, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 100, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 100, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 100, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 100, 0, 0]),
+	               new CurrBuyable([1e3, 0, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e3, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e3, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 5e3, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 1e4, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 2e4, 0, 0]),
+				   new CurrBuyable([1e5, 0, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e5, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e5, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 2e5, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 5e5, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 5e5, 0, 0]),
+	               new CurrBuyable([1e7, 0, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 1e7, 0, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 2e7, 0, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 1e9, 0, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 2e9, 0, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 5e9, 0, 0]), new CurrBuyable([0, 0, 0, 0, 0, 0, 1e31, 0]), new CurrBuyable([0, 0, 0, 0, 0, 0, 5e31, 0]), new CurrBuyable([0, 0, 0, 0, 0, 0, 2e32, 0]), new CurrBuyable([0, 0, 0, 0, 0, 0, 5e32, 0])],
    	numResets: [0, 0, 0, 0, 0, 0, 0, 0, 0],
 	resetCurr: [new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0)]
 }
@@ -203,7 +202,7 @@ var versionNum = 0.37;
 //these variables hold constants between plays
 var upgradeCostFactor = [1.5, 100];
 
-var globalMult = [1, 1, 1, 1, 1, 1, 1, 1, 1];
+var globalMult = [new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1)];
 
 var numTiers = 9;
-var DECIMAL_FIELDS = ["money","moneyPerSecond","netMoneyPerSecond","moneyPerClick","moneyPerAutoclick","proofs","proofsPerSecond","totalMoneyEarned","totalProofs","tierUpgradeCosts[]","upgradeCosts[]","proofsToNextCurr","mathematiciansToNextCurr","resetCurrTracker","proofCurrPerTick","mathematicianCurrPerTick","resetCurr[]","buildings[].owned","buildings[].manual","buildings[].moneyCost","buildings[].proofCost"];
+var DECIMAL_FIELDS = ["money","moneyPerSecond","netMoneyPerSecond","moneyPerClick","moneyPerAutoclick","proofs","proofsPerSecond","totalMoneyEarned","totalProofs","tierUpgradeCosts[]","upgradeCosts[]","proofsToNextCurr","mathematiciansToNextCurr","resetCurrTracker","proofCurrPerTick","mathematicianCurrPerTick","resetCurr[]","mult[]","proofsToCurrTracker","mathematiciansToNextCurrTracker","buildings[].owned","buildings[].manual","buildings[].moneyCost","buildings[].proofCost"];
