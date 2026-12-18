@@ -94,6 +94,7 @@
 			<!-- End Tabs -->
 			<!-- Begin Inventory tab -->
 			<div id="inventory">
+				<div id="inventoryLayout">
 				<div id="tableContainer">
 					<div id="firstRows"></div>
 					<div id="row5"></div>
@@ -101,6 +102,8 @@
 				<div id="row7"></div>
 				<div id="row8"></div>
 				<div id="row9"></div>
+				</div>
+				<div id="inventoryUpgrades"></div>
 			</div>
 				<div id="numToBuyContainer"><p>Enter number to buy at once(currently <span id="currentNumToBuy" class="strong"></span>): <input type="number" id="numToBuy"><span class="buttonLit submitNumToBuy" onclick="getNumToBuy($('#numToBuy').val())">Submit</span></p>
 				<p>Or, <span class="buttonLit submitNumToBuy" onclick="getNumToBuy(-1)">Buy Maximum</span></p>
@@ -118,8 +121,6 @@
 					<td class="buttonLit colBuy" onmousedown="buyNextInColumn(3)">Buy Next</td>
 					<td class="spacer"></td>
 					<td class="buttonLit colBuy" onmousedown="buyNextInColumn(4)">Buy Next</td>
-					<td class="spacer"></td>
-					<td class="spacer rowBuySpacer"></td>
 				</tr>
 					<!---------
 						ROW 1
@@ -154,8 +155,6 @@
 							<p><% if(!compactTiles){ %>Faster ticks:<br />costs<% } %> $<%= mathematicianCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= mathematicianOwned %> (<%= mathematicianManual %>)</p><% } %>
 						</td>
-						<td class="spacer"></td>
-						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(0)">Buy Next</td>
 					</tr>
 					<!------------
 						ROW 2
@@ -190,8 +189,6 @@
 							<p><% if(!compactTiles){ %><%= andrewWilesPower %> mathematician/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= andrewWilesCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= andrewWilesOwned %> (<%= andrewWilesManual %>)</p><% } %>
 						</td>
-						<td class="spacer"></td>
-						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(1)">Buy Next</td>
 					</tr>
 					<!-----------
 						ROW 3
@@ -226,8 +223,6 @@
 							<p><% if(!compactTiles){ %><%= kurtGodelPower %> Wiles/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= kurtGodelCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= kurtGodelOwned %> (<%= kurtGodelManual %>)</p><% } %>
 						</td>
-						<td class="spacer"></td>
-						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(2)">Buy Next</td>
 					</tr>
 				   <!-----------
 				   		ROW 4
@@ -262,8 +257,6 @@
 							<p><% if(!compactTiles){ %><%= georgRiemannPower %> Gödel/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= georgRiemannCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= georgRiemannOwned %> (<%= georgRiemannManual %>)</p><% } %>
 						</td>
-						<td class="spacer"></td>
-						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(3)">Buy Next</td>
 					</tr>
 				</table>
 			</script>
@@ -302,8 +295,6 @@
 							<p><% if(!compactTiles){ %><%= carlGaussPower %> Riemann/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= carlGaussCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= carlGaussOwned %> (<%= carlGaussManual %>)</p><% } %>
 						</td>
-						<td class="spacer"></td>
-						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(4)">Buy Next</td>
 					</tr>
 				</table>
 			</script>
@@ -342,8 +333,6 @@
 							<p><% if(!compactTiles){ %><%= leonhardEulerPower %> Gauss/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= leonhardEulerCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= leonhardEulerOwned %> (<%= leonhardEulerManual %>)</p><% } %>
 						</td>
-						<td class="spacer"></td>
-						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(5)">Buy Next</td>
 					</tr>
 				</table>
 			</script>
@@ -382,8 +371,6 @@
 							<p><% if(!compactTiles){ %><%= isaacNewtonPower %> Euler/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= isaacNewtonCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= isaacNewtonOwned %> (<%= isaacNewtonManual %>)</p><% } %>
 						</td>
-						<td class="spacer"></td>
-						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(6)">Buy Next</td>
 					</tr>
 				</table>
 			</script>
@@ -419,8 +406,6 @@
 							<p><% if(!compactTiles){ %><%= hilbertPower %> Newton/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= hilbertCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= hilbertOwned %> (<%= hilbertManual %>)</p><% } %>
 						</td>
-						<td class="spacer"></td>
-						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(7)">Buy Next</td>
 					</tr>
 				</table>
 			</script>
@@ -456,8 +441,6 @@
 							<p><% if(!compactTiles){ %><%= noetherPower %> Hilbert/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= noetherCost %></p>
 							<% if(!compactTiles){ %><p>Owned: <%= noetherOwned %> (<%= noetherManual %>)</p><% } %>
 						</td>
-						<td class="spacer"></td>
-						<td class="buttonLit rowBuy" onmousedown="buyNextInRow(8)">Buy Next</td>
 					</tr>
 				</table>
 			</script>

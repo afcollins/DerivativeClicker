@@ -126,7 +126,7 @@ body {
 #row7Table td.button, #row7Table td.buttonLit,
 #row8Table td.button, #row8Table td.buttonLit,
 #row9Table td.button, #row9Table td.buttonLit {
-	width: 16.8%;
+	width: 19.2%;
 }
 
 #row5, #row6, #row7 {
@@ -285,11 +285,11 @@ body {
 	line-height: 1.2;
 }
 
-#tableContainer.compactTiles .button h3, #tableContainer.compactTiles .buttonLit h3, #upgradesContainer.compactTiles .button h3, #upgradesContainer.compactTiles .buttonLit h3 {
+#tableContainer.compactTiles .button h3, #tableContainer.compactTiles .buttonLit h3, #upgradesContainer.compactTiles .button h3, #upgradesContainer.compactTiles .buttonLit h3, #inventoryUpgrades.compactTiles .button h3, #inventoryUpgrades.compactTiles .buttonLit h3 {
 	font-size: 12px;
 }
 
-#tableContainer.compactTiles .button p:nth-child(2), #tableContainer.compactTiles .buttonLit p:nth-child(2), #upgradesContainer.compactTiles .button p:nth-child(2), #upgradesContainer.compactTiles .buttonLit p:nth-child(2) {
+#tableContainer.compactTiles .button p:nth-child(2), #tableContainer.compactTiles .buttonLit p:nth-child(2), #upgradesContainer.compactTiles .button p:nth-child(2), #upgradesContainer.compactTiles .buttonLit p:nth-child(2), #inventoryUpgrades.compactTiles .button p:nth-child(2), #inventoryUpgrades.compactTiles .buttonLit p:nth-child(2) {
 	font-size: 11px;
 	line-height: 1.2;
 }
@@ -406,7 +406,7 @@ body.pastel .opt9:hover { background-color: #CDEB96; }
 	vertical-align: top;
 }
 
-#tableContainer.compactTiles td.button, #tableContainer.compactTiles td.buttonLit, #upgradesContainer.compactTiles td.button, #upgradesContainer.compactTiles td.buttonLit {
+#tableContainer.compactTiles td.button, #tableContainer.compactTiles td.buttonLit, #upgradesContainer.compactTiles td.button, #upgradesContainer.compactTiles td.buttonLit, #inventoryUpgrades.compactTiles td.button, #inventoryUpgrades.compactTiles td.buttonLit {
 	height: 34px;
 }
 
@@ -417,24 +417,42 @@ body.pastel .opt9:hover { background-color: #CDEB96; }
 	text-align: center;
 }
 
-#tableContainer td.rowBuy {
-	width: 11%;
-	vertical-align: middle;
-	text-align: center;
-	font-size: 12px;
-}
-
 #tableContainer.compactTiles td.colBuy {
 	height: 22px;
+}
+
+/* upgrades column on the inventory tab */
+#inventoryLayout {
+	display: flex;
+	align-items: flex-start;
+}
+
+#tableContainer {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+#inventoryUpgrades {
+	flex: 0 0 210px;
+	margin-left: 10px;
+}
+
+#inventoryUpgrades #upgradesTable {
+	width: 100%;
+	table-layout: fixed;
+}
+
+#inventoryUpgrades td.spacer, #inventoryUpgrades td:last-child {
+	display: none;
+}
+
+#inventoryUpgrades td.button, #inventoryUpgrades td.buttonLit {
+	width: 100%;
 }
 
 #upgradesTable td.buyNextUpgradeBtn {
 	font-size: 12px;
 	text-align: center;
-}
-
-td.rowBuySpacer {
-	width: 11%;
 }
 
 .option {

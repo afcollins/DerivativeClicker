@@ -737,6 +737,7 @@ function ifUnlockedTier(tier){
 
 function updateUpgrades(){
 	$("#upgradesContainer").toggleClass("compactTiles", !!player.compactTiles);
+	$("#inventoryUpgrades").toggleClass("compactTiles", !!player.compactTiles);
 	var newUpgrades = upgradesTemplate({compactTiles: player.compactTiles, tier1UpgradeCost: displayNum(player.tierUpgradeCosts[0], true), tier1UpgradeOwned: displayNum(player.tierUpgrades[0], false), tier1Mult: displayNum(Math.floor(player.mult[0] * 100) / 100, false),
 										tier2UpgradeCost: displayNum(player.tierUpgradeCosts[1], true), tier2UpgradeOwned: displayNum(player.tierUpgrades[1], false), tier2Mult: displayNum(Math.floor(player.mult[1] * 100) / 100, false),
 										tier3UpgradeCost: displayNum(player.tierUpgradeCosts[2], true), tier3UpgradeOwned: displayNum(player.tierUpgrades[2], false), tier3Mult: displayNum(Math.floor(player.mult[2] * 100) / 100, false),
@@ -749,21 +750,26 @@ function updateUpgrades(){
 										autoclickerCost: displayNum(player.upgradeCosts[0], true), autoclickerOwned: displayNum(player.upgrades[0], false), autoclickInterval: player.autoclickInterval,
 										manualClickBoosterCost: displayNum(player.upgradeCosts[1], true), manualClickBoosterOwned: displayNum(player.upgrades[1], false), clickPower: displayNum(player.clickPower, false)});
 	
-	$("#upgrades").html(newUpgrades);
+	renderUpgradesInto("#upgrades", newUpgrades);
+	renderUpgradesInto("#inventoryUpgrades", newUpgrades);
+}
+
+function renderUpgradesInto(containerSel, newUpgrades){
+	$(containerSel).html(newUpgrades);
 	
 	//hides rows if upgrades aren't unlocked
-	if(!ifUnlockedTier(5)) $("#tier5UpgradeRow").css('display', 'none');
-	else $("#tier5UpgradeRow").css('display', 'table-row');
-	if(!ifUnlockedTier(6)) $("#tier6UpgradeRow").css('display', 'none');
-	else $("#tier6UpgradeRow").css('display', 'table-row');
-	if(!ifUnlockedTier(7)) $("#tier7UpgradeRow").css('display', 'none');
-	else $("#tier7UpgradeRow").css('display', 'table-row');
-	if(!ifUnlockedTier(8)) $("#tier8UpgradeRow").css('display', 'none');
-	else $("#tier8UpgradeRow").css('display', 'table-row');
-	if(!ifUnlockedTier(9)) $("#tier9UpgradeRow").css('display', 'none');
-	else $("#tier9UpgradeRow").css('display', 'table-row');
+	if(!ifUnlockedTier(5)) $(containerSel + " #tier5UpgradeRow").css('display', 'none');
+	else $(containerSel + " #tier5UpgradeRow").css('display', 'table-row');
+	if(!ifUnlockedTier(6)) $(containerSel + " #tier6UpgradeRow").css('display', 'none');
+	else $(containerSel + " #tier6UpgradeRow").css('display', 'table-row');
+	if(!ifUnlockedTier(7)) $(containerSel + " #tier7UpgradeRow").css('display', 'none');
+	else $(containerSel + " #tier7UpgradeRow").css('display', 'table-row');
+	if(!ifUnlockedTier(8)) $(containerSel + " #tier8UpgradeRow").css('display', 'none');
+	else $(containerSel + " #tier8UpgradeRow").css('display', 'table-row');
+	if(!ifUnlockedTier(9)) $(containerSel + " #tier9UpgradeRow").css('display', 'none');
+	else $(containerSel + " #tier9UpgradeRow").css('display', 'table-row');
 	
-	buttonList = jQuery.makeArray($("#upgradesTable tr .button"));
+	var buttonList = jQuery.makeArray($(containerSel + " #upgradesTable tr .button"));
 	
 	if(player.numToBuy == "Max"){
     	for(var i = 0; i < numTiers; i++){
@@ -999,15 +1005,6 @@ function buyNextUpgrade(){
 		else buyUpgrade(idx - numTiers);
 	}
 	player.upgradeBuyNext = (start + 1) % (numTiers + 2);
-}
-
-function buyNextInRow(tier){
-	if(!Array.isArray(player.rowBuyNext)) player.rowBuyNext = [0, 0, 0, 0, 0, 0, 0, 0, 0];
-	var startCol = player.rowBuyNext[tier] || 0;
-	for(var k = 0; k < 5; k++){
-		buyBuilding(tier * 5 + ((startCol + k) % 5));
-	}
-	player.rowBuyNext[tier] = (startCol + 1) % 5;
 }
 
 function buyBuilding(index){
@@ -1299,6 +1296,7 @@ var update = function(){
 	switch(activeTab){
 		case 0:
 			updateInventory();
+			updateUpgrades();
 			break;
 			
 		case 1:
