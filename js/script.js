@@ -245,9 +245,15 @@ function applyDecimalPath(obj, parts, callback){
 	}
 }
 
+function isFiniteDecimal(d){
+	return d instanceof Decimal && isFinite(d.m) && isFinite(d.e) && d.e < 9e15;
+}
+
 function wrapDecimalFields(obj){
 	forEachDecimalField(obj, function(value){
-		return (value === null || typeof value === 'undefined') ? D(0) : D(value);
+		if(value === null || typeof value === 'undefined') return D(0);
+		var wrapped = D(value);
+		return isFiniteDecimal(wrapped) ? wrapped : D(0);
 	});
 	if(obj && Array.isArray(obj.buildings)){
 		for(var i = 0; i < obj.buildings.length; i++){
@@ -1244,6 +1250,7 @@ var update = function(){
 		}
 		
 		//checks if enough proofs/mathematicians for reset currency: if so, adds reset currency
+		if(!isFiniteDecimal(D(player.proofsToNextCurr))) player.proofsToNextCurr = D(0);
 		if(D(player.proofsToNextCurr).gt(D(-10000).times(D(10).times(D(10).plus(player.proofsToCurrTracker)).pow(6)))){
 			while(D(player.proofsToNextCurr).lt(0)){
 				player.resetCurrTracker = D(player.resetCurrTracker).plus(1);
@@ -1262,6 +1269,7 @@ var update = function(){
 			player.proofsToCurrTracker = D(player.proofsToCurrTracker).plus(proofCurrToGain);
 		}
 
+		if(!isFiniteDecimal(D(player.mathematiciansToNextCurr))) player.mathematiciansToNextCurr = D(0);
 		if(D(player.mathematiciansToNextCurr).gt(D(-7000000).times(D(10).plus(player.mathematiciansToNextCurrTracker).pow(6)))){
 			while(D(player.mathematiciansToNextCurr).lt(0)){
 				player.resetCurrTracker = D(player.resetCurrTracker).plus(1);

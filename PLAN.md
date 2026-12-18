@@ -1,6 +1,6 @@
 # Plan: BreakInfinity migration, then building factory refactor
 
-Status: **Phase A and B implemented**
+Status: **Phase A and B implemented; Phase C (balance) planned**
 Decided stack: **decimal → break_infinity** first, building factory refactor second.
 Later phases (infini shop, tier 8) are listed only as follow-ups and are **not** in scope here.
 
@@ -191,6 +191,43 @@ Depends on Phase A green. Zero gameplay change intended.
       (append 5 defs for a new row + length-8 array updates) so tier 8 becomes a
       data change plus remaining hardcoded UI lists (`updateInventory` rows
       `js/script.js:369-382`, templates) instead of a copy-paste excavation.
+
+---
+
+## Phase C — Balance pass (planned, not yet implemented)
+
+Diagnosis from a late-game save (tier-1 currency ~1e314, manual counts in the
+thousands on tiers 7-9, income ~1e2377/s):
+- `globalMult = 1 + resetCurr/100` is unbounded and linear — at that currency
+  scale it is ~1e312, i.e. ~312 of the ~377 orders in income. Costs are
+  irrelevant at that point (buy-max counts scale logarithmically).
+- Reset-currency gains compound upward: each tier reset converts the whole
+  lower stockpile up (divisor 2 after buyables), tracker gains scale with
+  income^(1/7), so currency -> multiplier -> income -> currency loops.
+- `mult` (tier upgrades) is linear in manual counts — a secondary feedback.
+- Owned counts are cascade-dominated (owned exceeds manual by ~2000 orders on
+  tier 1), so slowing manual purchases alone does not slow production.
+
+Planned levers, in order:
+1. **Cap `globalMult`** in `calcGlobalMult()` (`js/script.js`): e.g.
+   `min(1 + resetCurr/100, 1e9)` via Decimal `.min()` — no change below
+   1e11 currency, hard ceiling above. Biggest single slowdown.
+2. **Sanitize non-finite Decimals** in `wrapDecimalFields()` + tick guards:
+   `Infinity`/`NaN` Decimal values (e.g. a saved `proofsToNextCurr:
+   "Infinity"`, which permanently disables proof-side currency gains) reset
+   to `D(0)`. Detection on this vendored build: `e >= 9e15` or non-finite
+   mantissa (there is no `isFinite` method).
+3. **Optional secondary dials** if still too fast after (1): modest tier 7-9
+   base-cost/factor bumps in `BUILDING_DEFS` (`js/data.js`), an optional
+   `mult` cap in `calcMult()`, and/or raising the reset-currency conversion
+   divisor.
+4. **Verify:** harness cases (cap saturation at 1e314 currency, Infinity
+   sanitize recovery, buy-max counts at simulated budgets), then in-browser
+   pace check after one reset cycle; tune the cap constant iteratively.
+
+Caveat: the cap is a retroactive nerf to current-run effective multiplier
+(currency stockpiles untouched; multiplier recomputes softer). No save-schema
+changes expected; version bump + changelog when implemented.
 
 ---
 
