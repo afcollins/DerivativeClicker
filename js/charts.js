@@ -1,8 +1,12 @@
 var enableChart = true;
 
 function chartMoneyValue(){
-	var clamped = D(player.money).toNumber();
-	return Math.min(clamped, 1e308);
+	var money = D(player.money);
+	return money.lte(1) ? 0 : money.log10();
+}
+
+function chartMoneyFromLog(value){
+	return displayNum(D(10).pow(value), true);
 }
 
 var chartTimeout;
@@ -61,7 +65,7 @@ $(function() {
             title: {
                 text: 'Money'
             },
-            type: 'logarithmic',
+            type: 'linear',
             plotLines: [{
                 value: 0,
                 width: 1,
@@ -69,7 +73,7 @@ $(function() {
             }],
             labels: {
             	formatter: function(){
-            		return displayNum(this.value, true);
+            		return chartMoneyFromLog(this.value);
             	}
             }
         },
@@ -77,7 +81,7 @@ $(function() {
             formatter: function() {
                     return '<b>'+ this.series.name +'</b><br/>'+
                     Highcharts.dateFormat('%Y-%m-%d %H:%M:%S', this.x) +'<br/>'+
-                    displayNum(this.y, true);
+                    chartMoneyFromLog(this.y);
             }
         },
         legend: {
@@ -97,17 +101,7 @@ $(function() {
             }
         }]
     });
-    
-    var chart = $("#chartContainer").highcharts(),
-	type = 1,
-	types = ["logarithmic", "linear"];
 
-	$("#chartAxisToggle").click(function(){
-		chart.yAxis[0].update({type: types[type]})
-		type++;
-		if(type === types.length) type = 0;
-	});
-	
 	$("#submitChartSettings").click(function(){
 		var newDelay = parseInt($("#chartPointDelay").val());
 		var newLength = parseInt($("#chartNumPoints").val());
