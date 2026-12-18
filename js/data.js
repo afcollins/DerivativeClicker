@@ -49,18 +49,18 @@ var startPlayer = {
 	upgrades: 0: autoclicker, 1: click improver
 	*/	
 	tierUpgrades: [0, 0, 0, 0, 0, 0, 0, 0, 0],
-	upgrades: [0, 0],
+	upgrades: [0, 0, 0],
 	tierUpgradeCosts: [new Decimal(1000000), new Decimal(1000000000), new Decimal("1000000000000"), new Decimal("1000000000000000"), new Decimal("1000000000000000000"), new Decimal("1000000000000000000000"), new Decimal("1000000000000000000000000"), new Decimal("1e27"), new Decimal("1e30")],
-	upgradeCosts: [new Decimal(100000), new Decimal(10000000)],
+	upgradeCosts: [new Decimal(100000), new Decimal(10000000), new Decimal("1e12")],
 	
 	//upgrade multipliers
 	mult: [new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1)],
 	
 	//other tracking variables
 	clickTracker: 0,
-	updateInterval: 1000,
+	updateInterval: new Decimal(1000),
 	numToBuy: 1,
-	timeMult: 1, //note that the period of updates is updateInterval*timeMult
+	timeMult: new Decimal(1), //note that the period of updates is updateInterval*timeMult
 	proofCurrPerTick: new Decimal(0),
 	mathematicianCurrPerTick: new Decimal(0),
 	
@@ -117,6 +117,7 @@ var startPlayer = {
 	sciNotation: false,
 	compactTiles: false,
 	pastelTiles: true,
+	autoPrestige: false,
 
 	minTickLength: 100,
 	chartDelay: 10000,
@@ -141,13 +142,13 @@ var resetPlayer = {
 	deriv1Money: 0.05,
 	buildings: freshBuildings(),
 	tierUpgrades: [0, 0, 0, 0, 0, 0, 0, 0, 0],
-	upgrades: [0, 0],
+	upgrades: [0, 0, 0],
 	tierUpgradeCosts: [new Decimal("1e6"), new Decimal("1e9"), new Decimal("1e12"), new Decimal("1e15"), new Decimal("1e18"), new Decimal("1e21"), new Decimal("1e24"), new Decimal("1e27"), new Decimal("1e30")],
-	upgradeCosts: [new Decimal(100000), new Decimal(10000000)],
+	upgradeCosts: [new Decimal(100000), new Decimal(10000000), new Decimal("1e12")],
 	mult: [new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1)],
 	clickTracker: 0,
-	updateInterval: 1000,
-	timeMult: 1,
+	updateInterval: new Decimal(1000),
+	timeMult: new Decimal(1),
 	resetCurrTracker: new Decimal(0),
 	proofCurrPerTick: new Decimal(0),
 	mathematicianCurrPerTick: 0
@@ -166,13 +167,13 @@ var infiniResetPlayer = {
 	deriv1Money: 0.05,
 	buildings: freshBuildings(),
 	tierUpgrades: [0, 0, 0, 0, 0, 0, 0, 0, 0],
-	upgrades: [0, 0],
+	upgrades: [0, 0, 0],
 	tierUpgradeCosts: [new Decimal("1e6"), new Decimal("1e9"), new Decimal("1e12"), new Decimal("1e15"), new Decimal("1e18"), new Decimal("1e21"), new Decimal("1e24"), new Decimal("1e27"), new Decimal("1e30")],
-	upgradeCosts: [new Decimal(100000), new Decimal(10000000)],
+	upgradeCosts: [new Decimal(100000), new Decimal(10000000), new Decimal("1e12")],
 	mult: [new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1)],
 	clickTracker: 0,
-	updateInterval: 1000,
-	timeMult: 1,
+	updateInterval: new Decimal(1000),
+	timeMult: new Decimal(1),
 	proofsToNextCurr: new Decimal("10000000000000"),
 	proofsToCurrTracker: new Decimal(0),
 	mathematiciansToNextCurr: new Decimal(7000000000),
@@ -197,12 +198,12 @@ var infiniResetPlayer = {
 	resetCurr: [new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0)]
 }
 
-var versionNum = 0.37;
+var versionNum = 0.38;
 
 //these variables hold constants between plays
-var upgradeCostFactor = [1.5, 100];
+var upgradeCostFactor = [1.5, 100, 10];
 
 var globalMult = [new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1), new Decimal(1)];
 
 var numTiers = 9;
-var DECIMAL_FIELDS = ["money","moneyPerSecond","netMoneyPerSecond","moneyPerClick","moneyPerAutoclick","proofs","proofsPerSecond","totalMoneyEarned","totalProofs","tierUpgradeCosts[]","upgradeCosts[]","proofsToNextCurr","mathematiciansToNextCurr","resetCurrTracker","proofCurrPerTick","mathematicianCurrPerTick","resetCurr[]","mult[]","proofsToCurrTracker","mathematiciansToNextCurrTracker","buildings[].owned","buildings[].manual","buildings[].moneyCost","buildings[].proofCost"];
+var DECIMAL_FIELDS = ["money","moneyPerSecond","netMoneyPerSecond","moneyPerClick","moneyPerAutoclick","proofs","proofsPerSecond","totalMoneyEarned","totalProofs","tierUpgradeCosts[]","upgradeCosts[]","proofsToNextCurr","mathematiciansToNextCurr","resetCurrTracker","proofCurrPerTick","mathematicianCurrPerTick","resetCurr[]","mult[]","proofsToCurrTracker","mathematiciansToNextCurrTracker","updateInterval","timeMult","buildings[].owned","buildings[].manual","buildings[].moneyCost","buildings[].proofCost"];

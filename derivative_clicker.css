@@ -88,6 +88,20 @@ body {
 	line-height: 70px;
 }
 
+#buyButton {
+	display: inline-block;
+	height: 70px;
+	width: 200px;
+	background-color: #D4DAFC;
+	font-size: 16px;
+	margin-left: 10px;
+	vertical-align: top;
+}
+
+#buyButtonText {
+	line-height: 70px;
+}
+
 #info {
 	display: inline-block;
 	text-align: left;
@@ -164,6 +178,30 @@ body {
 	font-size: 30px;
 	display: inline-block;
 	margin-bottom: 20px;
+}
+
+#mainResetControls {
+	text-align: center;
+	margin: 10px 0px;
+}
+
+#resetMain {
+	display: inline-block;
+	width: 120px;
+	text-align: center;
+	font-size: 16px;
+	padding: 4px 0px;
+	margin-right: 10px;
+}
+
+#autoPrestigeBtn {
+	text-align: center;
+	width: 200px;
+	font-size: 16px;
+	display: inline-block;
+	margin-left: 10px;
+	margin-bottom: 20px;
+	padding: 6px 0px;
 }
 
 #resetTable{
@@ -355,7 +393,7 @@ body {
 body.pastel .button { background-color: #DCD5C8; }
 body.pastel .buttonLit { background-color: #FFD9E8; }
 body.pastel .buttonLit:hover { background-color: #FFAFD2; }
-body.pastel #moneyButton { background-color: #FFD9E8; }
+body.pastel #moneyButton, body.pastel #buyButton { background-color: #FFD9E8; }
 body.pastel #numToBuy, body.pastel #numToBuy2 { background-color: #FFE9F2; }
 
 /* per-tier pastel rainbow for affordable building tiles */
@@ -377,6 +415,8 @@ body.pastel #upgradesTable tr.extra1 .buttonLit { background-color: #D0BFFF; }
 body.pastel #upgradesTable tr.extra1 .buttonLit:hover { background-color: #B197FC; }
 body.pastel #upgradesTable tr.extra2 .buttonLit { background-color: #BFC9FF; }
 body.pastel #upgradesTable tr.extra2 .buttonLit:hover { background-color: #93A5FF; }
+body.pastel #upgradesTable tr.extra3 .buttonLit { background-color: #A8E6CF; }
+body.pastel #upgradesTable tr.extra3 .buttonLit:hover { background-color: #7FD8BE; }
 body.pastel #row8Table .buttonLit, body.pastel #upgradesTable tr.tier8 .buttonLit { background-color: #F3C6FF; }
 body.pastel #row8Table .buttonLit:hover, body.pastel #upgradesTable tr.tier8 .buttonLit:hover { background-color: #E29BFF; }
 body.pastel #row9Table .buttonLit, body.pastel #upgradesTable tr.tier9 .buttonLit { background-color: #E6F5C8; }

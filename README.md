@@ -7,6 +7,9 @@ Github Pages hosted version of Derivative Clicker
 Changelog
 =========
 
+###Version 0.38 (12/16/2026)
+Added an Auto-Buyer upgrade that periodically buys cheapest upgrades and buildings. Prestige section moved to the Inventory tab with an Auto-Prestige toggle.
+
 ###Version 0.37 (12/16/2026)
 Added tier 9 buildings (9th Derivative, Analysis, Global Consortium, Think Tank, Emmy Noether). Tier 9 unlocks on your first tier 7 reset. Tier 7 prestige buyables added, ordered cheapest-first.
 

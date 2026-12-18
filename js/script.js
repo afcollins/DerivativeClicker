@@ -7,6 +7,8 @@ const D = (x) => new Decimal(x);
 
 var player = deepObjCopy(startPlayer);
 
+var uiSuppressed = false;
+
 var isActive = true;
 
 window.onfocus = function(){isActive = true;};
@@ -255,6 +257,8 @@ function wrapDecimalFields(obj){
 		var wrapped = D(value);
 		return isFiniteDecimal(wrapped) ? wrapped : D(0);
 	});
+	if(obj && typeof obj.timeMult !== 'undefined' && (!isFiniteDecimal(D(obj.timeMult)) || D(obj.timeMult).eq(0))) obj.timeMult = D(1);
+	if(obj && typeof obj.updateInterval !== 'undefined' && (!isFiniteDecimal(D(obj.updateInterval)) || D(obj.updateInterval).eq(0))) obj.updateInterval = D(1000);
 	if(obj && Array.isArray(obj.buildings)){
 		for(var i = 0; i < obj.buildings.length; i++){
 			var building = obj.buildings[i];
@@ -354,6 +358,26 @@ function applyPastelClass(){
 	$("body").toggleClass("pastel", player.pastelTiles !== false);
 }
 
+function toggleAutoPrestige(){
+	player.autoPrestige = !player.autoPrestige;
+	syncAutoPrestigeButton();
+}
+
+function syncAutoPrestigeButton(){
+	$("#autoPrestigeBtn").html(player.autoPrestige ? "Auto-Prestige: On" : "Auto-Prestige: Off");
+}
+
+var AUTO_PRESTIGE_MIN_GAIN = D("1e6");
+
+function autoPrestigeCheck(){
+	if(!player.autoPrestige) return;
+	var tier = numTiers;
+	while(tier > 1 && D(player.buildings[4 + 5 * (tier - 1)].owned).lt("7000000000")) tier--;
+	if(!D(player.buildings[4 + 5 * (tier - 1)].owned).gte("7000000000")) return;
+	var gain = (tier == 1) ? D(player.resetCurrTracker) : D(player.resetCurr[tier - 2]).div(player.resetCurrFactor).floor();
+	if(gain.gte(AUTO_PRESTIGE_MIN_GAIN)) reset(tier, true);
+}
+
 function togglePastelTiles(){
 	player.pastelTiles = !(player.pastelTiles !== false);
 	applyPastelClass();
@@ -368,8 +392,8 @@ function setMinTickLength(){
     if(minTickLength == null) return;
     
     player.minTickLength = minTickLength;
-    player.timeMult = 1;
-    while(player.updateInterval * player.timeMult < player.minTickLength) player.timeMult *= 1000 / player.minTickLength;
+    player.timeMult = D(1);
+    while(D(player.updateInterval).times(player.timeMult).lt(player.minTickLength)) player.timeMult = D(player.timeMult).times(1000).div(player.minTickLength);
     $("#minTickLength").html(minTickLength);
 }
 
@@ -378,7 +402,7 @@ function ifMoreDerivs(tier){
 	return "";
 }
 
-function reset(tier) {
+function reset(tier, autoPrestigeFlag) {
 	var index = tier - 1;
 	
 	if(D(player.buildings[4 + 5 * index].owned).lt("7000000000")){
@@ -397,7 +421,7 @@ function reset(tier) {
 				
 		confirmationText += "\n\nYes, I know this looks pretty awful. If you have any ideas on how to restructure the text here I\'m all ears."
 		
-		var confirmation = confirm(confirmationText);
+		var confirmation = autoPrestigeFlag ? true : confirm(confirmationText);
 		
 		if(confirmation === true){
 			player.numResets[index]++;
@@ -471,7 +495,7 @@ var infiniTemplate = _.template($("#infiniTemplate").html());
 function updateMoney() {
 	var newMoneyTable = moneyTableTemplate({money: displayNum(player.money, true), moneyPerSecond: displayNum(player.moneyPerSecond, true), netMoneyPerSecond: displayNum(player.netMoneyPerSecond, true), 
 											proofs: displayNum(player.proofs, false), proofsPerSecond: displayNum(player.proofsPerSecond, false), moneyPerClick: displayNum(D(player.moneyPerClick).times(player.clickPower), true),
-											tickLength: parseFloat(player.updateInterval * player.timeMult).toFixed(0), timeMult: displayNum(player.timeMult, true), moneyPerAutoclick: displayNum(player.moneyPerAutoclick, true)});
+											tickLength: D(player.updateInterval).times(player.timeMult).round().toString(), timeMult: displayNum(player.timeMult, true), moneyPerAutoclick: displayNum(player.moneyPerAutoclick, true)});
 
 	$("#info").html(newMoneyTable);
 }
@@ -618,6 +642,7 @@ function updateAchievements(){
 }
 
 function updatePrestige(){
+	syncAutoPrestigeButton();
 	var newPrestige = prestigeTemplate({tier1Resets: player.numResets[0], tier1ResetCurr: displayNum(player.resetCurr[0], false), tier1GlobalMult: displayNum(globalMult[0], false), tier1CurrTracker: displayNum(player.resetCurrTracker, false),
 										tier2Resets: player.numResets[1], tier2ResetCurr: displayNum(player.resetCurr[1], false), tier2GlobalMult: displayNum(globalMult[1], false), tier2CurrTracker: displayNum(D(player.resetCurr[0]).div(player.resetCurrFactor).floor(), false),
 										tier3Resets: player.numResets[2], tier3ResetCurr: displayNum(player.resetCurr[2], false), tier3GlobalMult: displayNum(globalMult[2], false), tier3CurrTracker: displayNum(D(player.resetCurr[1]).div(player.resetCurrFactor).floor(), false),
@@ -754,7 +779,7 @@ function updateUpgrades(){
 										tier8UpgradeCost: displayNum(player.tierUpgradeCosts[7], true), tier8UpgradeOwned: displayNum(player.tierUpgrades[7], false), tier8Mult: displayNum(trunc2(player.mult[7]), false),
 										tier9UpgradeCost: displayNum(player.tierUpgradeCosts[8], true), tier9UpgradeOwned: displayNum(player.tierUpgrades[8], false), tier9Mult: displayNum(trunc2(player.mult[8]), false),
 										autoclickerCost: displayNum(player.upgradeCosts[0], true), autoclickerOwned: displayNum(player.upgrades[0], false), autoclickInterval: player.autoclickInterval,
-										manualClickBoosterCost: displayNum(player.upgradeCosts[1], true), manualClickBoosterOwned: displayNum(player.upgrades[1], false), clickPower: displayNum(player.clickPower, false)});
+										manualClickBoosterCost: displayNum(player.upgradeCosts[1], true), manualClickBoosterOwned: displayNum(player.upgrades[1], false), autoBuyerCost: displayNum(player.upgradeCosts[2], true), autoBuyerOwned: displayNum(player.upgrades[2], false), clickPower: displayNum(player.clickPower, false)});
 	
 	renderUpgradesInto("#upgrades", newUpgrades);
 	renderUpgradesInto("#inventoryUpgrades", newUpgrades);
@@ -786,7 +811,7 @@ function renderUpgradesInto(containerSel, newUpgrades){
     			buttonList[i].className = "buttonLit";
     		}
     	}
-    	for(var i = 0; i < 2; i++){
+    	for(var i = 0; i < 3; i++){
     		if(D(player.money).lt(player.upgradeCosts[i])){
     			buttonList[i + numTiers].className = "button";
     		}
@@ -805,7 +830,7 @@ function renderUpgradesInto(containerSel, newUpgrades){
                 buttonList[i].className = "buttonLit";
             }
         }
-        for(var i = 0; i < 2; i++){
+        for(var i = 0; i < 3; i++){
             var cost = calcTotalPrice(player.upgradeCosts[i], upgradeCostFactor[i], player.numToBuy);
             if(D(player.money).lt(cost)){
                 buttonList[i + numTiers].className = "button";
@@ -994,6 +1019,17 @@ $(document).ready(function(){
 
 //function to buy buildings: onclick events
 
+function buyCheapestAll(){
+	uiSuppressed = true;
+	buyNextUpgrade();
+	var sorted = player.buildings.slice().sort(buildingCostCompare);
+	for(var i = 0; i < sorted.length; i++){
+		buyBuilding(player.buildings.indexOf(sorted[i]));
+	}
+	uiSuppressed = false;
+	updateAll();
+}
+
 function buyNextInColumn(col){
 	var column = [];
 	for(var t = 0; t < numTiers; t++) column.push(player.buildings[t * 5 + col]);
@@ -1072,8 +1108,7 @@ function buyBuilding(index){
 				break;
 		}
 	}
-	updateMoney();
-	updateInventory();
+	if(!uiSuppressed){ updateMoney(); updateInventory(); }
 }			
   
 //function to buy upgrades: onclick events
@@ -1097,8 +1132,7 @@ function buyTierUpgrade(index){
 		player.tierUpgradeCosts[index] = D(player.tierUpgradeCosts[index]).times(D(1000).pow(numToBuy));
 		calcMult(index + 1);
 		
-		updateUpgrades();
-		updateMoney();
+		if(!uiSuppressed){ updateUpgrades(); updateMoney(); }
 	}
 }
 
@@ -1121,8 +1155,7 @@ function buyUpgrade(index) {
 
 		if (index == 1)	player.clickPower += numToBuy;
 
-		updateUpgrades();
-		updateMoney();
+		if(!uiSuppressed){ updateUpgrades(); updateMoney(); }
 	}
 }
 
@@ -1200,6 +1233,11 @@ function buyCurrBuyable(index) {
 	updateResetCurrBuyables();
 }
 
+function tickDelayMs(){
+	var delay = D(player.updateInterval).times(player.timeMult).toNumber();
+	return isFinite(delay) ? Math.max(0, Math.min(delay, 2147483647)) : 0;
+}
+
 var update = function(){
 	// update.count makes stuff happen every 3 ticks
 	if(typeof update.count == 'undefined'){
@@ -1246,6 +1284,10 @@ var update = function(){
 		//does stuff every autoclickInterval ticks
 		if(update.count2 >= player.autoclickInterval){
 			moneyButtonClick(player.upgrades[0] * Math.floor(update.count2 / player.autoclickInterval));
+			if(player.upgrades[2] > 0){
+				var autoSweeps = Math.min(player.upgrades[2], 10);
+				for(var s = 0; s < autoSweeps; s++) buyCheapestAll();
+			}
 			update.count2 = update.count2 % player.autoclickInterval;
 		}
 		
@@ -1263,10 +1305,15 @@ var update = function(){
 			var proofTracker = player.proofsToCurrTracker;
 			var proofInside = D(player.proofsToNextCurr).neg().div(D(10000000).div(7)).plus(D(10).plus(proofTracker).pow(7));
 			var proofCurrToGain = proofInside.pow(D(1).div(7)).ceil().minus(10).minus(proofTracker);
-			player.proofsToNextCurr = D(player.proofsToNextCurr).plus(D(10000000).div(7).times(D(10).plus(proofCurrToGain).plus(proofTracker).pow(7).minus(D(9).plus(proofTracker).pow(7))));
-			player.resetCurrTracker = D(player.resetCurrTracker).plus(proofCurrToGain);
-			player.proofCurrPerTick = D(player.proofCurrPerTick).plus(proofCurrToGain.div(player.timeMult));
-			player.proofsToCurrTracker = D(player.proofsToCurrTracker).plus(proofCurrToGain);
+			if(proofCurrToGain.lte(0)){
+				player.proofsToNextCurr = D(0);
+			}
+			else{
+				player.proofsToNextCurr = D(player.proofsToNextCurr).plus(D(10000000).div(7).times(D(10).plus(proofCurrToGain).plus(proofTracker).pow(7).minus(D(9).plus(proofTracker).pow(7))));
+				player.resetCurrTracker = D(player.resetCurrTracker).plus(proofCurrToGain);
+				player.proofCurrPerTick = D(player.proofCurrPerTick).plus(proofCurrToGain.div(player.timeMult));
+				player.proofsToCurrTracker = D(player.proofsToCurrTracker).plus(proofCurrToGain);
+			}
 		}
 
 		if(!isFiniteDecimal(D(player.mathematiciansToNextCurr))) player.mathematiciansToNextCurr = D(0);
@@ -1282,10 +1329,15 @@ var update = function(){
 			var mathTracker = player.mathematiciansToNextCurrTracker;
 			var mathInside = D(player.mathematiciansToNextCurr).neg().div(1000).plus(D(10).plus(mathTracker).pow(7));
 			var mathCurrToGain = mathInside.pow(D(1).div(7)).ceil().minus(10).minus(mathTracker);
-			player.mathematiciansToNextCurr = D(player.mathematiciansToNextCurr).plus(D(1000).times(D(10).plus(mathCurrToGain).plus(mathTracker).pow(7).minus(D(9).plus(mathTracker).pow(7))));
-			player.resetCurrTracker = D(player.resetCurrTracker).plus(mathCurrToGain);
-			player.mathematiciansToNextCurrTracker = D(player.mathematiciansToNextCurrTracker).plus(mathCurrToGain);
-			player.mathematicianCurrPerTick = D(player.mathematicianCurrPerTick).plus(mathCurrToGain.div(player.timeMult));
+			if(mathCurrToGain.lte(0)){
+				player.mathematiciansToNextCurr = D(0);
+			}
+			else{
+				player.mathematiciansToNextCurr = D(player.mathematiciansToNextCurr).plus(D(1000).times(D(10).plus(mathCurrToGain).plus(mathTracker).pow(7).minus(D(9).plus(mathTracker).pow(7))));
+				player.resetCurrTracker = D(player.resetCurrTracker).plus(mathCurrToGain);
+				player.mathematiciansToNextCurrTracker = D(player.mathematiciansToNextCurrTracker).plus(mathCurrToGain);
+				player.mathematicianCurrPerTick = D(player.mathematicianCurrPerTick).plus(mathCurrToGain.div(player.timeMult));
+			}
 		}
 		
 		//recalculates money/proofs per tick
@@ -1295,16 +1347,18 @@ var update = function(){
 		player.netMoneyPerSecond = D(player.moneyPerSecond).minus(D(player.proofsPerSecond).times(player.costPerProof));
 		player.moneyPerAutoclick = D(player.upgrades[0]).times(player.moneyPerClick);
 		
-		update.count += player.timeMult;
-		update.count2 += player.timeMult;
-		player.totalTicks += player.timeMult;
+		update.count += D(player.timeMult).toNumber();
+		update.count2 += D(player.timeMult).toNumber();
+		player.totalTicks += D(player.timeMult).toNumber();
 		
-		player.updateInterval = 1000 * Math.pow(0.98, D(player.buildings[4].owned).times(player.mult[0]).times(globalMult[0]).plus(1).log10() * Math.LN10);
+		player.updateInterval = D(1000).times(D("0.98").pow(D(player.buildings[4].owned).times(player.mult[0]).times(globalMult[0]).plus(1).log10() * Math.LN10)).max(D("1e-6"));
 		
 		//updateResetCurrBuyables fixes minimization by running until the interval tracker is less than 0 if the thing isn't active
-		if(!isActive) update.intervalTracker -= player.updateInterval * player.timeMult;
+		if(!isActive) update.intervalTracker -= D(player.updateInterval).times(player.timeMult).toNumber();
 		
-	}while(!isActive && update.intervalTracker > 0 && elapsedTime > player.updateInterval);
+	}while(!isActive && update.intervalTracker > 0 && D(elapsedTime).gt(player.updateInterval));
+	
+	autoPrestigeCheck();
 	
 	//checks active tab, updates appropriate things
 	var activeTab = $("#tabs").tabs("option", "active");
@@ -1331,12 +1385,12 @@ var update = function(){
 	
 	update.before = new Date();
 	
-	while(player.updateInterval * player.timeMult < player.minTickLength) player.timeMult *= 1000 / player.minTickLength; //sets up time multiplier if game's ticking too fast
+	while(D(player.updateInterval).times(player.timeMult).lt(player.minTickLength)) player.timeMult = D(player.timeMult).times(1000).div(player.minTickLength); //sets up time multiplier if game's ticking too fast
 	
-	setTimeout(update, player.updateInterval * player.timeMult);
+	setTimeout(update, tickDelayMs());
 }
 //stuff that happens each tick
-setTimeout(update, player.updateInterval * player.timeMult);
+setTimeout(update, tickDelayMs());
 
 setInterval(save, 60000);
 

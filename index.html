@@ -37,6 +37,7 @@
 		<div id="infoContainer">
 			<div class="button" id="moneyButton"><h3 id="moneyButtonText">Click to gain money</h3></div>
 			<div id="info"></div>
+			<div class="button" id="buyButton" onmousedown="buyCheapestAll()"><h3 id="buyButtonText">Buy</h3></div>
 		</div>
 		<!--INFO TABLE-->
 		<script type="text/template" id="moneyTableTemplate">
@@ -105,9 +106,25 @@
 				</div>
 				<div id="inventoryUpgrades"></div>
 			</div>
+				<div id="mainResetControls">
+					<div class="buttonLit" id="resetMain" onmousedown="reset(JSON.parse($(&quot;#resetTierMain&quot;).val()))">Reset</div>
+					Reset to gain various bonuses. Choose tier:
+					<select id="resetTierMain">
+						<option value="1">Tier 1</option>
+						<option value="2">Tier 2</option>
+						<option value="3">Tier 3</option>
+						<option value="4">Tier 4</option>
+						<option value="5">Tier 5</option>
+						<option value="6">Tier 6</option>
+						<option value="7">Tier 7</option>
+						<option value="8">Tier 8</option>
+						<option value="9">Tier 9</option>
+					</select>
+				</div>
 				<div id="numToBuyContainer"><p>Enter number to buy at once(currently <span id="currentNumToBuy" class="strong"></span>): <input type="number" id="numToBuy"><span class="buttonLit submitNumToBuy" onclick="getNumToBuy($('#numToBuy').val())">Submit</span></p>
 				<p>Or, <span class="buttonLit submitNumToBuy" onclick="getNumToBuy(-1)">Buy Maximum</span></p>
 				</div>
+			
 			</div>
 			<script type="text/template" id="inventoryTemplate">
 				<table id="inventoryTable">
@@ -579,6 +596,17 @@
 							Increases power of manual clicks by 1. <span class="strong">Current power: <%= clickPower %></span>
 						</td>
 					</tr>
+					<tr class="extra3">
+						<td id="autoBuyer" class="button" onmousedown="buyUpgrade(2)">
+							<h3>Auto-Buyer<% if(compactTiles){ %> ×<%= autoBuyerOwned %><% } %></h3>
+							<p>Costs: $<%= autoBuyerCost %>.</p>
+							<% if(!compactTiles){ %><p>Owned: <%= autoBuyerOwned %></p><% } %>
+						</td>
+						<td class="spacer"></td>
+						<td>
+							Automatically buys cheapest upgrades and buildings every autoclick interval (one sweep per Auto-Buyer, max 10).
+						</td>
+					</tr>
 				</table>							
 			</script>
 			<!-- End Upgrades Tab -->
@@ -687,6 +715,7 @@
 			<!-- End Stats Tab -->
 			<div id="prestigeContainer">
 				<div class="buttonLit" id="reset" onmousedown="reset(JSON.parse($(&quot;#resetTier&quot;).val()))">Reset</div>
+				<div class="buttonLit" id="autoPrestigeBtn" onmousedown="toggleAutoPrestige()">Auto-Prestige: Off</div>
 				Reset to gain various bonuses. Choose tier:
 				<select id="resetTier">
 					<option value="1">Tier 1</option>
