@@ -185,6 +185,10 @@ body {
 	margin: 10px 0px;
 }
 
+#resetGainMain {
+	margin-left: 10px;
+}
+
 #resetMain {
 	display: inline-block;
 	width: 120px;

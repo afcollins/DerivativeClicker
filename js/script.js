@@ -363,6 +363,10 @@ function toggleAutoPrestige(){
 	syncAutoPrestigeButton();
 }
 
+function syncMainResetGain(){
+	$("#resetGainMain").html("Tier 1 currency to gain: " + displayNum(player.resetCurrTracker, false));
+}
+
 function syncAutoPrestigeButton(){
 	$("#autoPrestigeBtn").html(player.autoPrestige ? "Auto-Prestige: On" : "Auto-Prestige: Off");
 }
@@ -643,6 +647,7 @@ function updateAchievements(){
 
 function updatePrestige(){
 	syncAutoPrestigeButton();
+	syncMainResetGain();
 	var newPrestige = prestigeTemplate({tier1Resets: player.numResets[0], tier1ResetCurr: displayNum(player.resetCurr[0], false), tier1GlobalMult: displayNum(globalMult[0], false), tier1CurrTracker: displayNum(player.resetCurrTracker, false),
 										tier2Resets: player.numResets[1], tier2ResetCurr: displayNum(player.resetCurr[1], false), tier2GlobalMult: displayNum(globalMult[1], false), tier2CurrTracker: displayNum(D(player.resetCurr[0]).div(player.resetCurrFactor).floor(), false),
 										tier3Resets: player.numResets[2], tier3ResetCurr: displayNum(player.resetCurr[2], false), tier3GlobalMult: displayNum(globalMult[2], false), tier3CurrTracker: displayNum(D(player.resetCurr[1]).div(player.resetCurrFactor).floor(), false),
@@ -1366,6 +1371,7 @@ var update = function(){
 		case 0:
 			updateInventory();
 			updateUpgrades();
+			syncMainResetGain();
 			break;
 			
 		case 1:
