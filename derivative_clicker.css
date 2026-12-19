@@ -70,8 +70,19 @@ body {
 	margin-left: auto;
 	margin-right: auto;
 	text-align: center;
-	height: 70px;
+	height: auto;
 	margin-bottom: 10px;
+}
+
+#topButtonRow {
+	margin-bottom: 10px;
+	font-size: 0;
+	line-height: 0;
+}
+
+#topButtonRow .button {
+	margin-left: 5px;
+	margin-right: 5px;
 }
 
 #moneyButton {
