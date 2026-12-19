@@ -497,6 +497,7 @@ var infiniTemplate = _.template($("#infiniTemplate").html());
 
 //functions that update stuff onscreen
 function updateMoney() {
+	syncMainResetGain();
 	var newMoneyTable = moneyTableTemplate({money: displayNum(player.money, true), moneyPerSecond: displayNum(player.moneyPerSecond, true), netMoneyPerSecond: displayNum(player.netMoneyPerSecond, true), 
 											proofs: displayNum(player.proofs, false), proofsPerSecond: displayNum(player.proofsPerSecond, false), moneyPerClick: displayNum(D(player.moneyPerClick).times(player.clickPower), true),
 											tickLength: D(player.updateInterval).times(player.timeMult).round().toString(), timeMult: displayNum(player.timeMult, true), moneyPerAutoclick: displayNum(player.moneyPerAutoclick, true)});
@@ -784,10 +785,17 @@ function updateUpgrades(){
 										tier8UpgradeCost: displayNum(player.tierUpgradeCosts[7], true), tier8UpgradeOwned: displayNum(player.tierUpgrades[7], false), tier8Mult: displayNum(trunc2(player.mult[7]), false),
 										tier9UpgradeCost: displayNum(player.tierUpgradeCosts[8], true), tier9UpgradeOwned: displayNum(player.tierUpgrades[8], false), tier9Mult: displayNum(trunc2(player.mult[8]), false),
 										autoclickerCost: displayNum(player.upgradeCosts[0], true), autoclickerOwned: displayNum(player.upgrades[0], false), autoclickInterval: player.autoclickInterval,
-										manualClickBoosterCost: displayNum(player.upgradeCosts[1], true), manualClickBoosterOwned: displayNum(player.upgrades[1], false), autoBuyerCost: displayNum(player.upgradeCosts[2], true), autoBuyerOwned: displayNum(player.upgrades[2], false), clickPower: displayNum(player.clickPower, false)});
+										manualClickBoosterCost: displayNum(player.upgradeCosts[1], true), manualClickBoosterOwned: displayNum(player.upgrades[1], false), clickPower: displayNum(player.clickPower, false)});
 	
 	renderUpgradesInto("#upgrades", newUpgrades);
 	renderUpgradesInto("#inventoryUpgrades", newUpgrades);
+}
+
+function syncAutoBuyerButton(){
+	var cost = (player.numToBuy == "Max") ? player.upgradeCosts[2] : calcTotalPrice(player.upgradeCosts[2], upgradeCostFactor[2], player.numToBuy);
+	$("#autoBuyerButton").removeClass("buttonLit").addClass(D(player.money).gte(D(cost)) ? "buttonLit" : "button");
+	$("#autoBuyerOwnedTop").html(player.upgrades[2]);
+	$("#autoBuyerCostTop").html("Costs: $" + displayNum(player.upgradeCosts[2], true));
 }
 
 function renderUpgradesInto(containerSel, newUpgrades){
@@ -816,7 +824,7 @@ function renderUpgradesInto(containerSel, newUpgrades){
     			buttonList[i].className = "buttonLit";
     		}
     	}
-    	for(var i = 0; i < 3; i++){
+    	for(var i = 0; i < 2; i++){
     		if(D(player.money).lt(player.upgradeCosts[i])){
     			buttonList[i + numTiers].className = "button";
     		}
@@ -835,7 +843,7 @@ function renderUpgradesInto(containerSel, newUpgrades){
                 buttonList[i].className = "buttonLit";
             }
         }
-        for(var i = 0; i < 3; i++){
+        for(var i = 0; i < 2; i++){
             var cost = calcTotalPrice(player.upgradeCosts[i], upgradeCostFactor[i], player.numToBuy);
             if(D(player.money).lt(cost)){
                 buttonList[i + numTiers].className = "button";
@@ -845,6 +853,7 @@ function renderUpgradesInto(containerSel, newUpgrades){
             }
         }
     }
+	syncAutoBuyerButton();
 }
 
 function updateInfini(){
@@ -981,7 +990,7 @@ function versionControl(ifImport){
 
 //things that run on startup: moneybutton initialization, tabs, initial DOM updates, load save
 $(document).ready(function(){
-	$("#tabs").tabs({show:{effect: "slideDown"}}, {hide:{effect: "slideUp"}});
+	$("#tabs").tabs();
   
 	if(localStorage.getItem("playerStored") != null) load();
 	if(typeof enableChart == 'undefined') enableChart = true;

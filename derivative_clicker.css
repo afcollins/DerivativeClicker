@@ -102,6 +102,27 @@ body {
 	line-height: 70px;
 }
 
+#autoBuyerButton {
+	display: inline-block;
+	height: 70px;
+	width: 200px;
+	font-size: 16px;
+	margin-left: 10px;
+	vertical-align: top;
+	text-align: center;
+}
+
+#autoBuyerButtonText {
+	line-height: 35px;
+	margin: 0px;
+}
+
+#autoBuyerCostTop {
+	margin: 0px;
+	font-size: 12px;
+	line-height: 18px;
+}
+
 #info {
 	display: inline-block;
 	text-align: left;
@@ -419,8 +440,8 @@ body.pastel #upgradesTable tr.extra1 .buttonLit { background-color: #D0BFFF; }
 body.pastel #upgradesTable tr.extra1 .buttonLit:hover { background-color: #B197FC; }
 body.pastel #upgradesTable tr.extra2 .buttonLit { background-color: #BFC9FF; }
 body.pastel #upgradesTable tr.extra2 .buttonLit:hover { background-color: #93A5FF; }
-body.pastel #upgradesTable tr.extra3 .buttonLit { background-color: #A8E6CF; }
-body.pastel #upgradesTable tr.extra3 .buttonLit:hover { background-color: #7FD8BE; }
+body.pastel #autoBuyerButton.buttonLit { background-color: #A8E6CF; }
+body.pastel #autoBuyerButton.buttonLit:hover { background-color: #7FD8BE; }
 body.pastel #row8Table .buttonLit, body.pastel #upgradesTable tr.tier8 .buttonLit { background-color: #F3C6FF; }
 body.pastel #row8Table .buttonLit:hover, body.pastel #upgradesTable tr.tier8 .buttonLit:hover { background-color: #E29BFF; }
 body.pastel #row9Table .buttonLit, body.pastel #upgradesTable tr.tier9 .buttonLit { background-color: #E6F5C8; }
