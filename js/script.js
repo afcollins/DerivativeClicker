@@ -257,6 +257,8 @@ function wrapDecimalFields(obj){
 		var wrapped = D(value);
 		return isFiniteDecimal(wrapped) ? wrapped : D(0);
 	});
+	if(obj && typeof obj.proofsToCurrTracker !== 'undefined') obj.proofsToCurrTracker = D(obj.proofsToCurrTracker).min(D("1e6"));
+	if(obj && typeof obj.mathematiciansToNextCurrTracker !== 'undefined') obj.mathematiciansToNextCurrTracker = D(obj.mathematiciansToNextCurrTracker).min(D("1e6"));
 	if(obj && typeof obj.timeMult !== 'undefined' && (!isFiniteDecimal(D(obj.timeMult)) || D(obj.timeMult).eq(0))) obj.timeMult = D(1);
 	if(obj && typeof obj.updateInterval !== 'undefined' && (!isFiniteDecimal(D(obj.updateInterval)) || D(obj.updateInterval).eq(0))) obj.updateInterval = D(1000);
 	if(obj && Array.isArray(obj.buildings)){
@@ -1320,7 +1322,14 @@ var update = function(){
 			var proofInside = D(player.proofsToNextCurr).neg().div(D(10000000).div(7)).plus(D(10).plus(proofTracker).pow(7));
 			var proofCurrToGain = proofInside.pow(D(1).div(7)).ceil().minus(10).minus(proofTracker);
 			if(proofCurrToGain.lte(0)){
-				player.proofsToNextCurr = D(0);
+				var proofStepCost = D(10000000).times(D(10).plus(proofTracker).pow(6));
+				var proofRatioGain = D(player.proofsToNextCurr).neg().div(proofStepCost).floor();
+				if(proofRatioGain.gt(0)){
+					player.proofsToNextCurr = D(player.proofsToNextCurr).plus(proofRatioGain.times(proofStepCost));
+					player.resetCurrTracker = D(player.resetCurrTracker).plus(proofRatioGain);
+					player.proofCurrPerTick = D(player.proofCurrPerTick).plus(proofRatioGain.div(player.timeMult));
+					player.proofsToCurrTracker = D(player.proofsToCurrTracker).plus(proofRatioGain);
+				}
 			}
 			else{
 				player.proofsToNextCurr = D(player.proofsToNextCurr).plus(D(10000000).div(7).times(D(10).plus(proofCurrToGain).plus(proofTracker).pow(7).minus(D(9).plus(proofTracker).pow(7))));
@@ -1344,7 +1353,14 @@ var update = function(){
 			var mathInside = D(player.mathematiciansToNextCurr).neg().div(1000).plus(D(10).plus(mathTracker).pow(7));
 			var mathCurrToGain = mathInside.pow(D(1).div(7)).ceil().minus(10).minus(mathTracker);
 			if(mathCurrToGain.lte(0)){
-				player.mathematiciansToNextCurr = D(0);
+				var mathStepCost = D(7000).times(D(10).plus(mathTracker).pow(6));
+				var mathRatioGain = D(player.mathematiciansToNextCurr).neg().div(mathStepCost).floor();
+				if(mathRatioGain.gt(0)){
+					player.mathematiciansToNextCurr = D(player.mathematiciansToNextCurr).plus(mathRatioGain.times(mathStepCost));
+					player.resetCurrTracker = D(player.resetCurrTracker).plus(mathRatioGain);
+					player.mathematiciansToNextCurrTracker = D(player.mathematiciansToNextCurrTracker).plus(mathRatioGain);
+					player.mathematicianCurrPerTick = D(player.mathematicianCurrPerTick).plus(mathRatioGain.div(player.timeMult));
+				}
 			}
 			else{
 				player.mathematiciansToNextCurr = D(player.mathematiciansToNextCurr).plus(D(1000).times(D(10).plus(mathCurrToGain).plus(mathTracker).pow(7).minus(D(9).plus(mathTracker).pow(7))));
