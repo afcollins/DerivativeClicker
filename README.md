@@ -7,6 +7,9 @@ Github Pages hosted version of Derivative Clicker
 Changelog
 =========
 
+###Version 0.39 (12/19/2026)
+Fixed stalls after system sleep by catching up in small batches and reliably restoring the game timer on focus and page resume.
+
 ###Version 0.38 (12/16/2026)
 Added an Auto-Buyer upgrade that periodically buys cheapest upgrades and buildings. Prestige section moved to the Inventory tab with an Auto-Prestige toggle.
 

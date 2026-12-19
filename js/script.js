@@ -9,11 +9,6 @@ var player = deepObjCopy(startPlayer);
 
 var uiSuppressed = false;
 
-var isActive = true;
-
-window.onfocus = function(){isActive = true;};
-window.onblur = function(){isActive=false;};
-
 //functions that add to variables
 function addMoney(money) {
 	player.money = D(player.money).plus(D(money));
@@ -1254,6 +1249,29 @@ function tickDelayMs(){
 	return isFinite(delay) ? Math.max(0, Math.min(delay, 2147483647)) : 0;
 }
 
+var updateTimeout = null;
+var MAX_CATCHUP_TICKS_PER_UPDATE = 100;
+var MAX_CATCHUP_TIME_MS = 25;
+
+function scheduleUpdate(delay){
+	if(updateTimeout !== null) clearTimeout(updateTimeout);
+	updateTimeout = setTimeout(function(){
+		updateTimeout = null;
+		update();
+	}, Math.max(0, delay));
+}
+
+function msUntilNextUpdate(){
+	if(typeof update.before == 'undefined') return tickDelayMs();
+	var elapsedTime = Math.max(0, new Date().getTime() - update.before);
+	return Math.max(0, tickDelayMs() - update.intervalTracker - elapsedTime);
+}
+
+function resumeUpdate(){
+	// Browsers may discard timers while asleep or holding a page in the back/forward cache.
+	scheduleUpdate(msUntilNextUpdate());
+}
+
 var update = function(){
 	// update.count makes stuff happen every 3 ticks
 	if(typeof update.count == 'undefined'){
@@ -1263,18 +1281,20 @@ var update = function(){
 	if(typeof update.count2 == 'undefined'){
 		update.count2 = 0;
 	}
-	//intervalTracker fixes window minimization issues
+	// Track real elapsed time so throttled timers and system sleep do not lose ticks.
 	if(typeof update.intervalTracker == 'undefined'){
 		update.intervalTracker = 0;
 	}
 	if(typeof update.before == 'undefined'){
-		update.before = new Date();
+		update.before = new Date().getTime();
 	}
 	
-	var now = new Date();
-	var elapsedTime = now.getTime() - update.before.getTime();
-	
-	update.intervalTracker += isActive ? 0 : elapsedTime;
+	var now = new Date().getTime();
+	var elapsedTime = Math.max(0, now - update.before);
+	update.before = now;
+	update.intervalTracker += elapsedTime;
+	var catchupStart = now;
+	var ticksThisUpdate = 0;
 	
 	do{
 		//adds money
@@ -1383,10 +1403,13 @@ var update = function(){
 		
 		player.updateInterval = D(1000).times(D("0.98").pow(D(player.buildings[4].owned).times(player.mult[0]).times(globalMult[0]).plus(1).log10() * Math.LN10)).max(D("1e-6"));
 		
-		//updateResetCurrBuyables fixes minimization by running until the interval tracker is less than 0 if the thing isn't active
-		if(!isActive) update.intervalTracker -= D(player.updateInterval).times(player.timeMult).toNumber();
+		update.intervalTracker = Math.max(0, update.intervalTracker - tickDelayMs());
+		ticksThisUpdate++;
 		
-	}while(!isActive && update.intervalTracker > 0 && D(elapsedTime).gt(player.updateInterval));
+	// Never simulate a long sleep in one synchronous turn; remaining ticks carry over.
+	}while(update.intervalTracker >= tickDelayMs() &&
+		ticksThisUpdate < MAX_CATCHUP_TICKS_PER_UPDATE &&
+		new Date().getTime() - catchupStart < MAX_CATCHUP_TIME_MS);
 	
 	autoPrestigeCheck();
 	
@@ -1414,14 +1437,20 @@ var update = function(){
 	}
 	updateMoney();
 	
-	update.before = new Date();
-	
 	while(D(player.updateInterval).times(player.timeMult).lt(player.minTickLength)) player.timeMult = D(player.timeMult).times(1000).div(player.minTickLength); //sets up time multiplier if game's ticking too fast
 	
-	setTimeout(update, tickDelayMs());
+	scheduleUpdate(msUntilNextUpdate());
 }
 //stuff that happens each tick
-setTimeout(update, tickDelayMs());
+scheduleUpdate(tickDelayMs());
+
+window.addEventListener("focus", resumeUpdate);
+window.addEventListener("pageshow", function(event){
+	if(event.persisted) resumeUpdate();
+});
+document.addEventListener("visibilitychange", function(){
+	if(!document.hidden) resumeUpdate();
+});
 
 setInterval(save, 60000);
 

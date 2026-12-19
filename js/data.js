@@ -198,7 +198,7 @@ var infiniResetPlayer = {
 	resetCurr: [new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0), new Decimal(0)]
 }
 
-var versionNum = 0.38;
+var versionNum = 0.39;
 
 //these variables hold constants between plays
 var upgradeCostFactor = [1.5, 100, 10];
