@@ -1,5 +1,8 @@
 Changelog:
 
+Version 0.40 (12/20/2026)
+Added tier 10 buildings (10th Derivative, Set Theory, World University, Innovation Lab, Maryam Mirzakhani). Tier 10 unlocks at $1e41000 and 1e40961 proofs. Tier 10 buildings feed tier 9, making the Tier 9 prestige reset reachable; a Tier 10 prestige option will come with tier 11 buildings. See ADDING_A_TIER.md for the procedure used.
+
 Version 0.39 (12/19/2026)
 Fixed stalls after system sleep by catching up in small batches and reliably restoring the game timer on focus and page resume.
 

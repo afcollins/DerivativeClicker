@@ -122,6 +122,7 @@
 				<div id="row7"></div>
 				<div id="row8"></div>
 				<div id="row9"></div>
+				<div id="row10"></div>
 				</div>
 				<div id="inventoryUpgrades"></div>
 			</div>
@@ -465,6 +466,41 @@
 					</tr>
 				</table>
 			</script>
+			<script type="text/template" id="row10Template">
+				<table id="row10Table">
+					<tr>
+						<td id="deriv10" class="button" onmousedown="buyBuilding(45)">
+							<h3>10th Derivative<% if(compactTiles){ %> ×<%= deriv10Owned %> (<%= deriv10Manual %>)<% } %></h3>
+							<p><% if(!compactTiles){ %><%= deriv10Power %> 9th derivative/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= deriv10MoneyCost %> and <%= deriv10ProofCost %> proofs</p>
+							<% if(!compactTiles){ %><p>Owned: <%= deriv10Owned %> (<%= deriv10Manual %>)</p><% } %>
+						</td>
+						<td class="spacer"></td>
+						<td id="setTheory" class="button" onmousedown="buyBuilding(46)">
+							<h3>Set Theory<% if(compactTiles){ %> ×<%= setTheoryOwned %> (<%= setTheoryManual %>)<% } %></h3>
+							<p><% if(!compactTiles){ %><%= setTheoryPower %> analysis/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= setTheoryCost %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= setTheoryOwned %> (<%= setTheoryManual %>)</p><% } %>
+						</td>
+						<td class="spacer"></td>
+						<td id="worldUniversity" class="button" onmousedown="buyBuilding(47)">
+							<h3>World University<% if(compactTiles){ %> ×<%= worldUniversityOwned %> (<%= worldUniversityManual %>)<% } %></h3>
+							<p><% if(!compactTiles){ %><%= worldUniversityPower %> global consortiums/<%= buildingPeriod %> ticks:<br />costs<% } %> <%= worldUniversityCost %> proofs</p>
+							<% if(!compactTiles){ %><p>Owned: <%= worldUniversityOwned %> (<%= worldUniversityManual %>)</p><% } %>
+						</td>
+						<td class="spacer"></td>
+						<td id="innovationLab" class="button" onmousedown="buyBuilding(48)">
+							<h3>Innovation Lab<% if(compactTiles){ %> ×<%= innovationLabOwned %> (<%= innovationLabManual %>)<% } %></h3>
+							<p><% if(!compactTiles){ %><%= innovationLabPower %> think tanks/<%= clicksToGain %> clicks:<br />costs<% } %> $<%= innovationLabCost %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= innovationLabOwned %> (<%= innovationLabManual %>)</p><% } %>
+						</td>
+						<td class="spacer"></td>
+						<td id="mirzakhani" class="button" onmousedown="buyBuilding(49)">
+							<h3>Maryam Mirzakhani<% if(compactTiles){ %> ×<%= mirzakhaniOwned %> (<%= mirzakhaniManual %>)<% } %></h3>
+							<p><% if(!compactTiles){ %><%= mirzakhaniPower %> Emmy Noether/<%= buildingPeriod %> ticks:<br />costs<% } %> $<%= mirzakhaniCost %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= mirzakhaniOwned %> (<%= mirzakhaniManual %>)</p><% } %>
+						</td>
+					</tr>
+				</table>
+			</script>
 			<!-- End Inventory Tab -->
 			<!-- Begin Upgrades Tab -->
 			<div id="upgradesContainer">
@@ -576,6 +612,17 @@
 						<td class="spacer"></td>
 						<td id="ifUnlocked9">
 							Boosts all 9th tier buildings by 10% per 9th tier building manually bought, each. <span class="strong">Current 9th tier multiplier: <%= tier9Mult %></span>
+						</td>
+					</tr>
+					<tr id="tier10UpgradeRow" class="tier10">
+						<td id="tier10Upgrade" class="button" onmousedown="buyTierUpgrade(9)">
+							<h3>Upgrade 10th Tier<% if(compactTiles){ %> ×<%= tier10UpgradeOwned %><% } %></h3>
+							<p>Costs: $<%= tier10UpgradeCost %></p>
+							<% if(!compactTiles){ %><p>Owned: <%= tier10UpgradeOwned %></p><% } %>
+						</td>
+						<td class="spacer"></td>
+						<td id="ifUnlocked10">
+							Boosts all 10th tier buildings by 12% per 10th tier building manually bought, each. <span class="strong">Current 10th tier multiplier: <%= tier10Mult %></span>
 						</td>
 					</tr>
 					<tr class="extra1">

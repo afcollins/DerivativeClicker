@@ -151,18 +151,18 @@ body {
 	display: inline-block;
 }
 
-#inventoryTable, #row5, #row6, #row7, #row8, #row9{
+#inventoryTable, #row5, #row6, #row7, #row8, #row9, #row10{
 	margin-left: auto;
 	margin-right: auto;
 	width: 90%;
 }
 
 /* identical tile widths across all inventory tables */
-#inventoryTable, #row5Table, #row6Table, #row7Table, #row8Table, #row9Table {
+#inventoryTable, #row5Table, #row6Table, #row7Table, #row8Table, #row9Table, #row10Table {
 	table-layout: fixed;
 }
 
-#row5Table, #row6Table, #row7Table, #row8Table, #row9Table {
+#row5Table, #row6Table, #row7Table, #row8Table, #row9Table, #row10Table {
 	width: 100%;
 }
 
@@ -171,7 +171,8 @@ body {
 #row6Table td.button, #row6Table td.buttonLit,
 #row7Table td.button, #row7Table td.buttonLit,
 #row8Table td.button, #row8Table td.buttonLit,
-#row9Table td.button, #row9Table td.buttonLit {
+#row9Table td.button, #row9Table td.buttonLit,
+#row10Table td.button, #row10Table td.buttonLit {
 	width: 19.2%;
 }
 
@@ -457,6 +458,8 @@ body.pastel #row8Table .buttonLit, body.pastel #upgradesTable tr.tier8 .buttonLi
 body.pastel #row8Table .buttonLit:hover, body.pastel #upgradesTable tr.tier8 .buttonLit:hover { background-color: #E29BFF; }
 body.pastel #row9Table .buttonLit, body.pastel #upgradesTable tr.tier9 .buttonLit { background-color: #E6F5C8; }
 body.pastel #row9Table .buttonLit:hover, body.pastel #upgradesTable tr.tier9 .buttonLit:hover { background-color: #CDEB96; }
+body.pastel #row10Table .buttonLit, body.pastel #upgradesTable tr.tier10 .buttonLit { background-color: #FFD6C8; }
+body.pastel #row10Table .buttonLit:hover, body.pastel #upgradesTable tr.tier10 .buttonLit:hover { background-color: #FFB59D; }
 body.pastel .opt1 { background-color: #FFD9E8; }
 body.pastel .opt1:hover { background-color: #FFAFD2; }
 body.pastel .opt2 { background-color: #FFE3C2; }

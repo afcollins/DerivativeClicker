@@ -92,7 +92,7 @@ function trunc2(value){
 //function that recalculates the multipliers associated with upgrades
 function calcMult(mult){
 	var index = mult - 1;
-	calcMult.factors = [0.0005, 0.002, 0.005, 0.01, 0.02, 0.04, 0.06, 0.08, 0.1];
+	calcMult.factors = [0.0005, 0.002, 0.005, 0.01, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12];
 	var totalBuildings = D(0);
 
 	for(var i = mult*5 - 5; i < mult*5; i++){
@@ -372,7 +372,7 @@ var AUTO_PRESTIGE_MIN_GAIN = D("1e6");
 
 function autoPrestigeCheck(){
 	if(!player.autoPrestige) return;
-	var tier = numTiers;
+	var tier = maxPrestigeTier; // prestige lags building tiers by one (see data.js)
 	while(tier > 1 && D(player.buildings[4 + 5 * (tier - 1)].owned).lt("7000000000")) tier--;
 	if(!D(player.buildings[4 + 5 * (tier - 1)].owned).gte("7000000000")) return;
 	var gain = (tier == 1) ? D(player.resetCurrTracker) : D(player.resetCurr[tier - 2]).div(player.resetCurrFactor).floor();
@@ -487,6 +487,7 @@ var row6Template = _.template($("#row6Template").html())
 var row7Template = _.template($("#row7Template").html())
 var row8Template = _.template($("#row8Template").html())
 var row9Template = _.template($("#row9Template").html())
+var row10Template = _.template($("#row10Template").html())
 var upgradesTemplate = _.template($("#upgradesTemplate").html());
 var statsTemplate = _.template($("#statsTemplate").html());
 var prestigeTemplate = _.template($("#prestigeTemplate").html());
@@ -562,6 +563,13 @@ function updateInventory() {
 										noetherOwned: d2(D(player.buildings[44].owned).floor(), false), noetherCost: d2(player.buildings[44].moneyCost, true), noetherManual: d2(D(player.buildings[44].manual).floor(), false), noetherPower: d2(D(player.mult[8]).times(globalMult[8]).round(), false),
 										clicksToGain: player.clicksToGain, buildingPeriod: player.buildingInterval});
 
+	var row10 = row10Template({compactTiles: player.compactTiles, deriv10Owned: d2(D(player.buildings[45].owned).floor(), false), deriv10MoneyCost: d2(player.buildings[45].moneyCost, true), deriv10ProofCost: d2(player.buildings[45].proofCost, true), deriv10Manual: d2(D(player.buildings[45].manual).floor(), false), deriv10Power: d2(D(player.mult[9]).times(globalMult[9]).round(), false),
+										setTheoryOwned: d2(D(player.buildings[46].owned).floor(), false), setTheoryCost: d2(player.buildings[46].moneyCost, true), setTheoryManual: d2(D(player.buildings[46].manual).floor(), false), setTheoryPower: d2(D(player.mult[9]).times(globalMult[9]).round(), false),
+										worldUniversityOwned: d2(D(player.buildings[47].owned).floor(), false), worldUniversityCost: d2(player.buildings[47].proofCost, false), worldUniversityManual: d2(D(player.buildings[47].manual).floor(), false), worldUniversityPower: d2(D(3).times(player.mult[9]).times(globalMult[9]).round(), false),
+										innovationLabOwned: d2(D(player.buildings[48].owned).floor(), false), innovationLabCost: d2(player.buildings[48].moneyCost, true), innovationLabManual: d2(D(player.buildings[48].manual).floor(), false), innovationLabPower: d2(D(player.mult[9]).times(globalMult[9]).round(), false),
+										mirzakhaniOwned: d2(D(player.buildings[49].owned).floor(), false), mirzakhaniCost: d2(player.buildings[49].moneyCost, true), mirzakhaniManual: d2(D(player.buildings[49].manual).floor(), false), mirzakhaniPower: d2(D(player.mult[9]).times(globalMult[9]).round(), false),
+										clicksToGain: player.clicksToGain, buildingPeriod: player.buildingInterval});
+
 	$("#firstRows").html(firstRows);
 	if(ifUnlockedTier(5)) $("#row5").html(row5);
 	else $("#row5").html(null);
@@ -573,6 +581,8 @@ function updateInventory() {
 	else $("#row8").html(null);
 	if(ifUnlockedTier(9)) $("#row9").html(row9);
 	else $("#row9").html(null);
+	if(ifUnlockedTier(10)) $("#row10").html(row10);
+	else $("#row10").html(null);
 	
 	//updates whether buttons are lit using a list of buttons	
 	var buttonList = jQuery.makeArray($("#tableContainer div table tr .button"));
@@ -765,6 +775,16 @@ function updateResetCurrBuyablesTitles(){
 }
 
 function ifUnlockedTier(tier){
+	if(tier == 10){
+		// Tier 10 unlocks once both the money and proof milestones have been
+		// reached. Checking the lifetime totals as well as the current
+		// balances keeps the tier unlocked after you spend the 10th
+		// Derivative's cost (exactly these amounts); both totals are wiped
+		// by infini-resets like the other unlocks.
+		var moneyMilestone = D(player.money).gte("1e41000") || D(player.totalMoneyEarned).gte("1e41000");
+		var proofMilestone = D(player.proofs).gte("1e40961") || D(player.totalProofs).gte("1e40961");
+		return moneyMilestone && proofMilestone;
+	}
 	if(tier >= 8) return player.numResets[tier - 3] > 0; // tier 8 unlocks on first tier 6 reset, tier 9 on first tier 7 reset (higher resets need the next tier feeding down)
 	return player.currBuyables[tier - 5].owned;
 }
@@ -781,6 +801,7 @@ function updateUpgrades(){
 										tier7UpgradeCost: displayNum(player.tierUpgradeCosts[6], true), tier7UpgradeOwned: displayNum(player.tierUpgrades[6], false), tier7Mult: displayNum(trunc2(player.mult[6]), false),
 										tier8UpgradeCost: displayNum(player.tierUpgradeCosts[7], true), tier8UpgradeOwned: displayNum(player.tierUpgrades[7], false), tier8Mult: displayNum(trunc2(player.mult[7]), false),
 										tier9UpgradeCost: displayNum(player.tierUpgradeCosts[8], true), tier9UpgradeOwned: displayNum(player.tierUpgrades[8], false), tier9Mult: displayNum(trunc2(player.mult[8]), false),
+										tier10UpgradeCost: displayNum(player.tierUpgradeCosts[9], true), tier10UpgradeOwned: displayNum(player.tierUpgrades[9], false), tier10Mult: displayNum(trunc2(player.mult[9]), false),
 										autoclickerCost: displayNum(player.upgradeCosts[0], true), autoclickerOwned: displayNum(player.upgrades[0], false), autoclickInterval: player.autoclickInterval,
 										manualClickBoosterCost: displayNum(player.upgradeCosts[1], true), manualClickBoosterOwned: displayNum(player.upgrades[1], false), clickPower: displayNum(player.clickPower, false)});
 	
@@ -809,6 +830,8 @@ function renderUpgradesInto(containerSel, newUpgrades){
 	else $(containerSel + " #tier8UpgradeRow").css('display', 'table-row');
 	if(!ifUnlockedTier(9)) $(containerSel + " #tier9UpgradeRow").css('display', 'none');
 	else $(containerSel + " #tier9UpgradeRow").css('display', 'table-row');
+	if(!ifUnlockedTier(10)) $(containerSel + " #tier10UpgradeRow").css('display', 'none');
+	else $(containerSel + " #tier10UpgradeRow").css('display', 'table-row');
 	
 	var buttonList = jQuery.makeArray($(containerSel + " #upgradesTable tr .button"));
 	
@@ -979,6 +1002,30 @@ function versionControl(ifImport){
 	}
 	if(player.versionNum < 0.35){
 		wrapDecimalFields(player);
+	}
+	if(player.versionNum < 0.40){
+		//tier 10: pad the per-tier arrays/buildings older saves are missing
+		var fresh = freshBuildings();
+		if(!Array.isArray(player.buildings)) player.buildings = [];
+		while(player.buildings.length < fresh.length) player.buildings.push(fresh[player.buildings.length]);
+		if(!Array.isArray(player.tierUpgrades)) player.tierUpgrades = [];
+		while(player.tierUpgrades.length < numTiers) player.tierUpgrades.push(0);
+		if(!Array.isArray(player.tierUpgradeCosts)) player.tierUpgradeCosts = [];
+		while(player.tierUpgradeCosts.length < numTiers) player.tierUpgradeCosts.push(D(startPlayer.tierUpgradeCosts[player.tierUpgradeCosts.length]));
+		if(!Array.isArray(player.mult)) player.mult = [];
+		while(player.mult.length < numTiers) player.mult.push(D(1));
+		if(!Array.isArray(player.numResets)) player.numResets = [];
+		while(player.numResets.length < numTiers) player.numResets.push(0);
+		if(!Array.isArray(player.resetCurr)) player.resetCurr = [];
+		while(player.resetCurr.length < numTiers) player.resetCurr.push(D(0));
+		if(Array.isArray(player.currBuyables)){
+			for(var b = 0; b < player.currBuyables.length; b++){
+				if(!Array.isArray(player.currBuyables[b].cost)) player.currBuyables[b].cost = [];
+				while(player.currBuyables[b].cost.length < numTiers - 1) player.currBuyables[b].cost.push(0);
+			}
+		}
+		if(!Array.isArray(player.achievements)) player.achievements = [];
+		while(player.achievements.length < startPlayer.achievements.length) player.achievements.push(deepObjCopy(startPlayer.achievements[player.achievements.length]));
 	}
 	if(player.versionNum < versionNum || typeof player.versionNum == 'undefined'){
 		player.versionNum = versionNum;
